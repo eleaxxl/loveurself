@@ -178,6 +178,11 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .condrow input{flex:1;min-width:140px;max-width:260px}
 .said{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 14px;text-align:center;font-size:16px;line-height:1.8}
 .said .lb{display:block;font-family:var(--sans);font-size:12px;letter-spacing:3px;color:var(--teal)}
+.voices{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 16px}
+.vc{flex:1;min-width:220px;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
+.vc .vt{font-weight:700;font-size:17px;color:var(--teal-deep);letter-spacing:1px}
+.vc .vd{font-family:var(--sans);font-size:13px;color:var(--ink-soft);line-height:1.7;margin-top:4px}
+.vc.sel{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 9%,var(--paper))}
 .bigq3{font-size:24px;font-weight:700;letter-spacing:2px;color:var(--teal-deep);line-height:1.9;text-align:center;margin:10px 0}
 </style>
 </head>
@@ -243,8 +248,13 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <section class="stage" id="s3">
     <header class="top"><div class="kicker">瓦 薩 那</div><h1 style="font-size:26px">那個聲音，對你說了什麼？</h1></header>
     <div class="said"><span class="lb">那 一 刻</span><span id="momentCap"></span></div>
-    <p class="lead">不是別人說的，是你心裡那個聲音對「你」說的。<br>用它的口氣，寫下來。</p>
-    <textarea id="said" placeholder="例如：你看看人家。你怎麼總是慢半拍。" style="min-height:80px"></textarea>
+    <p class="lead">不是別人說的，是你心裡那個聲音。<br>它聽起來，比較像哪一種？</p>
+    <div class="voices" id="voices">
+      <div class="vc" data-v="parent"><div class="vt">像一個大人</div><div class="vd">在命令你、責備你、要你保護自己。<br>例如：「你怎麼又錯了。」「你要反擊。」</div></div>
+      <div class="vc" data-v="child"><div class="vt">像一個孩子</div><div class="vd">在委屈、在害怕、覺得不公平。<br>例如：「他欺負我。」「大家都在笑我。」</div></div>
+    </div>
+    <p class="lead" style="margin-top:4px">用它的口氣，把它說的話寫下來。</p>
+    <textarea id="said" placeholder="例如：你怎麼又錯了。／他欺負我，好丟臉。" style="min-height:80px"></textarea>
     <div class="center mt"><button class="b go" id="toRuler" disabled>它說完了</button></div>
   </section>
 
@@ -252,15 +262,15 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <section class="stage" id="s4">
     <header class="top"><div class="kicker">它 的 尺</div><h1 style="font-size:26px">它拿什麼，在量你？</h1></header>
     <div class="said"><span class="lb">它 說</span><span id="saidCap"></span></div>
-    <p class="lead" style="margin-bottom:4px">它要你怎麼做？<br>照它的意思，你得變成一個怎樣的人，才算「沒事」？<br>把它寫成一句條件。</p>
+    <p class="lead" style="margin-bottom:4px" id="rulerLead"></p>
     <div class="recall" style="text-align:left">
       <div class="rh">例 如</div>
-      <div style="font-size:15px;line-height:2">它說「你被羞辱了，要反擊」→ 你要<b>不被人看扁</b>，才夠。<br>它說「你看看人家」→ 你要<b>像她一樣快</b>，才夠。<br>它說「你怎麼又錯了」→ 你要<b>不出錯</b>，才夠。</div>
+      <div style="font-size:15px;line-height:2" id="rulerEx"></div>
     </div>
     <p class="hint">寫一句，按 Enter 或「刻上去」，它就會刻在尺上。至少兩句。點一下刻好的句子，可以拿掉。</p>
     <div class="condrow">
-      <span class="fix">你要</span>
-      <input class="line" id="condIn" type="text" maxlength="30" placeholder="像她一樣快">
+      <span class="fix" id="fixA">你要</span>
+      <input class="line" id="condIn" type="text" maxlength="30" placeholder="不出錯">
       <span class="fix">，才夠。</span>
     </div>
     <div class="center" style="margin-top:12px"><button class="b ghost" id="condAdd">刻上去</button></div>
@@ -386,9 +396,22 @@ $('#toSaid').addEventListener('click',function(){
 $('#toSaid2').addEventListener('click',function(){ show('s3'); setTimeout(function(){$('#said').focus();},400); });
 
 // ---- 它說了什麼 ----
-$('#said').addEventListener('input',function(){ $('#toRuler').disabled=!this.value.trim(); });
+var VOICE={
+  parent:{a:'你要',ph:'不出錯',lead:'它要你怎麼做？<br>照它的意思，你得變成一個怎樣的人，才算「沒事」？<br>把它寫成一句條件。',
+    ex:'它說「你被羞辱了，要反擊」→ 你要<b>不被人看扁</b>，才夠。<br>它說「你看看人家」→ 你要<b>像她一樣快</b>，才夠。<br>它說「你怎麼又錯了」→ 你要<b>不出錯</b>，才夠。'},
+  child:{a:'我要',ph:'有人站在我這邊',lead:'它在委屈、在害怕。<br>它要得到什麼，才會覺得「沒事」了？<br>用它的口氣，寫成一句條件。',
+    ex:'它說「他當眾羞辱我，好丟臉」→ 我要<b>有人站在我這邊</b>，才夠。<br>它說「大家都在笑我」→ 我要<b>大家不笑我</b>，才夠。<br>它說「為什麼又是我」→ 我要<b>被公平對待</b>，才夠。'}
+};
+data.voice='';
+function full(c){ return VOICE[data.voice||'parent'].a+c+'，才夠。'; }
+function chkSaid(){ $('#toRuler').disabled=!($('#said').value.trim()&&data.voice); }
+$('#voices').addEventListener('click',function(e){ var v=e.target.closest('.vc'); if(!v) return;
+  if(data.voice && data.voice!==v.getAttribute('data-v') && data.conds.length){ data.conds=[]; }
+  document.querySelectorAll('#voices .vc').forEach(function(x){x.classList.remove('sel');}); v.classList.add('sel'); data.voice=v.getAttribute('data-v'); chkSaid(); });
+$('#said').addEventListener('input',chkSaid);
 $('#toRuler').addEventListener('click',function(){
   data.said=$('#said').value.trim(); $('#saidCap').textContent='「'+data.said+'」';
+  var V=VOICE[data.voice]; $('#fixA').textContent=V.a; $('#condIn').placeholder=V.ph; $('#rulerLead').innerHTML=V.lead; $('#rulerEx').innerHTML=V.ex;
   buildRuler('#ruler',3); renderMarks(); show('s4'); setTimeout(function(){$('#condIn').focus();},400);
 });
 
@@ -398,7 +421,7 @@ function buildRuler(sel,n){
   for(var i=0;i<=total;i++){ var y=(i/total*100).toFixed(2); var cls=i%10===0?'l':(i%5===0?'m':'s'); h+='<i class="'+cls+'" style="top:'+y+'%"></i>'; if(i%10===0 && i<total) h+='<b style="top:'+(((i+5)/total)*100).toFixed(2)+'%">'+(i/10+1)+'</b>'; }
   r.innerHTML=h;
 }
-function markHTML(c,i,del){ return '<div class="mk" data-i="'+i+'"><div class="tx">你要<em>'+esc(c)+'</em>，才夠。</div>'+(del?'<span class="x" title="拿掉">×</span>':'')+'</div>'; }
+function markHTML(c,i,del){ return '<div class="mk" data-i="'+i+'"><div class="tx">'+VOICE[data.voice||'parent'].a+'<em>'+esc(c)+'</em>，才夠。</div>'+(del?'<span class="x" title="拿掉">×</span>':'')+'</div>'; }
 function renderMarks(){
   $('#marks').innerHTML=data.conds.map(function(c,i){return markHTML(c,i,true);}).join('');
   buildRuler('#ruler',data.conds.length);
@@ -408,9 +431,9 @@ function renderMarks(){
 }
 var warned='';
 function addCond(){
-  var v=$('#condIn').value.trim().replace(/^你要/,'').replace(/[，,。]*才夠[。]*$/,'').replace(/[，,。]+$/,'');
+  var v=$('#condIn').value.trim().replace(/^[你我]要/,'').replace(/[，,。]*才夠[。]*$/,'').replace(/[，,。]+$/,'');
   if(!v){ return; }
-  if(/他|她|別人|對方|人家|大家/.test(v) && warned!==v){ warned=v; $('#condWarn').style.display='block'; $('#condIn').focus(); return; }
+  if(data.voice==='parent' && /他|她|別人|對方|人家|大家/.test(v) && warned!==v){ warned=v; $('#condWarn').style.display='block'; $('#condIn').focus(); return; }
   warned=''; $('#condWarn').style.display='none';
   $('#condIn').value=''; $('#condIn').focus();
   if(data.conds.length>=MAXC||data.conds.indexOf(v)>=0) return;
@@ -423,7 +446,7 @@ $('#marks').addEventListener('click',function(e){ var m=e.target.closest('.mk');
 
 // ---- 看著這把尺 ----
 $('#toLook').addEventListener('click',function(){
-  try{ localStorage.setItem('aixue_l3_rulers',JSON.stringify(data.conds)); localStorage.setItem('aixue_l3_said',data.said); }catch(e){}
+  try{ localStorage.setItem('aixue_l3_rulers',JSON.stringify(data.conds.map(full))); localStorage.setItem('aixue_l3_voice',data.voice); localStorage.setItem('aixue_l3_said',data.said); }catch(e){}
   $('#marks2').innerHTML=data.conds.map(function(c,i){return markHTML(c,i,false);}).join('');
   buildRuler('#ruler2',data.conds.length);
   show('s5');
@@ -440,7 +463,7 @@ $('#nick').addEventListener('input',chkSend);
 $('#send').addEventListener('click',function(){
   var btn=this,msg=$('#sendMsg'); msg.style.color=''; msg.textContent='送出中……'; btn.disabled=true;
   fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify({name:$('#nick').value.trim(),lesson:'第三堂 練習一',answers:[{q:'那一刻',a:data.moment},{q:'瓦薩那說',a:data.said},{q:'它的尺',a:data.conds.map(function(c){return '你要'+c+'，才夠。';}).join('\n')}]})})
+    body:JSON.stringify({name:$('#nick').value.trim(),lesson:'第三堂 練習一',answers:[{q:'那一刻',a:data.moment},{q:'瓦薩那說（'+(data.voice==='child'?'像孩子':'像大人')+'）',a:data.said},{q:'它的尺',a:data.conds.map(full).join('\n')}]})})
     .then(function(r){return r.json();})
     .then(function(res){ if(!res||!res.ok) throw new Error(); show('s7'); })
     .catch(function(){ msg.style.color='#b4524a'; msg.textContent='送出沒成功，請再按一次。'; btn.disabled=false; });
@@ -451,8 +474,8 @@ $('#againBtn').addEventListener('click',function(){ location.reload(); });
 $('#dlBtn').addEventListener('click',function(){
   function pad(n){return String(n).padStart(2,'0');}
   var d=new Date(),st=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-  var L=['# 練習愛自己 · 第三堂 · 它的尺','','> 日期：'+st,'','## 那一刻','',data.moment,'','## 瓦薩那說','','「'+data.said+'」','','## 它的尺',''];
-  data.conds.forEach(function(c){ L.push('- 你要'+c+'，才夠。'); });
+  var L=['# 練習愛自己 · 第三堂 · 它的尺','','> 日期：'+st,'','## 那一刻','',data.moment,'','## 瓦薩那說（'+(data.voice==='child'?'像一個孩子':'像一個大人')+'）','','「'+data.said+'」','','## 它的尺',''];
+  data.conds.forEach(function(c){ L.push('- '+full(c)); });
   L.push('','## 一個問題','','這把尺上，有沒有哪一格，量到了，它就說「夠了」？','','## 帶走一句','','「不夠」，是比出來的。','');
   var blob=new Blob([L.join('\n')],{type:'text/markdown;charset=utf-8'});
   var u=URL.createObjectURL(blob),a=document.createElement('a');
