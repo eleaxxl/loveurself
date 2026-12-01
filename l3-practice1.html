@@ -230,11 +230,20 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     <div class="center mt"><button class="b go" id="toSaid" disabled>就是這一刻</button></div>
   </section>
 
+  <!-- 2b 沉澱 -->
+  <section class="stage" id="s2b">
+    <header class="top"><div class="kicker">沉 澱</div><h1 style="font-size:26px">先停一下</h1></header>
+    <div class="said"><span class="lb">那 一 刻</span><span id="momentCap0"></span></div>
+    <p class="lead center" style="line-height:2.2">那一刻，別人說了什麼、做了什麼，<br>先輕輕放在一旁。<br>深呼吸。<br>把目光，從他身上，<br>慢慢收回到你自己。<br><br>那一刻，你的心裡，<br>也有一個聲音，在對「你」說話。</p>
+    <div class="fuse"><div class="fuseline" id="fuseLine0"></div></div>
+    <div class="center" style="min-height:64px;margin-top:22px"><button class="b go" id="toSaid2" style="visibility:hidden;opacity:0;transition:opacity 1.2s">我聽見了</button></div>
+  </section>
+
   <!-- 3 它說了什麼 -->
   <section class="stage" id="s3">
-    <header class="top"><div class="kicker">瓦 薩 那</div><h1 style="font-size:26px">那一刻，它說了什麼？</h1></header>
+    <header class="top"><div class="kicker">瓦 薩 那</div><h1 style="font-size:26px">那個聲音，對你說了什麼？</h1></header>
     <div class="said"><span class="lb">那 一 刻</span><span id="momentCap"></span></div>
-    <p class="lead">用它的口氣，把它說的話寫下來。</p>
+    <p class="lead">不是別人說的，是你心裡那個聲音對「你」說的。<br>用它的口氣，寫下來。</p>
     <textarea id="said" placeholder="例如：你看看人家。你怎麼總是慢半拍。" style="min-height:80px"></textarea>
     <div class="center mt"><button class="b go" id="toRuler" disabled>它說完了</button></div>
   </section>
@@ -255,6 +264,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
       <div class="ruler" id="ruler"></div>
       <div class="marks" id="marks"></div>
     </div>
+    <div class="hint center" id="condWarn" style="margin-top:10px;color:#B0743A;display:none">這一格，量的是他，還是你？<br>瓦薩那的尺，量的是「你」。想一想，再寫一次；確定就再按一次。</div>
     <div class="hint center" id="condCnt" style="margin-top:12px"></div>
     <div class="center mt"><button class="b go" id="toLook" disabled>就是這把尺</button></div>
   </section>
@@ -364,8 +374,12 @@ function chkMoment(){ $('#toSaid').disabled=!$('#moment').value.trim(); }
 $('#moment').addEventListener('input',chkMoment);
 $('#toSaid').addEventListener('click',function(){
   data.moment=$('#moment').value.trim(); try{localStorage.setItem('aixue_l3_moment',data.moment);}catch(e){}
-  $('#momentCap').textContent=data.moment; show('s3'); setTimeout(function(){$('#said').focus();},400);
+  $('#momentCap').textContent=data.moment; $('#momentCap0').textContent=data.moment;
+  var b=$('#toSaid2'); b.style.visibility='hidden'; b.style.opacity='0';
+  show('s2b');
+  fuse('#fuseLine0',dbl(),function(){ b.style.visibility='visible'; b.style.opacity='1'; });
 });
+$('#toSaid2').addEventListener('click',function(){ show('s3'); setTimeout(function(){$('#said').focus();},400); });
 
 // ---- 它說了什麼 ----
 $('#said').addEventListener('input',function(){ $('#toRuler').disabled=!this.value.trim(); });
@@ -388,12 +402,17 @@ function renderMarks(){
   $('#condCnt').textContent= n ? ('已經刻了 '+n+' 格'+(n<MINC?'（至少兩格）':'')+(n>=MAXC?'（最多六格）':'')) : '';
   $('#toLook').disabled=n<MINC;
 }
+var warned='';
 function addCond(){
   var v=$('#condIn').value.trim().replace(/^你要/,'').replace(/[，,。]*才夠[。]*$/,'').replace(/[，,。]+$/,'');
+  if(!v){ return; }
+  if(/他|她|別人|對方|人家|大家/.test(v) && warned!==v){ warned=v; $('#condWarn').style.display='block'; $('#condIn').focus(); return; }
+  warned=''; $('#condWarn').style.display='none';
   $('#condIn').value=''; $('#condIn').focus();
-  if(!v||data.conds.length>=MAXC||data.conds.indexOf(v)>=0) return;
+  if(data.conds.length>=MAXC||data.conds.indexOf(v)>=0) return;
   data.conds.push(v); renderMarks();
 }
+$('#condIn').addEventListener('input',function(){ if(warned && this.value.trim()!==warned){ $('#condWarn').style.display='none'; } });
 $('#condAdd').addEventListener('click',addCond);
 bindEnter($('#condIn'),addCond);
 $('#marks').addEventListener('click',function(e){ var m=e.target.closest('.mk'); if(!m) return; data.conds.splice(+m.getAttribute('data-i'),1); renderMarks(); });
