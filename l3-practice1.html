@@ -160,29 +160,35 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .bigq2{font-size:26px;font-weight:700;letter-spacing:2px;color:var(--teal-deep);line-height:1.8;text-align:center;margin:10px 0}
 .reveal{opacity:0;transition:opacity 1.4s}
 .reveal.on{opacity:1}
-/* ===== 第三堂 練習一：它的尺 ===== */
-.rulerwrap{display:flex;gap:0;margin:8px auto 0;max-width:460px;min-height:120px}
-.ruler{position:relative;flex:0 0 58px;background:linear-gradient(90deg,#E9D3A6,#DDBF85);border:1px solid #C9A764;border-radius:8px;box-shadow:inset -3px 0 0 rgba(0,0,0,.06)}
-.ruler i{position:absolute;right:0;height:1.5px;background:#8A6A33;opacity:.75}
-.ruler i.s{width:12px}.ruler i.m{width:20px}.ruler i.l{width:30px;height:2px;opacity:.9}
-.ruler b{position:absolute;left:7px;font-family:var(--sans);font-size:10px;font-weight:500;color:#8A6A33;transform:translateY(-50%)}
-.marks{flex:1;display:flex;flex-direction:column;justify-content:space-around;padding:10px 0 10px 0}
-.mk{position:relative;display:flex;align-items:center;min-height:52px;animation:fade .7s ease}
-.mk:before{content:"";flex:0 0 22px;height:2px;background:#8A6A33;opacity:.7}
-.mk .tx{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:17px;line-height:1.6;letter-spacing:.5px}
-.mk .tx em{font-style:normal;color:#B0743A;font-weight:700}
-.mk .x{margin-left:8px;font-family:var(--sans);font-size:13px;color:var(--ink-soft);cursor:pointer;opacity:.6}
-.rulerwrap.dim .mk .tx{opacity:.9}
-.condrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 0}
-.condrow .fix{font-size:20px;font-weight:700;color:var(--teal-deep);letter-spacing:1px}
-.condrow input{flex:1;min-width:140px;max-width:260px}
-.said{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 14px;text-align:center;font-size:16px;line-height:1.8}
-.said .lb{display:block;font-family:var(--sans);font-size:12px;letter-spacing:3px;color:var(--teal)}
-.voices{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 16px}
-.vc{flex:1;min-width:220px;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
-.vc .vt{font-weight:700;font-size:17px;color:var(--teal-deep);letter-spacing:1px}
-.vc .vd{font-family:var(--sans);font-size:13px;color:var(--ink-soft);line-height:1.7;margin-top:4px}
-.vc.sel{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 9%,var(--paper))}
+/* ===== 第三堂 練習一：它的尺（翻轉版） ===== */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.bc{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:center;font-size:17px;letter-spacing:1px;transition:border-color .2s,background .2s}
+.bc.sel{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--paper));font-weight:700;color:var(--teal-deep)}
+.bc.mine{border-style:dashed}
+.ownrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.ownrow input{flex:1;min-width:150px;max-width:240px}
+.ownrow .fix{font-size:18px;font-weight:700;color:var(--teal-deep)}
+.rname{font-size:24px;font-weight:700;color:var(--teal-deep);letter-spacing:2px;text-align:center;margin:6px 0 4px}
+.rstep{font-family:var(--sans);font-size:13px;color:var(--ink-soft);text-align:center;letter-spacing:1px}
+.bar{position:relative;height:64px;margin:34px 6px 10px;border-radius:12px;background:linear-gradient(90deg,#E9D3A6,#DDBF85);border:1px solid #C9A764;cursor:pointer;touch-action:none;transition:transform 1.2s ease}
+.bar i{position:absolute;bottom:0;width:1.5px;background:#8A6A33;opacity:.7}
+.bar .lab{position:absolute;top:-28px;font-family:var(--sans);font-size:14px;font-weight:500;color:var(--ink-soft);letter-spacing:2px;transition:opacity .6s}
+.bar .lab.l{left:0}.bar .lab.r{right:0}
+.bar .lab .em{color:#B0743A;font-weight:700}
+.me{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;background:var(--teal-deep);border-radius:2px;display:none}
+.me:after{content:"我";position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;font-size:15px;font-weight:700;color:var(--teal-deep)}
+.verdict{text-align:center;font-size:20px;font-weight:700;letter-spacing:2px;min-height:1.8em;margin-top:30px;color:var(--teal-deep)}
+.verdict.no{color:#B0743A}
+.flipbox{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:17px;line-height:1.9;text-align:center;margin:18px 0 0;opacity:0;transition:opacity 1s}
+.flipbox.on{opacity:1}
+.flipbox .lb{display:block;font-family:var(--sans);font-size:12px;letter-spacing:3px;color:var(--teal);margin-bottom:4px}
+.same{text-align:center;font-size:20px;font-weight:700;color:var(--teal-deep);letter-spacing:2px;margin-top:16px;opacity:0;transition:opacity 1.2s}
+.same.on{opacity:1}
+.all{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.all .row{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.all .row .n{flex:1;font-size:16px}
+.all .row .a{font-family:var(--sans);font-size:13px;color:#B0743A;text-decoration:line-through;opacity:.75}
+.all .row .b{font-family:var(--sans);font-size:13px;color:var(--teal-deep);font-weight:700}
 .bigq3{font-size:24px;font-weight:700;letter-spacing:2px;color:var(--teal-deep);line-height:1.9;text-align:center;margin:10px 0}
 </style>
 </head>
@@ -194,7 +200,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     <header class="top">
       <div class="kicker">練 習 愛 自 己　·　第 三 堂</div>
       <h1>它的尺</h1>
-      <div class="sub">一個關於「比較」的小練習</div>
+      <div class="sub">一個關於「尺」的小遊戲</div>
     </header>
     <hr class="rule">
     <p class="lead center">你怎麼知道，自己不夠？</p>
@@ -213,7 +219,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
           <div class="opt" data-sec="90">90 秒</div>
         </div>
         <div class="custom"><input id="medCustom" type="text" inputmode="numeric" placeholder="自訂秒數"></div>
-        <p class="hint" style="margin-top:18px">閉上眼，召喚你的瓦薩那。<br>想起最近某個，讓你覺得自己「不夠」的時刻。<br>聽聽看，那一刻，它對你說了什麼。<br>聽見磬聲，再張開眼。</p>
+        <p class="hint" style="margin-top:18px">閉上眼。<br>想一想，你平常都拿什麼，量自己？<br>身高、身材、收入、年紀、學歷……<br>不用回答，讓它們浮上來就好。<br>聽見磬聲，再張開眼。</p>
         <div class="center mt"><button class="b go" id="medStart">靜心開始</button></div>
       </div>
       <div id="medRun" style="display:none">
@@ -223,81 +229,56 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     </div>
   </section>
 
-  <!-- 2 那一刻 -->
+  <!-- 2 選尺 -->
   <section class="stage" id="s2">
-    <header class="top"><div class="kicker">那 一 刻</div><h1 style="font-size:26px">覺得自己不夠的時候</h1></header>
-    <p class="lead">剛剛浮上來的那個時刻，用一句話寫下來。</p>
-    <div class="recall" id="recallBox" style="display:none">
-      <div class="rh">你記過的「不舒服的一刻」和「不好意思」，點一下就能帶進來：</div>
-      <div id="recallChips"></div>
-    </div>
-    <textarea id="moment" placeholder="例如：同事一下就把報告做完了，我還卡在第一頁。" style="min-height:80px"></textarea>
-    <div class="center mt"><button class="b go" id="toSaid" disabled>就是這一刻</button></div>
+    <header class="top"><div class="kicker">你 的 尺</div><h1 style="font-size:26px">你心裡，有哪幾把尺？</h1></header>
+    <p class="lead">嘴上不一定這樣說，但心裡，其實也這樣量自己的。<br>選三把以上。</p>
+    <div class="cards" id="cards"></div>
+    <div class="ownrow"><input class="line" id="ownIn" type="text" maxlength="16" placeholder="自己寫一把：例如 會賺錢"><span class="fix">，才好。</span><button class="b ghost" id="ownAdd">加上</button></div>
+    <div class="hint center" id="pickCnt" style="margin-top:12px"></div>
+    <div class="center mt"><button class="b go" id="toMeasure" disabled>就是這幾把</button></div>
   </section>
 
-  <!-- 2b 沉澱 -->
-  <section class="stage" id="s2b">
-    <header class="top"><div class="kicker">沉 澱</div><h1 style="font-size:26px">先停一下</h1></header>
-    <div class="said"><span class="lb">那 一 刻</span><span id="momentCap0"></span></div>
-    <p class="lead center" style="line-height:2.2">那一刻，別人說了什麼、做了什麼，<br>先輕輕放在一旁。<br>深呼吸。<br>把目光，從他身上，<br>慢慢收回到你自己。<br><br>那一刻，你的心裡，<br>也有一個聲音，在對「你」說話。</p>
-    <div class="fuse"><div class="fuseline" id="fuseLine0"></div></div>
-    <div class="center" style="min-height:64px;margin-top:22px"><button class="b go" id="toSaid2" style="visibility:hidden;opacity:0;transition:opacity 1.2s">我聽見了</button></div>
-  </section>
-
-  <!-- 3 它說了什麼 -->
+  <!-- 3 量一量 -->
   <section class="stage" id="s3">
-    <header class="top"><div class="kicker">瓦 薩 那</div><h1 style="font-size:26px">那個聲音，對你說了什麼？</h1></header>
-    <div class="said"><span class="lb">那 一 刻</span><span id="momentCap"></span></div>
-    <p class="lead">不是別人說的，是你心裡那個聲音。<br>它聽起來，比較像哪一種？</p>
-    <div class="voices" id="voices">
-      <div class="vc" data-v="parent"><div class="vt">像一個大人</div><div class="vd">在命令你、責備你、要你保護自己。<br>例如：「你怎麼又錯了。」「你要反擊。」</div></div>
-      <div class="vc" data-v="child"><div class="vt">像一個孩子</div><div class="vd">在委屈、在害怕、覺得不公平。<br>例如：「他欺負我。」「大家都在笑我。」</div></div>
-    </div>
-    <p class="lead" style="margin-top:4px">用它的口氣，把它說的話寫下來。</p>
-    <textarea id="said" placeholder="例如：你怎麼又錯了。／他欺負我，好丟臉。" style="min-height:80px"></textarea>
-    <div class="center mt"><button class="b go" id="toRuler" disabled>它說完了</button></div>
+    <header class="top"><div class="kicker">量 一 量</div></header>
+    <div class="rname" id="mName"></div>
+    <div class="rstep" id="mStep"></div>
+    <p class="lead center" style="margin-top:14px">照這把尺，你落在哪裡？<br>在尺上點一下。</p>
+    <div class="bar" id="mBar"><span class="lab l">不夠</span><span class="lab r">夠</span><div class="me" id="mMe"></div></div>
+    <div class="verdict" id="mVerdict"></div>
+    <div class="center mt"><button class="b go" id="mNext" disabled>下一把</button></div>
   </section>
 
-  <!-- 4 它的尺 -->
+  <!-- 4 換一個地方 -->
   <section class="stage" id="s4">
-    <header class="top"><div class="kicker">它 的 尺</div><h1 style="font-size:26px">它拿什麼，在量你？</h1></header>
-    <div class="said"><span class="lb">它 說</span><span id="saidCap"></span></div>
-    <p class="lead" style="margin-bottom:4px" id="rulerLead"></p>
-    <div class="recall" style="text-align:left">
-      <div class="rh">例 如</div>
-      <div style="font-size:15px;line-height:2" id="rulerEx"></div>
+    <header class="top"><div class="kicker">換 一 個 地 方</div></header>
+    <div class="rname" id="fName"></div>
+    <div class="rstep" id="fStep"></div>
+    <div class="bar" id="fBar" style="cursor:default"><span class="lab l" id="fL">不夠</span><span class="lab r" id="fR">夠</span><div class="me" id="fMe" style="display:block"></div></div>
+    <div class="verdict" id="fVerdict"></div>
+    <div id="fOwn" style="display:none;margin-top:16px">
+      <p class="lead" style="margin-bottom:6px">這把尺是你自己寫的。<br>想一個地方、一個時代、一種人，在那裡，這把尺剛好反過來。</p>
+      <textarea id="fOwnIn" placeholder="例如：在……，……反而比較好。" style="min-height:70px"></textarea>
+      <div class="center" style="margin-top:12px"><button class="b ghost" id="fOwnGo" disabled>換過去看看</button></div>
     </div>
-    <p class="hint">寫一句，按 Enter 或「刻上去」，它就會刻在尺上。至少兩句。點一下刻好的句子，可以拿掉。</p>
-    <div class="condrow">
-      <span class="fix" id="fixA">你要</span>
-      <input class="line" id="condIn" type="text" maxlength="30" placeholder="不出錯">
-      <span class="fix">，才夠。</span>
-    </div>
-    <div class="center" style="margin-top:12px"><button class="b ghost" id="condAdd">刻上去</button></div>
-    <div class="rulerwrap" id="rulerwrap">
-      <div class="ruler" id="ruler"></div>
-      <div class="marks" id="marks"></div>
-    </div>
-    <div class="hint center" id="condWarn" style="margin-top:10px;color:#B0743A;display:none">這一格，量的是他，還是你？<br>瓦薩那的尺，量的是「你」。想一想，再寫一次；確定就再按一次。</div>
-    <div class="hint center" id="condCnt" style="margin-top:12px"></div>
-    <div class="center mt"><button class="b go" id="toLook" disabled>就是這把尺</button></div>
+    <div class="flipbox" id="fBox"><span class="lb">在 那 裡</span><span id="fText"></span></div>
+    <div class="same" id="fSame">你一點都沒變。</div>
+    <div class="center mt"><button class="b go" id="fNext" style="visibility:hidden">下一把</button></div>
   </section>
 
-  <!-- 5 看著這把尺 -->
+  <!-- 5 全部看一眼 -->
   <section class="stage" id="s5">
-    <header class="top"><div class="kicker">看 著 它</div><h1 style="font-size:26px">它的尺</h1></header>
-    <div class="rulerwrap dim" id="rulerwrap2">
-      <div class="ruler" id="ruler2"></div>
-      <div class="marks" id="marks2"></div>
-    </div>
-    <p class="lead center" style="margin-top:22px">好好看著這把尺。<br>每一格，都是一次比較。</p>
+    <header class="top"><div class="kicker">看 著 它 們</div><h1 style="font-size:26px">你的尺</h1></header>
+    <div class="all" id="allRows"></div>
+    <p class="lead center" style="margin-top:18px">好好看看。<br>同一個你，換一把尺，就從「不夠」變成「夠」。</p>
     <div class="fuse"><div class="fuseline" id="fuseLine"></div></div>
     <div class="center" style="min-height:64px;margin-top:22px"><button class="b go" id="toQ" style="visibility:hidden;opacity:0;transition:opacity 1.2s">我看見了</button></div>
   </section>
 
   <!-- 6 一個問題 -->
   <section class="stage" id="s6">
-    <div class="bigq3">這把尺上，<br>有沒有哪一格，<br>量到了，它就說「夠了」？</div>
+    <div class="bigq3">這些尺，<br>是誰放進你心裡的？</div>
     <div class="fuse"><div class="fuseline" id="fuseLine2"></div></div>
     <div class="reveal" id="qBottom">
       <div style="max-width:420px;margin:40px auto 0;text-align:left">
@@ -313,7 +294,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <section class="stage" id="s7">
     <div class="keep">
       <div class="kk">帶 走 一 句</div>
-      <div class="ans">「不夠」，是比出來的。</div>
+      <div class="ans">我一點都沒變。<br>變的，是尺。</div>
     </div>
     <div class="center mt" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <button class="b ghost" id="dlBtn">下載這次的紀錄（.md）</button>
@@ -329,8 +310,21 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 'use strict';
 var $=function(s){return document.querySelector(s);};
 var ENDPOINT='https://script.google.com/macros/s/AKfycbwR3tw7oG54pWdmZtWVjt24iAmYC-E6ShBuEp4q0KA-5me3intGUYJ9mjCEJHhzJXsq/exec';
-var MINC=2, MAXC=6;
-var data={moment:'',said:'',conds:[]};
+var MINP=3, MAXP=6;
+// 每把尺，與它「反過來」的地方
+var RULERS=[
+  {t:'個子高',f:'在賽馬場上，騎師越輕、越小隻越吃香；在體操場上，個子小，反而轉得又快又穩。'},
+  {t:'瘦',f:'在唐朝，豐腴才是美。在很多地方，胖嘟嘟的，代表有福氣。'},
+  {t:'有錢',f:'在修行人眼裡，擁有得越少，越自在。佛陀，是放下了王位，才出家的。'},
+  {t:'皮膚白',f:'在很多西方國家，曬成小麥色才好看，代表健康，也代表有空去度假。'},
+  {t:'年輕',f:'在很多傳統的家族裡，越老越受敬重。長輩一開口，全家都安靜下來聽。'},
+  {t:'學歷高',f:'蘋果、微軟、臉書的創辦人，都沒有把大學讀完。'},
+  {t:'外向、會說話',f:'在圖書館、在病床邊、在深夜陪朋友的時候，安靜的人，最讓人安心。'},
+  {t:'結婚',f:'出家人、修女，一輩子不結婚，被看作是把自己，完整地交給了更大的東西。'},
+  {t:'忙碌、有用',f:'在禪堂裡，什麼都不做，好好坐著，才是功課。'},
+  {t:'能幹',f:'剛出生的嬰兒，什麼都不會，卻是全家最被愛的人。'}
+];
+var data={picks:[],own:{},marks:{},flips:{}};
 
 var AC=null;
 // 磬聲：Elea 提供的音檔（10 秒自然淡出），以 base64 直接內嵌在網頁裡；解碼完成前以合成音代替
@@ -355,6 +349,7 @@ function fuse(lineSel,sec,done){
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ line.style.transition='width '+sec+'s linear'; line.style.width='0%'; }); });
   setTimeout(function(){ bowl(); done(); }, sec*1000);
 }
+function rname(t){ return t+'，才好。'; }
 
 // ---- 靜心 ----
 var medSec=30;
@@ -364,106 +359,101 @@ $('#medCustom').addEventListener('input',function(){ document.querySelectorAll('
 document.querySelector('#medOpts .opt').classList.add('sel');
 function dbl(){ return medSec<=0 ? 3 : medSec*2; }
 $('#medStart').addEventListener('click',function(){
-  if(medSec<=0){ toMoment(); return; }
+  if(medSec<=0){ toPick(); return; }
   $('#medSetup').style.display='none'; $('#medRun').style.display='block'; $('#medIntro').textContent='';
   var sit=$('#medSit'); sit.textContent='閉上眼……';
-  setTimeout(function(){ sit.textContent='聽聽看，它說了什麼……'; }, medSec*400);
-  setTimeout(function(){ bowl(); sit.textContent='慢慢張開眼。'; setTimeout(toMoment,2200); }, medSec*1000);
+  setTimeout(function(){ sit.textContent='讓它們，浮上來……'; }, medSec*400);
+  setTimeout(function(){ bowl(); sit.textContent='慢慢張開眼。'; setTimeout(toPick,2200); }, medSec*1000);
 });
 
-// ---- 那一刻（帶入「不舒服的一刻」與「不好意思」）----
-function toMoment(){
-  var got=[];
-  try{ var c=JSON.parse(localStorage.getItem('aixue_collect_v1')||'{}'); (c.items||[]).slice().reverse().forEach(function(x){ var k=(x.key||'').trim(); if(k) got.push(x.story? k+'——'+String(x.story).trim().slice(0,40) : k); }); if(c.nick) $('#nick').value=c.nick; }catch(e){}
-  try{ var s=JSON.parse(localStorage.getItem('aixue_sorry_v1')||'{}'); (s.items||[]).slice().reverse().forEach(function(x){ var k=(x.key||'').trim(); if(k) got.push('說了「不好意思」：'+k); }); }catch(e){}
-  got=got.filter(function(k,i,a){return a.indexOf(k)===i;}).slice(0,12);
-  if(got.length){
-    $('#recallBox').style.display='block';
-    $('#recallChips').innerHTML=got.map(function(s,i){return '<span class="chip" data-s="'+i+'">'+esc(s)+'</span>';}).join('');
-    $('#recallChips').onclick=function(e){ var ch=e.target.closest('.chip'); if(!ch)return; $('#moment').value=got[+ch.getAttribute('data-s')]; chkMoment(); };
-  }
-  show('s2');
+// ---- 選尺 ----
+function toPick(){
+  try{ var cc=JSON.parse(localStorage.getItem('aixue_collect_v1')||'{}'); if(cc.nick) $('#nick').value=cc.nick; }catch(e){}
+  renderCards(); show('s2');
 }
-function chkMoment(){ $('#toSaid').disabled=!$('#moment').value.trim(); }
-$('#moment').addEventListener('input',chkMoment);
-$('#toSaid').addEventListener('click',function(){
-  data.moment=$('#moment').value.trim(); try{localStorage.setItem('aixue_l3_moment',data.moment);}catch(e){}
-  $('#momentCap').textContent=data.moment; $('#momentCap0').textContent=data.moment;
-  var b=$('#toSaid2'); b.style.visibility='hidden'; b.style.opacity='0';
-  show('s2b');
-  fuse('#fuseLine0',dbl(),function(){ b.style.visibility='visible'; b.style.opacity='1'; });
-});
-$('#toSaid2').addEventListener('click',function(){ show('s3'); setTimeout(function(){$('#said').focus();},400); });
+function renderCards(){
+  var own=Object.keys(data.own);
+  $('#cards').innerHTML=RULERS.map(function(r){ return '<div class="bc'+(data.picks.indexOf(r.t)>=0?' sel':'')+'" data-t="'+esc(r.t)+'">'+esc(rname(r.t))+'</div>'; }).join('')
+    + own.map(function(t){ return '<div class="bc mine'+(data.picks.indexOf(t)>=0?' sel':'')+'" data-t="'+esc(t)+'">'+esc(rname(t))+'</div>'; }).join('');
+  var n=data.picks.length;
+  $('#pickCnt').textContent= n ? ('選了 '+n+' 把'+(n<MINP?'（至少三把）':'')+(n>=MAXP?'（最多六把）':'')) : '';
+  $('#toMeasure').disabled=n<MINP;
+}
+$('#cards').addEventListener('click',function(e){ var c=e.target.closest('.bc'); if(!c) return; var t=c.getAttribute('data-t'), i=data.picks.indexOf(t);
+  if(i>=0) data.picks.splice(i,1); else if(data.picks.length<MAXP) data.picks.push(t); renderCards(); });
+function addOwn(){
+  var v=$('#ownIn').value.trim().replace(/[，,。]*才好[。]*$/,'').replace(/[，,。]+$/,''); $('#ownIn').value='';
+  if(!v) return; if(!data.own[v] && !RULERS.some(function(r){return r.t===v;})) data.own[v]=true;
+  if(data.picks.indexOf(v)<0 && data.picks.length<MAXP) data.picks.push(v); renderCards();
+}
+$('#ownAdd').addEventListener('click',addOwn); bindEnter($('#ownIn'),addOwn);
 
-// ---- 它說了什麼 ----
-var VOICE={
-  parent:{a:'你要',ph:'不出錯',lead:'它要你怎麼做？<br>照它的意思，你得變成一個怎樣的人，才算「沒事」？<br>把它寫成一句條件。',
-    ex:'它說「你被羞辱了，要反擊」→ 你要<b>不被人看扁</b>，才夠。<br>它說「你看看人家」→ 你要<b>像她一樣快</b>，才夠。<br>它說「你怎麼又錯了」→ 你要<b>不出錯</b>，才夠。'},
-  child:{a:'我要',ph:'有人站在我這邊',lead:'它在委屈、在害怕。<br>它要得到什麼，才會覺得「沒事」了？<br>用它的口氣，寫成一句條件。',
-    ex:'它說「他當眾羞辱我，好丟臉」→ 我要<b>有人站在我這邊</b>，才夠。<br>它說「大家都在笑我」→ 我要<b>大家不笑我</b>，才夠。<br>它說「為什麼又是我」→ 我要<b>被公平對待</b>，才夠。'}
-};
-data.voice='';
-function full(c){ return VOICE[data.voice||'parent'].a+c+'，才夠。'; }
-function chkSaid(){ $('#toRuler').disabled=!($('#said').value.trim()&&data.voice); }
-$('#voices').addEventListener('click',function(e){ var v=e.target.closest('.vc'); if(!v) return;
-  if(data.voice && data.voice!==v.getAttribute('data-v') && data.conds.length){ data.conds=[]; }
-  document.querySelectorAll('#voices .vc').forEach(function(x){x.classList.remove('sel');}); v.classList.add('sel'); data.voice=v.getAttribute('data-v'); chkSaid(); });
-$('#said').addEventListener('input',chkSaid);
-$('#toRuler').addEventListener('click',function(){
-  data.said=$('#said').value.trim(); $('#saidCap').textContent='「'+data.said+'」';
-  var V=VOICE[data.voice]; $('#fixA').textContent=V.a; $('#condIn').placeholder=V.ph; $('#rulerLead').innerHTML=V.lead; $('#rulerEx').innerHTML=V.ex;
-  buildRuler('#ruler',3); renderMarks(); show('s4'); setTimeout(function(){$('#condIn').focus();},400);
-});
+// ---- 量一量 ----
+var mi=0;
+function ticks(bar){ var h=''; for(var i=1;i<20;i++){ h+='<i style="left:'+(i*5)+'%;height:'+(i%5===0?'26px':(i%1===0?'12px':'8px'))+'"></i>'; } bar.insertAdjacentHTML('afterbegin',h); }
+ticks($('#mBar')); ticks($('#fBar'));
+function verdict(p){ return p<34?'不夠':(p<67?'還差一點':'夠'); }
+$('#toMeasure').addEventListener('click',function(){ mi=0; showM(); show('s3'); });
+function showM(){
+  var t=data.picks[mi]; $('#mName').textContent=rname(t); $('#mStep').textContent='第 '+(mi+1)+' 把 / 共 '+data.picks.length+' 把';
+  var p=data.marks[t]; var me=$('#mMe');
+  if(p==null){ me.style.display='none'; $('#mVerdict').textContent=''; $('#mNext').disabled=true; }
+  else { me.style.display='block'; me.style.left=p+'%'; setV($('#mVerdict'),p); $('#mNext').disabled=false; }
+  $('#mNext').textContent= mi<data.picks.length-1 ? '下一把' : '量完了';
+}
+function setV(el,p){ var v=verdict(p); el.textContent='照這把尺，你：'+v; el.classList.toggle('no',v!=='夠'); }
+(function(){
+  var bar=$('#mBar'), drag=false;
+  function at(e){ var r=bar.getBoundingClientRect(); var p=Math.max(2,Math.min(98,(e.clientX-r.left)/r.width*100)); data.marks[data.picks[mi]]=p; var me=$('#mMe'); me.style.display='block'; me.style.left=p+'%'; setV($('#mVerdict'),p); $('#mNext').disabled=false; }
+  bar.addEventListener('pointerdown',function(e){ drag=true; try{bar.setPointerCapture(e.pointerId);}catch(_){} at(e); });
+  bar.addEventListener('pointermove',function(e){ if(drag) at(e); });
+  ['pointerup','pointercancel'].forEach(function(n){ bar.addEventListener(n,function(){drag=false;}); });
+})();
+$('#mNext').addEventListener('click',function(){ if(mi<data.picks.length-1){ mi++; showM(); } else { fi=0; showF(); show('s4'); } });
 
-// ---- 它的尺 ----
-function buildRuler(sel,n){
-  var r=$(sel), h='', rows=Math.max(n,3), total=rows*10;
-  for(var i=0;i<=total;i++){ var y=(i/total*100).toFixed(2); var cls=i%10===0?'l':(i%5===0?'m':'s'); h+='<i class="'+cls+'" style="top:'+y+'%"></i>'; if(i%10===0 && i<total) h+='<b style="top:'+(((i+5)/total)*100).toFixed(2)+'%">'+(i/10+1)+'</b>'; }
-  r.innerHTML=h;
+// ---- 換一個地方：尺反過來，你沒動 ----
+var fi=0;
+function flipText(t){ var r=RULERS.filter(function(x){return x.t===t;})[0]; return r? r.f : (data.flips[t]||''); }
+function showF(){
+  var t=data.picks[fi], p=data.marks[t];
+  $('#fName').textContent=rname(t); $('#fStep').textContent='第 '+(fi+1)+' 把 / 共 '+data.picks.length+' 把';
+  $('#fL').innerHTML='不夠'; $('#fR').innerHTML='夠'; $('#fMe').style.left=p+'%'; setV($('#fVerdict'),p);
+  $('#fBox').classList.remove('on'); $('#fSame').classList.remove('on'); $('#fNext').style.visibility='hidden';
+  var isOwn=!RULERS.some(function(r){return r.t===t;});
+  $('#fOwn').style.display=isOwn?'block':'none'; $('#fOwnIn').value=data.flips[t]||''; $('#fOwnGo').disabled=!$('#fOwnIn').value.trim();
+  if(!isOwn) setTimeout(doFlip,1400);
 }
-function markHTML(c,i,del){ return '<div class="mk" data-i="'+i+'"><div class="tx">'+VOICE[data.voice||'parent'].a+'<em>'+esc(c)+'</em>，才夠。</div>'+(del?'<span class="x" title="拿掉">×</span>':'')+'</div>'; }
-function renderMarks(){
-  $('#marks').innerHTML=data.conds.map(function(c,i){return markHTML(c,i,true);}).join('');
-  buildRuler('#ruler',data.conds.length);
-  var n=data.conds.length;
-  $('#condCnt').textContent= n ? ('已經刻了 '+n+' 格'+(n<MINC?'（至少兩格）':'')+(n>=MAXC?'（最多六格）':'')) : '';
-  $('#toLook').disabled=n<MINC;
+$('#fOwnIn').addEventListener('input',function(){ $('#fOwnGo').disabled=!this.value.trim(); });
+$('#fOwnGo').addEventListener('click',function(){ data.flips[data.picks[fi]]=$('#fOwnIn').value.trim(); $('#fOwn').style.display='none'; doFlip(); });
+function doFlip(){
+  var t=data.picks[fi], p=data.marks[t];
+  $('#fText').textContent=flipText(t); $('#fBox').classList.add('on');
+  setTimeout(function(){
+    $('#fL').style.opacity='0'; $('#fR').style.opacity='0';
+    setTimeout(function(){ $('#fL').innerHTML='<span class="em">夠</span>'; $('#fR').innerHTML='不夠'; $('#fL').style.opacity='1'; $('#fR').style.opacity='1'; setV($('#fVerdict'),100-p); },650);
+  },1600);
+  setTimeout(function(){ $('#fSame').classList.add('on'); },3000);
+  setTimeout(function(){ $('#fNext').textContent= fi<data.picks.length-1?'下一把':'都換過了'; $('#fNext').style.visibility='visible'; },4200);
 }
-var warned='';
-function addCond(){
-  var v=$('#condIn').value.trim().replace(/^[你我]要/,'').replace(/[，,。]*才夠[。]*$/,'').replace(/[，,。]+$/,'');
-  if(!v){ return; }
-  if(data.voice==='parent' && /他|她|別人|對方|人家|大家/.test(v) && warned!==v){ warned=v; $('#condWarn').style.display='block'; $('#condIn').focus(); return; }
-  warned=''; $('#condWarn').style.display='none';
-  $('#condIn').value=''; $('#condIn').focus();
-  if(data.conds.length>=MAXC||data.conds.indexOf(v)>=0) return;
-  data.conds.push(v); renderMarks();
-}
-$('#condIn').addEventListener('input',function(){ if(warned && this.value.trim()!==warned){ $('#condWarn').style.display='none'; } });
-$('#condAdd').addEventListener('click',addCond);
-bindEnter($('#condIn'),addCond);
-$('#marks').addEventListener('click',function(e){ var m=e.target.closest('.mk'); if(!m) return; data.conds.splice(+m.getAttribute('data-i'),1); renderMarks(); });
+$('#fNext').addEventListener('click',function(){ if(fi<data.picks.length-1){ fi++; showF(); } else toAll(); });
 
-// ---- 看著這把尺 ----
-$('#toLook').addEventListener('click',function(){
-  try{ localStorage.setItem('aixue_l3_rulers',JSON.stringify(data.conds.map(full))); localStorage.setItem('aixue_l3_voice',data.voice); localStorage.setItem('aixue_l3_said',data.said); }catch(e){}
-  $('#marks2').innerHTML=data.conds.map(function(c,i){return markHTML(c,i,false);}).join('');
-  buildRuler('#ruler2',data.conds.length);
+// ---- 全部看一眼 ----
+function toAll(){
+  $('#allRows').innerHTML=data.picks.map(function(t){ var p=data.marks[t]; return '<div class="row"><span class="n">'+esc(rname(t))+'</span><span class="a">'+verdict(p)+'</span><span class="b">→ '+verdict(100-p)+'</span></div>'; }).join('');
+  try{ localStorage.setItem('aixue_l3_rulers',JSON.stringify(data.picks.map(rname))); }catch(e){}
   show('s5');
   fuse('#fuseLine',dbl(),function(){ var b=$('#toQ'); b.style.visibility='visible'; b.style.opacity='1'; });
-});
+}
 
 // ---- 一個問題（不作答）----
-$('#toQ').addEventListener('click',function(){
-  show('s6');
-  fuse('#fuseLine2',dbl(),function(){ $('#qBottom').classList.add('on'); chkSend(); });
-});
+$('#toQ').addEventListener('click',function(){ show('s6'); fuse('#fuseLine2',dbl(),function(){ $('#qBottom').classList.add('on'); chkSend(); }); });
 function chkSend(){ var ok=!!$('#nick').value.trim(); $('#send').style.display=ok?'inline-block':'none'; }
 $('#nick').addEventListener('input',chkSend);
+function lines(){ return data.picks.map(function(t){ var p=data.marks[t]; return rname(t)+'　'+verdict(p)+' → '+verdict(100-p)+'（'+flipText(t)+'）'; }); }
 $('#send').addEventListener('click',function(){
   var btn=this,msg=$('#sendMsg'); msg.style.color=''; msg.textContent='送出中……'; btn.disabled=true;
   fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify({name:$('#nick').value.trim(),lesson:'第三堂 練習一',answers:[{q:'那一刻',a:data.moment},{q:'瓦薩那說（'+(data.voice==='child'?'像孩子':'像大人')+'）',a:data.said},{q:'它的尺',a:data.conds.map(full).join('\n')}]})})
+    body:JSON.stringify({name:$('#nick').value.trim(),lesson:'第三堂 練習一',answers:[{q:'我的尺',a:lines().join('\n')}]})})
     .then(function(r){return r.json();})
     .then(function(res){ if(!res||!res.ok) throw new Error(); show('s7'); })
     .catch(function(){ msg.style.color='#b4524a'; msg.textContent='送出沒成功，請再按一次。'; btn.disabled=false; });
@@ -474,9 +464,9 @@ $('#againBtn').addEventListener('click',function(){ location.reload(); });
 $('#dlBtn').addEventListener('click',function(){
   function pad(n){return String(n).padStart(2,'0');}
   var d=new Date(),st=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-  var L=['# 練習愛自己 · 第三堂 · 它的尺','','> 日期：'+st,'','## 那一刻','',data.moment,'','## 瓦薩那說（'+(data.voice==='child'?'像一個孩子':'像一個大人')+'）','','「'+data.said+'」','','## 它的尺',''];
-  data.conds.forEach(function(c){ L.push('- '+full(c)); });
-  L.push('','## 一個問題','','這把尺上，有沒有哪一格，量到了，它就說「夠了」？','','## 帶走一句','','「不夠」，是比出來的。','');
+  var L=['# 練習愛自己 · 第三堂 · 它的尺','','> 日期：'+st,'','## 我的尺',''];
+  lines().forEach(function(x){ L.push('- '+x); });
+  L.push('','## 一個問題','','這些尺，是誰放進你心裡的？','','## 帶走一句','','我一點都沒變。變的，是尺。','');
   var blob=new Blob([L.join('\n')],{type:'text/markdown;charset=utf-8'});
   var u=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=u; a.download='練習愛自己_它的尺_'+st.replace(/-/g,'')+'.md';
