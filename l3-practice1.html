@@ -517,7 +517,7 @@ $('#mDone').addEventListener('click',function(){ if(ri<2) startRound(ri+1); else
 // ---- 尺上的人：走來走去，兩倍時間，然後全暗 ----
 var PERSON='<svg viewBox="0 0 18 40"><circle cx="9" cy="6" r="5" fill="currentColor"/><path d="M9 12 L9 26 M9 15 L3 22 M9 15 L15 22 M9 26 L4 38 M9 26 L14 38" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>';
 function toWalk(){
-  try{ localStorage.setItem('aixue_l3_place',JSON.stringify(data.place)); }catch(e){}
+  try{ localStorage.setItem('aixue_l3_place',JSON.stringify(data.place)); var d3=data.rounds[2]; localStorage.setItem('aixue_l3_self',JSON.stringify((d3.goods||[]).map(function(w){return {w:w,p:d3.pos[w]};}))); }catch(e){}
   var w=$('#walk'), h='', cols=['#2F6F73','#22555A','#B0743A','#5B6A72','#6FA3A3','#8A6A33'];
   for(var i=0;i<16;i++){ var a=Math.random()*94, b=Math.random()*94; h+='<div class="pp" style="color:'+cols[i%cols.length]+';--a:'+a.toFixed(1)+'%;--b:'+b.toFixed(1)+'%;--d:'+(4+Math.random()*6).toFixed(1)+'s;--dl:-'+(Math.random()*5).toFixed(1)+'s;bottom:'+(76+(i%3)*3)+'px">'+PERSON+'</div>'; }
   w.insertAdjacentHTML('beforeend',h);
