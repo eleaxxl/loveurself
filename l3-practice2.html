@@ -181,6 +181,13 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .lu.in{border-left:4px solid #2F6F73}
 .reveal2{opacity:0;transition:opacity 1.6s}
 .reveal2.on{opacity:1}
+/* ===== 故事 ===== */
+.stimg{margin:14px 0 6px;border-radius:14px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.12)}
+.stimg img{display:block;width:100%;height:auto}
+.sth{font-size:22px;letter-spacing:3px;color:var(--teal-deep);text-align:center;margin:16px 0 6px}
+.story{max-width:560px;margin:0 auto;text-align:left}
+.story p{font-size:17px;line-height:2;margin:0 0 14px;color:var(--ink);text-align:justify}
+.stlast{display:block;text-align:center;font-size:20px;font-weight:700;letter-spacing:2px;color:var(--teal-deep);margin-top:20px}
 </style>
 </head>
 <body>
@@ -194,8 +201,59 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
       <div class="sub">一個小練習</div>
     </header>
     <hr class="rule">
-    <p class="lead center">回到這一週，<br>某一次，跟人較勁的時刻。</p>
-    <div class="center mt"><button class="b go" id="toMed">開始</button></div>
+    <p class="lead center">開始之前，<br>先讀一個九百多年前的故事。</p>
+    <div class="center mt"><button class="b go" data-next="st1">開始</button></div>
+  </section>
+
+  <!-- 故事 1 -->
+  <section class="stage" id="st1">
+    <header class="top"><div class="kicker">兩 把 尺　·　1 / 3</div></header>
+    <figure class="stimg"><img src="l3p2-story1.jpg" alt=""></figure>
+    <h2 class="sth">兩個好朋友</h2>
+    <div class="story">
+      <p>北宋有兩個人，一個叫王安石，一個叫司馬光。</p>
+      <p>他們差不多年紀，都很年輕就考中進士，都有學問、有操守，生活簡樸，不貪財、不好色。年輕時同在京城做官，常常往來，彼此欣賞。</p>
+      <p>後來，王安石當上宰相，開始變法。他相信國家病了，要大刀闊斧地改。司馬光也知道國家有病，但他相信藥下得太猛，會傷了百姓。</p>
+      <p>司馬光寫了很長的信勸他。王安石回信，客客氣氣，但一步也不退。信裡有一句話：我們交往這麼久，可是每次議事都談不攏，因為我們手上拿的方法，本來就不一樣。</p>
+      <p>兩個人都是為了國家好，兩個人都覺得自己是對的。</p>
+      <p>司馬光離開了朝廷，在洛陽住了十五年，埋頭寫一部大書，叫《資治通鑑》。</p>
+    </div>
+    <div class="center mt"><button class="b go" data-next="st2">往下讀</button></div>
+  </section>
+
+  <!-- 故事 2 -->
+  <section class="stage" id="st2">
+    <header class="top"><div class="kicker">兩 把 尺　·　2 / 3</div></header>
+    <figure class="stimg"><img src="l3p2-story2.jpg" alt=""></figure>
+    <h2 class="sth">一個回來，兩個離開</h2>
+    <div class="story">
+      <p>十五年後，皇帝過世，司馬光回到京城當宰相。他做的第一件事，就是把王安石的新法一條一條廢掉，幾乎一條不留。</p>
+      <p>有一位年輕人看不下去，他叫蘇東坡。他也反對過王安石，被新法那一派的人關進牢裡，貶到黃州。可是他覺得，新法裡有幾條其實是好的，不該全廢。他去跟司馬光爭，爭不過，回到家氣得大喊：「司馬牛！司馬牛！」</p>
+      <p>消息傳到南方。王安石聽說，連他最在意的那條法也被廢了，那年春天，抑鬱而終。司馬光說，要用厚禮安葬他。</p>
+      <p>同一年秋天，司馬光也過世了。</p>
+    </div>
+    <div class="center mt"><button class="b go" data-next="st3">往下讀</button></div>
+  </section>
+
+  <!-- 故事 3 -->
+  <section class="stage" id="st3">
+    <header class="top"><div class="kicker">兩 把 尺　·　3 / 3</div></header>
+    <figure class="stimg"><img src="l3p2-story3.jpg" alt=""></figure>
+    <h2 class="sth">架沒有停</h2>
+    <div class="story">
+      <p>兩個人都走了，架卻沒有停。</p>
+      <p>不到十年，王安石那一派的人回來了。他們把司馬光的墓碑砸了，差一點把他的棺材挖出來。後來又把司馬光、蘇東坡等三百多人列成「奸黨」，名字刻在石碑上，立在全國各地。</p>
+      <p>蘇東坡呢？他被兩邊輪流貶，一路貶到海南島。</p>
+      <p>一場關於「怎樣治國才對」的爭論，打了五十年，比兩個人的一生都長。</p>
+      <p><span class="stlast">他們一開始，只是意見不同。</span></p>
+    </div>
+    <div class="center mt"><button class="b go" data-next="s0b">讀完了</button></div>
+  </section>
+
+  <!-- 0b 回到自己 -->
+  <section class="stage" id="s0b">
+    <p class="lead center">現在，<br>回到這一週，<br>某一次，跟人較勁的時刻。</p>
+    <div class="center mt"><button class="b go" id="toMed">好</button></div>
   </section>
 
   <!-- 1 靜心 -->
@@ -342,6 +400,7 @@ function need(inp,btn){ var f=function(){ $(btn).disabled=!$(inp).value.trim(); 
 // ---- 靜心 ----
 var medSec=30;
 $('#toMed').addEventListener('click',function(){ show('s1'); });
+document.querySelectorAll('[data-next]').forEach(function(b){ b.addEventListener('click',function(){ show(b.dataset.next); }); });
 $('#medOpts').addEventListener('click',function(e){ var o=e.target.closest('.opt'); if(!o)return; $$('#medOpts .opt').forEach(function(x){x.classList.remove('sel');}); o.classList.add('sel'); medSec=parseInt(o.getAttribute('data-sec'),10); $('#medCustom').value=''; });
 $('#medCustom').addEventListener('input',function(){ $$('#medOpts .opt').forEach(function(x){x.classList.remove('sel');}); var v=parseInt(this.value,10); if(!isNaN(v)) medSec=v; });
 document.querySelector('#medOpts .opt').classList.add('sel');
