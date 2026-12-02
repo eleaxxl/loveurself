@@ -252,7 +252,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 
   <!-- 0b 回到自己 -->
   <section class="stage" id="s0b">
-    <p class="lead center">現在，<br>回到這一週，<br>某一次，跟人較勁的時刻。</p>
+    <p class="lead center">現在，<br>回到你的生命裡，<br>印象最深的一次，跟別人吵架的時刻。</p>
     <div class="center mt"><button class="b go" id="toMed">好</button></div>
   </section>
 
@@ -268,7 +268,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
           <div class="opt" data-sec="90">90 秒</div>
         </div>
         <div class="custom"><input id="medCustom" type="text" inputmode="numeric" placeholder="自訂秒數"></div>
-        <p class="hint" style="margin-top:18px">閉上眼。<br>回到這一週，某一次跟人意見不同的時刻。<br>那個人的臉、那時候的空氣，讓它浮上來。<br>聽見磬聲，再張開眼。</p>
+        <p class="hint" style="margin-top:18px">閉上眼。<br>回到你生命中，印象最深的一次跟別人吵架。<br>那個人的臉、那時候的空氣，讓它浮上來。<br>聽見磬聲，再張開眼。</p>
         <div class="center mt"><button class="b go" id="medStart">靜心開始</button></div>
       </div>
       <div id="medRun" style="display:none">
@@ -281,11 +281,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <!-- 2 那一場 -->
   <section class="stage" id="s2">
     <header class="top"><div class="kicker">那 一 場</div></header>
-    <div id="recBox" style="display:none">
-      <p class="lead">你這一週記下的「權力鬥爭」，挑一筆：</p>
-      <div class="picks" id="picks"></div>
-      <p class="hint center">或自己寫：</p>
-    </div>
+    <p class="lead">在你生命中印象最深的「跟別人吵架」，挑一場：</p>
     <div class="fld"><div class="ask">跟誰？</div><input class="line" id="who" type="text" maxlength="20" placeholder="先生、同事、媽媽……"></div>
     <div class="fld" style="margin-top:14px"><div class="ask">在爭什麼？</div><textarea id="what" placeholder="用一兩句話寫下來" style="min-height:70px"></textarea></div>
     <div class="center mt"><button class="b go" id="toA" disabled>就是這一場</button></div>
@@ -308,39 +304,47 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     <div class="center mt"><button class="b go" id="toC" disabled>寫好了</button></div>
   </section>
 
-  <!-- 5 轉向自己 -->
+  <!-- 5 對瓦薩那說 -->
   <section class="stage" id="s5">
     <div class="ctx"><span class="lb">那 個 應 該</span><span class="cB"></span></div>
-    <p class="qq">這把尺，你也拿來量過自己嗎？</p>
-    <p class="lead center">當你自己做不到「<span class="cBcore"></span>」的時候，<br>你心裡那個聲音，怎麼說你？</p>
-    <textarea id="cVoice" placeholder="用它的口氣寫下來" style="min-height:70px"></textarea>
-    <div class="center mt"><button class="b go" id="toD" disabled>寫好了</button></div>
+    <div id="vSetup">
+      <p class="lead center">閉上眼睛，在你心中，召喚瓦薩那。<br>請你對瓦薩那大聲說：</p>
+      <p class="qq">「你應該<span class="cBcore"></span>，才對！」</p>
+      <p class="lead center">帶著憤怒，至少說三次。<br>等瓦薩那回應之後，睜開眼睛。</p>
+      <div class="center mt"><button class="b go" id="vStart">開始</button></div>
+    </div>
+    <div id="vRun" style="display:none">
+      <div class="breath"></div>
+      <div class="sitting">閉上眼……</div>
+      <div class="center" style="min-height:64px;margin-top:22px"><button class="b go" id="vOpen" style="visibility:hidden;opacity:0;transition:opacity 1.2s">我睜開眼了</button></div>
+    </div>
   </section>
-
-  <!-- 6 頂回去 -->
+  <!-- 6 回應 -->
   <section class="stage" id="s6">
-    <div class="ctx"><span class="lb">那 個 聲 音 說</span><span class="cC"></span></div>
-    <p class="qq">被它這樣說的時候，<br>你怎麼頂回去？</p>
-    <textarea id="dBack" placeholder="照你心裡的原話寫" style="min-height:70px"></textarea>
+    <div class="ctx"><span class="lb">我 對 瓦 薩 那 說</span><span class="cYou"></span></div>
+    <div class="fld"><div class="ask">瓦薩那如何回應你？</div><textarea id="vReply" placeholder="照它的原話寫" style="min-height:70px"></textarea></div>
+    <div class="fld" style="margin-top:18px"><div class="ask">你如何回應瓦薩那？</div><textarea id="vBack" placeholder="照你心裡的原話寫" style="min-height:70px"></textarea></div>
     <div class="center mt"><button class="b go" id="toE" disabled>寫好了</button></div>
   </section>
-
-  <!-- 7 並排 -->
+  <!-- 7 靜心 -->
   <section class="stage" id="s7">
-    <div class="lineup">
-      <div class="lu out" id="l1"><div class="lb">我對<span class="cWho"></span>說</div><div class="tx cA"></div></div>
-      <div class="lu out" id="l2"><div class="lb">我心裡的尺</div><div class="tx cB"></div></div>
-      <div class="lu in" id="l3"><div class="lb">那個聲音對我說</div><div class="tx cC"></div></div>
-      <div class="lu in" id="l4"><div class="lb">我頂回去</div><div class="tx cD"></div></div>
+    <div class="med">
+      <div id="m2Setup">
+        <p class="lead center">閉上眼，靜心。<br>聽見磬聲，再張開眼。</p>
+        <div class="center mt"><button class="b go" id="m2Start">開始</button></div>
+      </div>
+      <div id="m2Run" style="display:none">
+        <div class="breath"></div>
+        <div class="sitting" id="m2Sit">閉上眼……</div>
+        <div class="center" style="min-height:64px;margin-top:22px"><button class="b go" id="toF" style="visibility:hidden;opacity:0;transition:opacity 1.2s">繼續</button></div>
+      </div>
     </div>
-    <div class="fuse" style="margin-top:26px"><div class="fuseline" id="fuseL"></div></div>
-    <div class="center" style="min-height:64px;margin-top:22px"><button class="b go" id="toF" style="visibility:hidden;opacity:0;transition:opacity 1.2s">繼續</button></div>
   </section>
-
-  <!-- 8 它的形狀 -->
+  <!-- 8 自我攻擊 + 送出 -->
   <section class="stage" id="s8">
-    <p class="qq">如果這把尺有形狀，<br>它現在，是什麼樣子？</p>
-    <textarea id="eShape" placeholder="寫下你看到的" style="min-height:70px"></textarea>
+    <p class="lead center">經歷過剛剛的過程，想一想，</p>
+    <p class="qq">你平常是如何自我攻擊？</p>
+    <textarea id="eAttack" placeholder="寫下來……" style="min-height:90px"></textarea>
     <div class="fld" style="margin-top:22px"><div class="ask">做完這個練習，你的感想是——</div><textarea id="feel" placeholder="寫下來……" style="min-height:80px"></textarea></div>
     <div style="max-width:420px;margin:22px auto 0;text-align:left">
       <div class="hint" style="margin-bottom:6px">你的暱稱（送出給引導人需要）</div>
@@ -349,7 +353,6 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     <div class="center mt"><button class="b go" id="send" style="display:none">送出，繼續</button></div>
     <div class="hint center" id="sendMsg" style="margin-top:12px;min-height:1.4em"></div>
   </section>
-
   <!-- 9 留念 -->
   <section class="stage" id="s9">
     <div class="keep">
@@ -411,21 +414,12 @@ $('#medStart').addEventListener('click',function(){
   setTimeout(function(){ bowl(); $('#medSit').textContent='慢慢張開眼。'; setTimeout(toPick,2200); }, medSec*1000);
 });
 
-// ---- 那一場（帶入「權力鬥爭」紀錄）----
-var recs=[];
+// ---- 那一場 ----
 function toPick(){
   try{ var cc=JSON.parse(localStorage.getItem('aixue_collect_v1')||'{}'); if(cc.nick) $('#nick').value=cc.nick; }catch(e){}
-  try{ var pw=JSON.parse(localStorage.getItem('aixue_power_v1')||'{}'); if(pw.nick&&!$('#nick').value) $('#nick').value=pw.nick;
-    recs=(pw.items||[]).slice().sort(function(a,b){ var sa=/我自己/.test(a.story||'')?1:0, sb=/我自己/.test(b.story||'')?1:0; return sa-sb || (b.ts||0)-(a.ts||0); }).slice(0,8); }catch(e){}
-  if(recs.length){
-    $('#recBox').style.display='block';
-    $('#picks').innerHTML=recs.map(function(r,i){ return '<div class="pk" data-i="'+i+'"><div class="w">跟 '+esc(r.story||'（沒寫）')+(r.date?'　·　'+esc(r.date):'')+'</div>'+esc(r.key)+'</div>'; }).join('');
-  }
+  try{ var pw=JSON.parse(localStorage.getItem('aixue_power_v1')||'{}'); if(pw.nick&&!$('#nick').value) $('#nick').value=pw.nick; }catch(e){}
   show('s2');
 }
-$('#picks').addEventListener('click',function(e){ var p=e.target.closest('.pk'); if(!p) return; var r=recs[+p.getAttribute('data-i')];
-  $$('#picks .pk').forEach(function(x){x.classList.toggle('sel',x===p);});
-  $('#who').value=/我自己/.test(r.story||'')?'':(r.story||''); $('#what').value=r.key||''; chk2(); if(!$('#who').value) $('#who').focus(); });
 function chk2(){ $('#toA').disabled=!($('#who').value.trim()&&$('#what').value.trim()); }
 ['#who','#what'].forEach(function(s){ $(s).addEventListener('input',chk2); });
 $('#toA').addEventListener('click',function(){ D.who=$('#who').value.trim(); D.what=$('#what').value.trim(); fill('cWho',D.who); fill('cWhat',D.what); show('s3'); setTimeout(function(){$('#aSay').focus();},400); });
@@ -435,25 +429,26 @@ $('#toB').addEventListener('click',function(){ D.a=$('#aSay').value.trim(); fill
 need('#bShould','#toC');
 $('#toC').addEventListener('click',function(){
   D.bcore=$('#bShould').value.trim().replace(/^應該/,'').replace(/[，,。]*才對[。]*$/,'');
-  D.b=D.who+'應該'+D.bcore+'，才對。'; fill('cB',D.b); fill('cBcore',D.bcore); show('s5'); setTimeout(function(){$('#cVoice').focus();},400); });
-need('#cVoice','#toD');
-$('#toD').addEventListener('click',function(){ D.c=$('#cVoice').value.trim(); fill('cC',q(D.c)); show('s6'); setTimeout(function(){$('#dBack').focus();},400); });
-need('#dBack','#toE');
-
-// ---- 並排：只是看 ----
-$('#toE').addEventListener('click',function(){
-  D.d=$('#dBack').value.trim(); fill('cD',q(D.d));
-  $$('.lu').forEach(function(x){x.classList.remove('on');}); var b=$('#toF'); b.style.visibility='hidden'; b.style.opacity='0';
-  show('s7');
-  ['#l1','#l2','#l3','#l4'].forEach(function(id,i){ setTimeout(function(){ $(id).classList.add('on'); }, 900+i*2200); });
-  setTimeout(function(){ fuse('#fuseL',dbl(),function(){ b.style.visibility='visible'; b.style.opacity='1'; }); }, 900+4*2200);
+  D.b=D.who+'應該'+D.bcore+'，才對。'; fill('cB',D.b); fill('cBcore',D.bcore); show('s5'); });
+function shown(b){ b.style.visibility='visible'; b.style.opacity='1'; }
+$('#vStart').addEventListener('click',function(){
+  D.you='你應該'+D.bcore+'，才對！'; fill('cYou',q(D.you));
+  $('#vSetup').style.display='none'; $('#vRun').style.display='block';
+  setTimeout(function(){ shown($('#vOpen')); }, medSec<=0?1500:15000);
+});
+$('#vOpen').addEventListener('click',function(){ show('s6'); setTimeout(function(){$('#vReply').focus();},400); });
+function chk6(){ $('#toE').disabled=!($('#vReply').value.trim()&&$('#vBack').value.trim()); }
+['#vReply','#vBack'].forEach(function(x){ $(x).addEventListener('input',chk6); });
+$('#toE').addEventListener('click',function(){ D.c=$('#vReply').value.trim(); D.d=$('#vBack').value.trim(); show('s7'); });
+$('#m2Start').addEventListener('click',function(){
+  $('#m2Setup').style.display='none'; $('#m2Run').style.display='block';
+  setTimeout(function(){ bowl(); $('#m2Sit').textContent='慢慢張開眼。'; shown($('#toF')); }, (medSec<=0?3:medSec)*1000);
 });
 $('#toF').addEventListener('click',function(){ show('s8'); chkSend(); });
-
 // ---- 它的形狀 + 送出 ----
-function chkSend(){ var ok=$('#eShape').value.trim()&&$('#feel').value.trim()&&$('#nick').value.trim(); $('#send').style.display=ok?'inline-block':'none'; }
-['#eShape','#feel','#nick'].forEach(function(s){ $(s).addEventListener('input',chkSend); });
-function rows(){ return [['那一場','跟'+D.who+'：'+D.what],['我對'+D.who+'說',D.a],['我心裡的尺',D.b],['那個聲音對我說',D.c],['我頂回去',D.d],['這把尺的形狀',$('#eShape').value.trim()],['感想',$('#feel').value.trim()]]; }
+function chkSend(){ var ok=$('#eAttack').value.trim()&&$('#feel').value.trim()&&$('#nick').value.trim(); $('#send').style.display=ok?'inline-block':'none'; }
+['#eAttack','#feel','#nick'].forEach(function(s){ $(s).addEventListener('input',chkSend); });
+function rows(){ return [['那一場','跟'+D.who+'：'+D.what],['我對'+D.who+'說',D.a],['我心裡的尺',D.b],['我對瓦薩那說',D.you],['瓦薩那如何回應我',D.c],['我如何回應瓦薩那',D.d],['我平常如何自我攻擊',$('#eAttack').value.trim()],['感想',$('#feel').value.trim()]]; }
 $('#send').addEventListener('click',function(){
   var btn=this,msg=$('#sendMsg'); msg.style.color=''; msg.textContent='送出中……'; btn.disabled=true;
   fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
