@@ -252,7 +252,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
       <div class="bigrl" id="bigrl"><span class="e l">不好</span><span class="e r">好</span></div>
     </div>
     <div class="tray" id="tray"></div>
-    <div class="hint center" id="placeHint" style="margin-top:10px">把亮起來的詞，拖到尺上你想放的位置。<br>放好的詞，隨時可以再拖。</div>
+    <div class="hint center" id="placeHint" style="margin-top:10px">把下面的詞，拖到尺上你想放的位置。<br>放好的詞，隨時可以再拖。</div>
     <div class="hint center" id="pairCnt"></div>
     <div class="center mt"><button class="b go" id="toR0" style="display:none">擺好了</button></div>
   </section>
@@ -404,7 +404,7 @@ function toPlace(){
 }
 function showPair(){
   var pr=PAIRS[pi]; curW=data.place[pr[0]]==null?pr[0]:(data.place[pr[1]]==null?pr[1]:null);
-  $('#tray').innerHTML=pr.map(function(w){ return '<span class="tw'+(w===curW?' cur':'')+(data.place[w]!=null?' done':'')+'">'+esc(w)+'</span>'; }).join('');
+  $('#tray').innerHTML= curW ? '<span class="tw cur">'+esc(curW)+'</span>' : '';
   $('#pairCnt').textContent='第 '+(pi+1)+' 組 / 共 '+PAIRS.length+' 組';
   renderTags();
 }
