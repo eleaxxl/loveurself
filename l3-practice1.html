@@ -188,15 +188,17 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .fld{text-align:left}
 .board{position:relative;margin:30px 0 0}
 .tags{position:relative;height:var(--th,60px);transition:height .3s}
-.tag{position:absolute;transform:translateX(-50%);font-size:14px;font-weight:700;letter-spacing:1px;color:var(--teal-deep);background:var(--paper);border:1px solid var(--teal);border-radius:999px;padding:1px 10px;white-space:nowrap;cursor:pointer;transition:left .25s,top .25s}
-.tag:after{content:"";position:absolute;left:50%;top:100%;width:1px;height:var(--stem,6px);background:var(--teal);opacity:.5}
-.tag.cur{background:var(--light);border-color:var(--light);color:#fff}
+.ghost{position:fixed;z-index:50;transform:translate(-50%,-50%);pointer-events:none;font-size:24px;font-weight:700;letter-spacing:2px;color:#fff;background:var(--light);border-radius:999px;padding:6px 24px;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.wtag.drag{z-index:5;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:none}
+.wtag{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;position:absolute;transform:translateX(-50%);font-size:14px;font-weight:700;letter-spacing:1px;color:var(--teal-deep);background:var(--paper);border:1px solid var(--teal);border-radius:999px;padding:1px 10px;white-space:nowrap;cursor:pointer;transition:left .25s,top .25s}
+.wtag:after{content:"";position:absolute;left:50%;top:100%;width:1px;height:var(--stem,6px);background:var(--teal);opacity:.5}
+.wtag.cur{background:var(--light);border-color:var(--light);color:#fff}
 .bigrl{position:relative;height:60px;border-radius:12px;background:linear-gradient(90deg,#E9D3A6,#DDBF85);border:1px solid #C9A764;cursor:crosshair;touch-action:none}
 .bigrl i{position:absolute;bottom:0;width:1.5px;background:#8A6A33;opacity:.7}
 .bigrl .e{position:absolute;top:100%;margin-top:6px;font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:2px;color:#8A6A33}
 .bigrl .e.l{left:0}.bigrl .e.r{right:0}
 .tray{display:flex;gap:18px;justify-content:center;align-items:center;margin:56px 0 22px;min-height:64px}
-.tw{font-size:24px;font-weight:700;letter-spacing:2px;color:var(--teal-deep);background:var(--paper);border:1.5px dashed var(--teal);border-radius:999px;padding:6px 24px;animation:floatup .7s ease both}
+.tw{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;font-size:24px;font-weight:700;letter-spacing:2px;color:var(--teal-deep);background:var(--paper);border:1.5px dashed var(--teal);border-radius:999px;padding:6px 24px;animation:floatup .7s ease both}
 .tw.cur{border-style:solid;background:var(--light);border-color:var(--light);color:#fff;box-shadow:0 6px 16px rgba(217,164,65,.35)}
 .tw.done{opacity:.3}
 @keyframes floatup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -250,7 +252,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
       <div class="bigrl" id="bigrl"><span class="e l">不好</span><span class="e r">好</span></div>
     </div>
     <div class="tray" id="tray"></div>
-    <div class="hint center" id="placeHint" style="margin-top:10px">亮起來的那個詞，在尺上點一下，就放上去了。<br>放好的詞，點一下可以重新擺。</div>
+    <div class="hint center" id="placeHint" style="margin-top:10px">把亮起來的詞，拖到尺上你想放的位置。<br>放好的詞，隨時可以再拖。</div>
     <div class="hint center" id="pairCnt"></div>
     <div class="center mt"><button class="b go" id="toR0" style="display:none">擺好了</button></div>
   </section>
@@ -413,27 +415,45 @@ function renderTags(){
     var x=data.place[w]/100*W, half=(w.length*14+24)/2, L=0;
     while(lv[L]!=null && lv[L]>x-half-4) L++;
     lv[L]=x+half;
-    h+='<span class="tag'+(w===curW?' cur':'')+'" data-w="'+esc(w)+'" style="left:'+data.place[w]+'%;bottom:'+(6+L*26)+'px;--stem:'+(6+L*26)+'px">'+esc(w)+'</span>';
+    h+='<span class="wtag'+(w===curW?' cur':'')+'" data-w="'+esc(w)+'" style="left:'+data.place[w]+'%;bottom:'+(6+L*26)+'px;--stem:'+(6+L*26)+'px">'+esc(w)+'</span>';
   });
   box.style.setProperty('--th',(Math.max(lv.length,1)*26+16)+'px'); box.innerHTML=h;
 }
-$('#bigrl').addEventListener('click',function(e){
-  if(!curW) return; var r=this.getBoundingClientRect();
-  data.place[curW]=Math.max(3,Math.min(97,(e.clientX-r.left)/r.width*100));
+function placeWord(w,p){
+  data.place[w]=Math.max(3,Math.min(97,p));
   var pr=PAIRS[pi];
+  if(pr.indexOf(w)<0){ renderTags(); return; }
   if(data.place[pr[0]]!=null && data.place[pr[1]]!=null){
     curW=null; renderTags(); $('#tray').innerHTML='';
-    var nx=PAIRS.findIndex(function(p){ return data.place[p[0]]==null||data.place[p[1]]==null; });
-    if(nx>=0){ pi=nx; setTimeout(showPair,550); }
+    var nx=PAIRS.findIndex(function(q){ return data.place[q[0]]==null||data.place[q[1]]==null; });
+    if(nx>=0){ pi=nx; setTimeout(showPair,450); }
     else { $('#pairCnt').textContent='十二組都擺好了'; $('#toR0').style.display='inline-block'; }
   } else showPair();
+}
+function rulerPct(x){ var r=$('#bigrl').getBoundingClientRect(); return (x-r.left)/r.width*100; }
+function overBoard(x,y){ var r=$('#bigrl').getBoundingClientRect(), t=$('#tags').getBoundingClientRect(); return x>=r.left-20 && x<=r.right+20 && y>=t.top-30 && y<=r.bottom+40; }
+// 從下面拖一個詞上來
+$('#tray').addEventListener('pointerdown',function(e){
+  var t=e.target.closest('.tw'); if(!t||t.classList.contains('done')) return; e.preventDefault();
+  var w=t.textContent; curW=w;
+  $('#tray').querySelectorAll('.tw').forEach(function(x){ x.classList.toggle('cur',x===t); });
+  var g=document.createElement('div'); g.className='ghost'; g.textContent=w; g.style.left=e.clientX+'px'; g.style.top=e.clientY+'px'; document.body.appendChild(g);
+  t.style.opacity='.25';
+  function mv(ev){ g.style.left=ev.clientX+'px'; g.style.top=ev.clientY+'px'; }
+  function up(ev){ document.removeEventListener('pointermove',mv); document.removeEventListener('pointerup',up); document.removeEventListener('pointercancel',up); g.remove(); t.style.opacity='';
+    if(ev.type==='pointerup' && overBoard(ev.clientX,ev.clientY)) placeWord(w,rulerPct(ev.clientX)); }
+  document.addEventListener('pointermove',mv); document.addEventListener('pointerup',up); document.addEventListener('pointercancel',up);
 });
-$('#tags').addEventListener('click',function(e){
-  var t=e.target.closest('.tag'); if(!t) return; var w=t.getAttribute('data-w');
-  pi=PAIRS.findIndex(function(p){return p.indexOf(w)>=0;}); curW=w;
-  $('#tray').innerHTML=PAIRS[pi].map(function(x){ return '<span class="tw'+(x===curW?' cur':'')+(data.place[x]!=null&&x!==curW?' done':'')+'">'+esc(x)+'</span>'; }).join('');
-  $('#pairCnt').textContent='重新擺「'+w+'」：在尺上點一下'; renderTags();
+// 已經放好的詞，隨時再拖
+$('#tags').addEventListener('pointerdown',function(e){
+  var t=e.target.closest('.wtag'); if(!t) return; e.preventDefault();
+  var w=t.getAttribute('data-w'); t.classList.add('drag');
+  function mv(ev){ var p=Math.max(3,Math.min(97,rulerPct(ev.clientX))); t.style.left=p+'%'; data.place[w]=p; }
+  function up(){ document.removeEventListener('pointermove',mv); document.removeEventListener('pointerup',up); document.removeEventListener('pointercancel',up); renderTags(); }
+  document.addEventListener('pointermove',mv); document.addEventListener('pointerup',up); document.addEventListener('pointercancel',up);
 });
+// 也可以直接在尺上點一下
+$('#bigrl').addEventListener('click',function(e){ if(curW) placeWord(curW,rulerPct(e.clientX)); });
 window.addEventListener('resize',function(){ if($('#s2').classList.contains('on')) renderTags(); });
 $('#toR0').addEventListener('click',function(){ startRound(0); });
 
