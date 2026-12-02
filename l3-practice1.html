@@ -277,7 +277,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <!-- 3 誰 + 挑五組 -->
   <section class="stage" id="s3">
     <header class="top"><div class="kicker" id="rKick"></div><h1 style="font-size:24px" id="rTitle"></h1></header>
-    <p class="lead center" style="margin-top:14px">挑五組，來量一量<span id="rWho2"></span>。</p>
+    <p class="lead center" style="margin-top:14px">挑八組，來量一量<span id="rWho2"></span>。</p>
     <div class="picks" id="picks"></div>
     <div class="ownpair">
       <div class="hint center" style="margin-bottom:6px">也可以自己寫一組：</div>
@@ -357,7 +357,7 @@ var ENDPOINT='https://script.google.com/macros/s/AKfycbwR3tw7oG54pWdmZtWVjt24iAm
 // 十二個形容詞（六組相對）
 var PAIRS=[['胖','瘦'],['高','矮'],['認真','隨便'],['有錢','沒錢'],['外向','內向'],['年輕','老'],['聰明','笨'],['堅強','脆弱'],['勤快','懶惰'],['溫柔','強勢'],['獨立','依賴'],['白','黑']];
 var WORDS=[].concat.apply([],PAIRS);
-var NPICK=5;
+var NPICK=8;
 var ROUNDS=[
   {kick:'量 一 量 · 第 一 次',title:'一個你欣賞的人',ask:'閉上眼，<br>想一個你欣賞、喜歡，或羨慕的人。<br>讓他的樣子，慢慢浮上來。'},
   {kick:'量 一 量 · 第 二 次',title:'一個你討厭的人',ask:'閉上眼，<br>想一個你討厭、難以忍受，或怨恨的人。<br>讓他的樣子，慢慢浮上來。'},
@@ -509,7 +509,7 @@ $('#toMeasure').addEventListener('click',function(){
   $('#mKick').textContent=ROUNDS[ri].kick; $('#mWho').textContent= ri===2?'你自己':d.who;
   show('s4');
   boardB=new Board({rl:'#bigrl2',tags:'#tags2',tray:'#tray2',words:d.goods,store:d.pos,onCount:function(n,t){
-    $('#cnt2').textContent= n<t ? ('第 '+(n+1)+' 個 / 共 '+t+' 個') : '五個都量好了';
+    $('#cnt2').textContent= n<t ? ('第 '+(n+1)+' 個 / 共 '+t+' 個') : '八個都量好了';
     $('#mDone').style.display= n>=t ? 'inline-block':'none'; }});
 });
 $('#mDone').addEventListener('click',function(){ if(ri<2) startRound(ri+1); else toWalk(); });
