@@ -198,6 +198,25 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .bub.on{opacity:1}
 .bub.me{left:0;border-color:#2F6F73;color:#22555A}
 .bub.va{right:0;border-color:#B0743A;color:#8A4A22;top:78px}
+.scene2{position:relative;padding-top:20px}
+.scene2 svg{width:100%;height:auto;display:block}
+.say2{position:absolute;top:0;left:6%;max-width:46%;background:var(--paper);border:1.5px solid #5B6A72;border-radius:16px;padding:10px 16px;font-size:18px;line-height:1.6;color:var(--ink);opacity:0;transition:opacity .5s}
+.say2.on{opacity:1}
+.cap{min-height:2.4em;text-align:center;font-size:20px;letter-spacing:1px;color:var(--ink);margin-top:12px;opacity:0;transition:opacity .5s}
+.cap.on{opacity:1}
+.tapeAnim{animation:tape 2.4s ease-in-out infinite alternate}
+@keyframes tape{from{transform:rotate(-3deg) translateY(0)}to{transform:rotate(-3deg) translateY(-22px)}}
+.rulerArm1{transform-origin:20px -55px;animation:poke1 1.6s ease-in-out infinite alternate}
+.rulerArm2{transform-origin:-20px -55px;animation:poke2 1.6s ease-in-out infinite alternate;animation-delay:.8s}
+@keyframes poke1{from{transform:rotate(-18deg)}to{transform:rotate(14deg)}}
+@keyframes poke2{from{transform:rotate(18deg)}to{transform:rotate(-14deg)}}
+section.dark3{position:fixed;inset:0;z-index:30;background:#0d1214;max-width:none;display:none;align-items:center;justify-content:center}
+section.dark3.on{display:flex}
+.scene3{width:min(640px,92vw);text-align:center}
+.scene3 svg{width:100%;height:auto;opacity:0;animation:fadein 2s ease .4s forwards}
+.q3{color:#EDE8DA;font-size:24px;font-weight:700;letter-spacing:2px;line-height:1.9;margin:26px 0 10px;opacity:0;animation:fadein 2s ease 1.6s forwards}
+@keyframes fadein{to{opacity:1}}
+.scene3 .fuse .fuseline{background:#EDE8DA}
 .reveal2{opacity:0;transition:opacity 1.6s}
 .reveal2.on{opacity:1}
 .bigq3{font-size:22px;font-weight:700;letter-spacing:1.5px;color:var(--teal-deep);line-height:1.9;text-align:center;margin:10px 0}
@@ -252,24 +271,52 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     <div class="center mt"><button class="b go" id="toWhip" disabled>寫好了</button></div>
   </section>
 
-  <!-- 3 尺變成鞭子 -->
+  <!-- 3a 裁縫師 -->
   <section class="stage" id="s3">
-    <div class="scene" id="whipScene">
-      <svg viewBox="0 0 600 300" aria-hidden="true">
-        <g class="rulerShape" id="rulerShape">
-          <rect x="120" y="138" width="360" height="34" rx="6" fill="#E3C890" stroke="#C9A764"/>
-          <g stroke="#8A6A33" stroke-width="1.5" opacity=".7"><path d="M150 172v-10M180 172v-10M210 172v-16M240 172v-10M270 172v-10M300 172v-20M330 172v-10M360 172v-10M390 172v-16M420 172v-10M450 172v-10"/></g>
+    <div class="scene2">
+      <svg viewBox="0 0 600 300" aria-label="裁縫師拿著皮尺，幫客人量身">
+        <g transform="translate(400 260)">
+          <circle cx="0" cy="-150" r="18" fill="#B8C4C2"/>
+          <path d="M0 -130 L0 -60 M0 -118 L-70 -112 M0 -118 L70 -112 M0 -60 L-18 0 M0 -60 L18 0" stroke="#B8C4C2" stroke-width="11" stroke-linecap="round" fill="none"/>
         </g>
-        <g id="whip" opacity="0">
-          <rect x="96" y="150" width="70" height="16" rx="7" fill="#8A6A33"/>
-          <path class="whipPath" id="whipPath" d="M166 158 C 260 150, 300 80, 380 110 S 500 220, 560 150" fill="none" stroke="#B9935A" stroke-width="5" stroke-linecap="round"/>
+        <g transform="translate(180 260)">
+          <circle cx="0" cy="-150" r="18" fill="#5B6A72"/>
+          <path d="M0 -130 L0 -60 M0 -118 L60 -128 M0 -118 L56 -100 M0 -60 L-18 0 M0 -60 L18 0" stroke="#5B6A72" stroke-width="11" stroke-linecap="round" fill="none"/>
         </g>
-        <g id="welts"></g>
+        <path id="tape" d="M238 -0" fill="none"/>
+        <rect x="240" y="150" width="226" height="12" rx="3" fill="#E9C46A" transform="rotate(-3 240 156)" class="tapeAnim"/>
       </svg>
-      <div id="lashes"></div>
+      <div class="say2" id="say1"></div>
     </div>
-    <div class="reveal2" id="whipQ">
-      <p class="bigq3">這把尺，<br>什麼時候，變成了鞭子？</p>
+  </section>
+
+  <!-- 3b 互相比劃 -->
+  <section class="stage" id="s3b">
+    <div class="scene2">
+      <svg viewBox="0 0 600 300" aria-label="兩個人拿著尺，在對方身上比劃">
+        <g class="sway" transform="translate(170 270)">
+          <g><circle cx="0" cy="-92" r="13" fill="#2F6F73"/><path d="M0 -78 L0 -30 M0 -66 L-22 -44 M0 -66 L22 -44 M0 -30 L-14 8 M0 -30 L14 8" stroke="#2F6F73" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+          <g class="rulerArm1"><rect x="20" y="-62" width="130" height="14" rx="3" fill="#E3C890" stroke="#C9A764"/></g>
+        </g>
+        <g class="sway2" transform="translate(430 270)">
+          <g><circle cx="0" cy="-92" r="13" fill="#B0743A"/><path d="M0 -78 L0 -30 M0 -66 L-22 -44 M0 -66 L22 -44 M0 -30 L-14 8 M0 -30 L14 8" stroke="#B0743A" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+          <g class="rulerArm2"><rect x="-150" y="-62" width="130" height="14" rx="3" fill="#E3C890" stroke="#C9A764"/></g>
+        </g>
+      </svg>
+      <div class="cap" id="cap2"></div>
+    </div>
+  </section>
+
+  <!-- 3c 尺與鞭子 -->
+  <section class="stage dark3" id="s3c">
+    <div class="scene3">
+      <svg viewBox="0 0 600 220" aria-label="一把尺與一條鞭子">
+        <rect x="70" y="92" width="210" height="26" rx="4" fill="#E3C890" stroke="#C9A764"/>
+        <g stroke="#8A6A33" stroke-width="1.4" opacity=".75"><path d="M90 118v-8M110 118v-8M130 118v-12M150 118v-8M170 118v-8M190 118v-12M210 118v-8M230 118v-8M250 118v-12"/></g>
+        <rect x="330" y="98" width="54" height="16" rx="7" fill="#7A5A2E"/>
+        <path d="M384 106 C 430 100, 450 60, 490 80 S 540 150, 560 110" fill="none" stroke="#B9935A" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <p class="q3">什麼時候，<br>這把尺，變成了鞭子？</p>
       <div class="fuse"><div class="fuseline" id="fuseW"></div></div>
       <div class="center" style="min-height:64px;margin-top:22px"><button class="b go" id="toBack" style="visibility:hidden;opacity:0;transition:opacity 1.2s">我看見了</button></div>
     </div>
@@ -393,25 +440,24 @@ function addOwn(){ var v=$('#ownIn').value.trim().replace(/[，,]?不夠$/,''); 
 $('#ownAdd').addEventListener('click',addOwn);
 $('#ownIn').addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){ e.preventDefault(); addOwn(); } });
 
-// ---- 尺變成鞭子 ----
+// ---- 裁縫師 → 互相比劃 → 尺與鞭子 ----
+var TAILOR=['你的手太長了。','你的腰太粗了。','你的腿太短了。','肩膀一高一低。'];
+var EACH=['你怎麼連這都做不好？','你要是再溫柔一點就好了。','你考試再多五分就好了。','你看看人家。'];
+function playLines(el,lines,gap,done){
+  var i=0; function nx(){ if(i>=lines.length){ el.classList.remove('on'); setTimeout(done,600); return; }
+    el.classList.remove('on'); setTimeout(function(){ el.textContent='「'+lines[i]+'」'; el.classList.add('on'); i++; setTimeout(nx,gap); },450); }
+  nx();
+}
 $('#toWhip').addEventListener('click',function(){
   show('s3');
-  $('#lashes').innerHTML=''; $('#welts').innerHTML=''; $('#whipQ').classList.remove('on');
-  $('#rulerShape').style.opacity='1'; $('#whip').setAttribute('opacity','0'); $('#whipPath').classList.remove('on');
-  setTimeout(function(){ $('#rulerShape').style.opacity='0'; $('#whip').setAttribute('opacity','1'); setTimeout(function(){ $('#whipPath').classList.add('on'); },50); },1800);
-  var lines=data.picks.map(function(w){return data.whip[w].trim();}), t=3800;
-  var W=['M190 60 q 60 -30 120 10','M300 240 q 70 -40 140 0','M140 230 q 50 -50 110 -20','M380 40 q 60 20 110 -10'];
-  lines.forEach(function(l,i){
-    setTimeout(function(){
-      var d=document.createElement('div'); d.className='lash'; d.textContent='「'+l+'」'; d.style.top=([0,250,40,210][i%4])+'px'; $('#lashes').appendChild(d);
-      $('#welts').insertAdjacentHTML('beforeend','<path class="welt" d="'+W[i%W.length]+'"/>');
-      requestAnimationFrame(function(){ d.classList.add('on'); var ws=$('#welts').querySelectorAll('.welt'); ws[ws.length-1].classList.add('on'); });
-    }, t+i*1700);
+  playLines($('#say1'),TAILOR,2300,function(){
+    show('s3b');
+    var mine=data.picks.map(function(w){return data.whip[w].trim();});
+    playLines($('#cap2'),EACH.concat(mine),2400,function(){
+      show('s3c'); $('#toBack').style.visibility='hidden'; $('#toBack').style.opacity='0';
+      setTimeout(function(){ fuse('#fuseW',dbl(),function(){ var b=$('#toBack'); b.style.visibility='visible'; b.style.opacity='1'; }); },3000);
+    });
   });
-  setTimeout(function(){
-    $('#whipQ').classList.add('on'); $('#whipQ').scrollIntoView({behavior:'smooth',block:'center'});
-    fuse('#fuseW',dbl(),function(){ var b=$('#toBack'); b.style.visibility='visible'; b.style.opacity='1'; });
-  }, t+lines.length*1700+800);
 });
 
 // ---- 頂回去 ----
