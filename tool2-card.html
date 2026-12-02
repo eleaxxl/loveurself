@@ -67,11 +67,11 @@ footer{margin-top:46px;color:var(--ink-soft);opacity:.6;font-family:var(--sans);
 
 /* ===== 列印：A4 直式，三張對折卡（左正面、右背面，沿中線往後折） ===== */
 .sheet{display:none}
-@page{size:A4;margin:0}
+@page{size:A4 landscape;margin:0}
 @media print{
   html,body{background:#fff}
   .screen{display:none}
-  .sheet{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9mm;width:210mm;height:297mm}
+  .sheet{display:grid;grid-template-columns:135.6mm 135.6mm;column-gap:16mm;row-gap:16mm;align-content:center;justify-content:center;width:297mm;height:210mm}
   .fold{position:relative;display:flex;width:135.6mm;height:88mm}
   .fold i{position:absolute;background:#9aa7a5}
   .fold .h{width:3.5mm;height:.15mm}.fold .v{width:.15mm;height:3.5mm}
@@ -96,10 +96,10 @@ footer{margin-top:46px;color:var(--ink-soft);opacity:.6;font-family:var(--sans);
   <div class="how">
     <div class="h">怎 麼 做 成 一 張 卡</div>
     <ol>
-      <li>用 A4 紙印出來，一張可以做三張卡。</li>
+      <li>用 A4 紙橫印，一張可以做四張卡。</li>
+      <li>護貝之前，先在背面三條線上寫好你的三句話。</li>
       <li>沿著角外面的細線，把整條（正面＋背面）剪下來。</li>
       <li>從中間的虛線記號往後對折，正面、背面就都有了。</li>
-      <li>護貝之前，先在背面三條線上寫好你的三句話。</li>
       <li>用厚一點的紙印更好；想耐用，可以拿去護貝。</li>
     </ol>
   </div>
@@ -114,7 +114,7 @@ footer{margin-top:46px;color:var(--ink-soft);opacity:.6;font-family:var(--sans);
   function BACK(){ return '<img class="face" src="tool2-card-back.jpg" alt="羞愧溫度計 背面">'; }
   document.getElementById('pvF').innerHTML=FRONT(); document.getElementById('pvB').innerHTML=BACK();
   var marks='<i class="h l t0"></i><i class="h r t0"></i><i class="h l b0"></i><i class="h r b0"></i><i class="v t l0"></i><i class="v t r0"></i><i class="v b l0"></i><i class="v b r0"></i><i class="v t m"></i><i class="v b m"></i>';
-  var h=''; for(var i=0;i<3;i++){ h+='<div class="fold"><div class="cardbox">'+FRONT()+'</div><div class="cardbox">'+BACK()+'</div>'+marks+'</div>'; }
+  var h=''; for(var i=0;i<4;i++){ h+='<div class="fold"><div class="cardbox">'+FRONT()+'</div><div class="cardbox">'+BACK()+'</div>'+marks+'</div>'; }
   document.getElementById('sheet').innerHTML=h;
   document.getElementById('printBtn').addEventListener('click',function(){ window.print(); });
 })();
