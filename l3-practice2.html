@@ -198,9 +198,11 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .bub.on{opacity:1}
 .bub.me{left:0;border-color:#2F6F73;color:#22555A}
 .bub.va{right:0;border-color:#B0743A;color:#8A4A22;top:78px}
+body.imgbg{background:#E9EEED!important}
 .scene2{position:relative;padding-top:20px}
-.scene2 svg{width:100%;height:auto;display:block}
-.say2{position:absolute;top:0;left:6%;max-width:46%;background:var(--paper);border:1.5px solid #5B6A72;border-radius:16px;padding:10px 16px;font-size:18px;line-height:1.6;color:var(--ink);opacity:0;transition:opacity .5s}
+.scene2 .pic{width:100%;height:auto;display:block;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.04)}}
+.say2{position:absolute;top:8%;left:3%;max-width:46%;background:var(--paper);border:1.5px solid #5B6A72;border-radius:16px;padding:10px 16px;font-size:18px;line-height:1.6;color:var(--ink);opacity:0;transition:opacity .5s}
 .say2.on{opacity:1}
 .cap{min-height:2.4em;text-align:center;font-size:20px;letter-spacing:1px;color:var(--ink);margin-top:12px;opacity:0;transition:opacity .5s}
 .cap.on{opacity:1}
@@ -210,10 +212,10 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .rulerArm2{transform-origin:-20px -55px;animation:poke2 1.6s ease-in-out infinite alternate;animation-delay:.8s}
 @keyframes poke1{from{transform:rotate(-18deg)}to{transform:rotate(14deg)}}
 @keyframes poke2{from{transform:rotate(18deg)}to{transform:rotate(-14deg)}}
-section.dark3{position:fixed;inset:0;z-index:30;background:#0d1214;max-width:none;display:none;align-items:center;justify-content:center}
+section.dark3{position:fixed;inset:0;z-index:30;background:#0C1013;max-width:none;display:none;align-items:center;justify-content:center}
 section.dark3.on{display:flex}
 .scene3{width:min(640px,92vw);text-align:center}
-.scene3 svg{width:100%;height:auto;opacity:0;animation:fadein 2s ease .4s forwards}
+.scene3 .pic3{width:100%;height:auto;display:block;-webkit-mask-image:radial-gradient(ellipse 60% 60% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 60% 60% at 50% 50%,#000 60%,transparent 100%);opacity:0;animation:fadein 2s ease .4s forwards}
 .q3{color:#EDE8DA;font-size:24px;font-weight:700;letter-spacing:2px;line-height:1.9;margin:26px 0 10px;opacity:0;animation:fadein 2s ease 1.6s forwards}
 @keyframes fadein{to{opacity:1}}
 .scene3 .fuse .fuseline{background:#EDE8DA}
@@ -274,18 +276,7 @@ section.dark3.on{display:flex}
   <!-- 3a 裁縫師 -->
   <section class="stage" id="s3">
     <div class="scene2">
-      <svg viewBox="0 0 600 300" aria-label="裁縫師拿著皮尺，幫客人量身">
-        <g transform="translate(400 260)">
-          <circle cx="0" cy="-150" r="18" fill="#B8C4C2"/>
-          <path d="M0 -130 L0 -60 M0 -118 L-70 -112 M0 -118 L70 -112 M0 -60 L-18 0 M0 -60 L18 0" stroke="#B8C4C2" stroke-width="11" stroke-linecap="round" fill="none"/>
-        </g>
-        <g transform="translate(180 260)">
-          <circle cx="0" cy="-150" r="18" fill="#5B6A72"/>
-          <path d="M0 -130 L0 -60 M0 -118 L60 -128 M0 -118 L56 -100 M0 -60 L-18 0 M0 -60 L18 0" stroke="#5B6A72" stroke-width="11" stroke-linecap="round" fill="none"/>
-        </g>
-        <path id="tape" d="M238 -0" fill="none"/>
-        <rect x="240" y="150" width="226" height="12" rx="3" fill="#E9C46A" transform="rotate(-3 240 156)" class="tapeAnim"/>
-      </svg>
+      <img class="pic" src="l3p2-tailor.jpg" alt="裁縫師拿著皮尺，幫客人量身">
       <div class="say2" id="say1"></div>
     </div>
   </section>
@@ -293,16 +284,7 @@ section.dark3.on{display:flex}
   <!-- 3b 互相比劃 -->
   <section class="stage" id="s3b">
     <div class="scene2">
-      <svg viewBox="0 0 600 300" aria-label="兩個人拿著尺，在對方身上比劃">
-        <g class="sway" transform="translate(170 270)">
-          <g><circle cx="0" cy="-92" r="13" fill="#2F6F73"/><path d="M0 -78 L0 -30 M0 -66 L-22 -44 M0 -66 L22 -44 M0 -30 L-14 8 M0 -30 L14 8" stroke="#2F6F73" stroke-width="7" stroke-linecap="round" fill="none"/></g>
-          <g class="rulerArm1"><rect x="20" y="-62" width="130" height="14" rx="3" fill="#E3C890" stroke="#C9A764"/></g>
-        </g>
-        <g class="sway2" transform="translate(430 270)">
-          <g><circle cx="0" cy="-92" r="13" fill="#B0743A"/><path d="M0 -78 L0 -30 M0 -66 L-22 -44 M0 -66 L22 -44 M0 -30 L-14 8 M0 -30 L14 8" stroke="#B0743A" stroke-width="7" stroke-linecap="round" fill="none"/></g>
-          <g class="rulerArm2"><rect x="-150" y="-62" width="130" height="14" rx="3" fill="#E3C890" stroke="#C9A764"/></g>
-        </g>
-      </svg>
+      <img class="pic" src="l3p2-measure.jpg" alt="兩個人拿著尺，在對方身上比劃">
       <div class="cap" id="cap2"></div>
     </div>
   </section>
@@ -310,12 +292,7 @@ section.dark3.on{display:flex}
   <!-- 3c 尺與鞭子 -->
   <section class="stage dark3" id="s3c">
     <div class="scene3">
-      <svg viewBox="0 0 600 220" aria-label="一把尺與一條鞭子">
-        <rect x="70" y="92" width="210" height="26" rx="4" fill="#E3C890" stroke="#C9A764"/>
-        <g stroke="#8A6A33" stroke-width="1.4" opacity=".75"><path d="M90 118v-8M110 118v-8M130 118v-12M150 118v-8M170 118v-8M190 118v-12M210 118v-8M230 118v-8M250 118v-12"/></g>
-        <rect x="330" y="98" width="54" height="16" rx="7" fill="#7A5A2E"/>
-        <path d="M384 106 C 430 100, 450 60, 490 80 S 540 150, 560 110" fill="none" stroke="#B9935A" stroke-width="5" stroke-linecap="round"/>
-      </svg>
+      <img class="pic3" src="l3p2-ruler-whip.jpg" alt="一把尺與一條鞭子">
       <p class="q3">什麼時候，<br>這把尺，變成了鞭子？</p>
       <div class="fuse"><div class="fuseline" id="fuseW"></div></div>
       <div class="center" style="min-height:64px;margin-top:22px"><button class="b go" id="toBack" style="visibility:hidden;opacity:0;transition:opacity 1.2s">我看見了</button></div>
@@ -401,7 +378,7 @@ function bowl(soft){
   [[587.33,.22],[880,.1]].forEach(function(f){ var t=a.currentTime,o=a.createOscillator(),g=a.createGain(); o.frequency.value=f[0]; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(soft?f[1]*.55:f[1],t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+4.2); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+4.3); });
 }
 
-function show(id){ document.querySelectorAll('.stage').forEach(function(s){s.classList.remove('on');}); $('#'+id).classList.add('on'); window.scrollTo({top:0,behavior:'smooth'}); }
+function show(id){ document.querySelectorAll('.stage').forEach(function(s){s.classList.remove('on');}); $('#'+id).classList.add('on'); document.body.classList.toggle('imgbg',id==='s3'||id==='s3b'); window.scrollTo({top:0,behavior:'smooth'}); }
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function fuse(sel,sec,done){ var line=$(sel); line.style.transition='none'; line.style.width='100%';
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ line.style.transition='width '+sec+'s linear'; line.style.width='0%'; }); });
