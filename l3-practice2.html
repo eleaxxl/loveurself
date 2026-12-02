@@ -328,12 +328,22 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
       </div>
     </div>
   </section>
-  <!-- 8 自我攻擊 + 送出 -->
+  <!-- 8 皮尺 → 皮鞭 → 刀劍（同一頁，逐題出現） -->
   <section class="stage" id="s8">
-    <p class="lead center">經歷過剛剛的過程，想一想，</p>
-    <p class="qq">你平常是如何自我攻擊？</p>
-    <textarea id="eAttack" placeholder="寫下來……" style="min-height:90px"></textarea>
-    <div class="fld" style="margin-top:22px"><div class="ask">做完這個練習，你的感想是——</div><textarea id="feel" placeholder="寫下來……" style="min-height:80px"></textarea></div>
+    <p class="lead center">回想最近一次，<br>你責備自己、抱怨自己的體驗。</p>
+    <div class="fld" id="q8a"><div class="ask">你拿著裁縫師的皮尺量自己：你的個性、你的能力、你做過的事、你的想法……你都怎麼說自己？</div>
+      <textarea id="e1" placeholder="寫下來……" style="min-height:80px"></textarea>
+      <div class="center" style="margin-top:12px"><button class="b go" id="ok1" disabled>寫好了</button></div></div>
+    <div class="fld reveal" id="q8b" style="display:none;margin-top:26px"><div class="ask">那條皮尺現在成了皮鞭，你如何抵抗那條皮鞭？</div>
+      <textarea id="e2" placeholder="寫下來……" style="min-height:80px"></textarea>
+      <div class="center" style="margin-top:12px"><button class="b go" id="ok2" disabled>寫好了</button></div></div>
+    <div class="fld reveal" id="q8c" style="display:none;margin-top:26px"><div class="ask">當皮尺成了皮鞭，甚至成了砍人的刀劍，你又付出了什麼代價？</div>
+      <textarea id="e3" placeholder="寫下來……" style="min-height:80px"></textarea>
+      <div class="center" style="margin-top:12px"><button class="b go" id="ok3" disabled>寫好了</button></div></div>
+  </section>
+  <!-- 8b 感想 + 送出 -->
+  <section class="stage" id="s8b">
+    <div class="fld"><div class="ask">做完這個練習，你的感想是——</div><textarea id="feel" placeholder="寫下來……" style="min-height:100px"></textarea></div>
     <div style="max-width:420px;margin:22px auto 0;text-align:left">
       <div class="hint" style="margin-bottom:6px">你的暱稱（送出給引導人需要）</div>
       <input class="line" id="nick" type="text" placeholder="你的名字或暱稱" autocomplete="off">
@@ -434,11 +444,16 @@ $('#m2Start').addEventListener('click',function(){
   $('#m2Setup').style.display='none'; $('#m2Run').style.display='block';
   setTimeout(function(){ bowl(); $('#m2Sit').textContent='慢慢張開眼。'; shown($('#toF')); }, (medSec<=0?3:medSec)*1000);
 });
-$('#toF').addEventListener('click',function(){ show('s8'); chkSend(); });
+$('#toF').addEventListener('click',function(){ show('s8'); setTimeout(function(){$('#e1').focus();},400); });
+need('#e1','#ok1'); need('#e2','#ok2'); need('#e3','#ok3');
+function nextQ(btn,box,ta){ $(btn).style.display='none'; var b=$(box); b.style.display='block'; requestAnimationFrame(function(){ b.classList.add('on'); }); setTimeout(function(){ b.scrollIntoView({behavior:'smooth',block:'center'}); $(ta).focus(); },300); }
+$('#ok1').addEventListener('click',function(){ nextQ('#ok1','#q8b','#e2'); });
+$('#ok2').addEventListener('click',function(){ nextQ('#ok2','#q8c','#e3'); });
+$('#ok3').addEventListener('click',function(){ show('s8b'); chkSend(); });
 // ---- 它的形狀 + 送出 ----
-function chkSend(){ var ok=$('#eAttack').value.trim()&&$('#feel').value.trim()&&$('#nick').value.trim(); $('#send').style.display=ok?'inline-block':'none'; }
-['#eAttack','#feel','#nick'].forEach(function(s){ $(s).addEventListener('input',chkSend); });
-function rows(){ return [['朋友對裁縫師說','難怪你生意不好。'+(D.friend||'')],['那一場','跟'+D.who+'：'+D.what],['我對'+D.who+'說',D.a],['我心裡的尺',D.b],['我對瓦薩那說',D.you],['瓦薩那如何回應我',D.c],['我如何回應瓦薩那',D.d],['我平常如何自我攻擊',$('#eAttack').value.trim()],['感想',$('#feel').value.trim()]]; }
+function chkSend(){ var ok=$('#feel').value.trim()&&$('#nick').value.trim(); $('#send').style.display=ok?'inline-block':'none'; }
+['#feel','#nick'].forEach(function(s){ $(s).addEventListener('input',chkSend); });
+function rows(){ return [['朋友對裁縫師說','難怪你生意不好。'+(D.friend||'')],['那一場','跟'+D.who+'：'+D.what],['我對'+D.who+'說',D.a],['我心裡的尺',D.b],['我對瓦薩那說',D.you],['瓦薩那如何回應我',D.c],['我如何回應瓦薩那',D.d],['皮尺：我都怎麼說自己',$('#e1').value.trim()],['皮鞭：我如何抵抗',$('#e2').value.trim()],['刀劍：我付出的代價',$('#e3').value.trim()],['感想',$('#feel').value.trim()]]; }
 $('#send').addEventListener('click',function(){
   var btn=this,msg=$('#sendMsg'); msg.style.color=''; msg.textContent='送出中……'; btn.disabled=true;
   fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
