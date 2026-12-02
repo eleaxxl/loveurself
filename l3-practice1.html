@@ -186,9 +186,15 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 #blackout{position:fixed;inset:0;background:#0e1518;opacity:0;pointer-events:none;transition:opacity 3s;z-index:40}
 #blackout.on{opacity:1;pointer-events:auto}
 .fld{text-align:left}
+.pk{font-size:16px!important}
+.pk.own{border-style:dashed}
+.ownpair{margin-top:10px}
+.ownrow2{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:64px}
+.ownrow2 input{width:130px!important;flex:0 0 130px;text-align:center}
+.ownrow2 .sl{font-size:20px;color:var(--ink-soft)}
 .board{position:relative;margin:30px 0 0}
 .tags{position:relative;height:var(--th,60px);transition:height .3s}
-.ghost{position:fixed;z-index:50;transform:translate(-50%,-50%);pointer-events:none;font-size:24px;font-weight:700;letter-spacing:2px;color:#fff;background:var(--light);border-radius:999px;padding:6px 24px;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.dragghost{position:fixed;z-index:50;transform:translate(-50%,-50%);pointer-events:none;font-size:24px;font-weight:700;letter-spacing:2px;color:#fff;background:var(--light);border-radius:999px;padding:6px 24px;box-shadow:0 10px 24px rgba(0,0,0,.2)}
 .wtag.drag{z-index:5;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:none}
 .wtag{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;position:absolute;transform:translateX(-50%);font-size:14px;font-weight:700;letter-spacing:1px;color:var(--teal-deep);background:var(--paper);border:1px solid var(--teal);border-radius:999px;padding:1px 10px;white-space:nowrap;cursor:pointer;transition:left .25s,top .25s}
 .wtag:after{content:"";position:absolute;left:50%;top:100%;width:1px;height:var(--stem,6px);background:var(--teal);opacity:.5}
@@ -268,12 +274,21 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     </div>
   </section>
 
-  <!-- 3 誰 + 挑五個 -->
+  <!-- 3 誰 + 挑五組 -->
   <section class="stage" id="s3">
     <header class="top"><div class="kicker" id="rKick"></div><h1 style="font-size:24px" id="rTitle"></h1></header>
-    <p class="lead center" style="margin-top:22px">從下面挑五個，來量一量<span id="rWho2"></span>。</p>
+    <p class="lead center" style="margin-top:14px">挑五組，來量一量<span id="rWho2"></span>。</p>
     <div class="picks" id="picks"></div>
-    <div class="hint center" id="pickCnt"></div>
+    <div class="ownpair">
+      <div class="hint center" style="margin-bottom:6px">也可以自己寫一組：</div>
+      <div class="ownrow2">
+        <input class="line" id="ownGood" type="text" maxlength="8" placeholder="好的">
+        <span class="sl">／</span>
+        <input class="line" id="ownBad" type="text" maxlength="8" placeholder="不好的">
+      </div>
+      <div class="center" style="margin-top:10px"><button class="b ghost" id="ownAdd">加上這一組</button></div>
+    </div>
+    <div class="hint center" id="pickCnt" style="margin-top:12px"></div>
     <div class="center mt"><button class="b go" id="toMeasure" disabled>開始量</button></div>
   </section>
 
@@ -281,9 +296,14 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <section class="stage" id="s4">
     <header class="top"><div class="kicker" id="mKick"></div></header>
     <div class="who"><span class="lb">量 的 是</span><span id="mWho"></span></div>
-    <div class="stack" id="stackB"></div>
-    <div class="rl" id="rlB"><span class="e l">不夠</span><span class="e r">夠</span></div>
-    <div class="center" style="margin-top:46px"><button class="b go" id="mDone" disabled>量好了</button></div>
+    <div class="board">
+      <div class="tags" id="tags2"></div>
+      <div class="bigrl" id="bigrl2"><span class="e l">不夠</span><span class="e r">夠</span></div>
+    </div>
+    <div class="tray" id="tray2"></div>
+    <div class="hint center" style="margin-top:10px">把下面的詞，拖到尺上：夠，還是不夠？<br>放好的詞，隨時可以再拖。</div>
+    <div class="hint center" id="cnt2"></div>
+    <div class="center mt"><button class="b go" id="mDone" style="display:none">量好了</button></div>
   </section>
 
   <!-- 5 尺上的人 -->
@@ -395,70 +415,62 @@ function makeStack(box,words,store,onAll){
   onAll(words.every(function(w){return store[w]!=null;}));
 }
 
-// ---- 擺一擺：一組對比詞浮上來，各自放到尺上 ----
-var pi=0, curW=null;
-(function(){ var h=''; for(var i=1;i<20;i++){ h+='<i style="left:'+(i*5)+'%;height:'+(i%5===0?'26px':'12px')+'"></i>'; } $('#bigrl').insertAdjacentHTML('afterbegin',h); })();
+// ---- 尺板：詞一個一個浮出來，拖到尺上；放好的隨時再拖 ----
+function Board(o){
+  var B=this; B.o=o; B.i=0;
+  var rl=$(o.rl), tags=$(o.tags), tray=$(o.tray);
+  if(!rl.querySelector('i')){ var h=''; for(var k=1;k<20;k++){ h+='<i style="left:'+(k*5)+'%;height:'+(k%5===0?'26px':'12px')+'"></i>'; } rl.insertAdjacentHTML('afterbegin',h); }
+  function pct(x){ var r=rl.getBoundingClientRect(); return Math.max(3,Math.min(97,(x-r.left)/r.width*100)); }
+  function over(x,y){ var r=rl.getBoundingClientRect(), t=tags.getBoundingClientRect(); return x>=r.left-20&&x<=r.right+20&&y>=t.top-30&&y<=r.bottom+40; }
+  B.cur=function(){ for(var k=0;k<o.words.length;k++){ if(o.store[o.words[k]]==null) return o.words[k]; } return null; };
+  B.render=function(){
+    var st=o.store, placed=o.words.filter(function(w){return st[w]!=null;}).sort(function(a,b){return st[a]-st[b];});
+    var W=tags.getBoundingClientRect().width||600, lv=[], h='';
+    placed.forEach(function(w){ var x=st[w]/100*W, half=(w.length*14+24)/2, L=0; while(lv[L]!=null&&lv[L]>x-half-4) L++; lv[L]=x+half;
+      h+='<span class="wtag" data-w="'+esc(w)+'" style="left:'+st[w]+'%;bottom:'+(6+L*26)+'px;--stem:'+(6+L*26)+'px">'+esc(w)+'</span>'; });
+    tags.style.setProperty('--th',(Math.max(lv.length,1)*26+16)+'px'); tags.innerHTML=h;
+    var c=B.cur(); tray.innerHTML= c ? '<span class="tw cur">'+esc(c)+'</span>' : '';
+    var n=placed.length; o.onCount(n,o.words.length);
+  };
+  function place(w,p){ o.store[w]=p; var before=B.cur(); B.render(); }
+  tray.onpointerdown=function(e){
+    var t=e.target.closest('.tw'); if(!t) return; e.preventDefault(); var w=t.textContent;
+    var g=document.createElement('div'); g.className='dragghost'; g.textContent=w; g.style.left=e.clientX+'px'; g.style.top=e.clientY+'px'; document.body.appendChild(g); t.style.opacity='.25';
+    function mv(ev){ g.style.left=ev.clientX+'px'; g.style.top=ev.clientY+'px'; }
+    function up(ev){ document.removeEventListener('pointermove',mv); document.removeEventListener('pointerup',up); document.removeEventListener('pointercancel',up); g.remove(); t.style.opacity='';
+      if(ev.type==='pointerup'&&over(ev.clientX,ev.clientY)) place(w,pct(ev.clientX)); }
+    document.addEventListener('pointermove',mv); document.addEventListener('pointerup',up); document.addEventListener('pointercancel',up);
+  };
+  tags.onpointerdown=function(e){
+    var t=e.target.closest('.wtag'); if(!t) return; e.preventDefault(); var w=t.getAttribute('data-w'); t.classList.add('drag');
+    function mv(ev){ var p=pct(ev.clientX); t.style.left=p+'%'; o.store[w]=p; }
+    function up(){ document.removeEventListener('pointermove',mv); document.removeEventListener('pointerup',up); document.removeEventListener('pointercancel',up); B.render(); }
+    document.addEventListener('pointermove',mv); document.addEventListener('pointerup',up); document.addEventListener('pointercancel',up);
+  };
+  rl.onclick=function(e){ var c=B.cur(); if(c) place(c,pct(e.clientX)); };
+  B.render();
+}
+var boardA=null, boardB=null;
+window.addEventListener('resize',function(){ if(boardA&&$('#s2').classList.contains('on')) boardA.render(); if(boardB&&$('#s4').classList.contains('on')) boardB.render(); });
+
+// ---- 擺一擺：好／不好 ----
 function toPlace(){
   try{ var cc=JSON.parse(localStorage.getItem('aixue_collect_v1')||'{}'); if(cc.nick) $('#nick').value=cc.nick; }catch(e){}
-  pi=0; show('s2'); showPair();
+  show('s2');
+  boardA=new Board({rl:'#bigrl',tags:'#tags',tray:'#tray',words:WORDS,store:data.place,onCount:function(n,t){
+    $('#pairCnt').textContent= n<t ? ('第 '+(Math.floor(n/2)+1)+' 組 / 共 '+PAIRS.length+' 組') : '十二組都擺好了';
+    $('#toR0').style.display= n>=t ? 'inline-block':'none'; }});
 }
-function showPair(){
-  var pr=PAIRS[pi]; curW=data.place[pr[0]]==null?pr[0]:(data.place[pr[1]]==null?pr[1]:null);
-  $('#tray').innerHTML= curW ? '<span class="tw cur">'+esc(curW)+'</span>' : '';
-  $('#pairCnt').textContent='第 '+(pi+1)+' 組 / 共 '+PAIRS.length+' 組';
-  renderTags();
-}
-function renderTags(){
-  var placed=WORDS.filter(function(w){return data.place[w]!=null;}).sort(function(a,b){return data.place[a]-data.place[b];});
-  var box=$('#tags'), W=box.getBoundingClientRect().width||600, lv=[], h='';
-  placed.forEach(function(w){
-    var x=data.place[w]/100*W, half=(w.length*14+24)/2, L=0;
-    while(lv[L]!=null && lv[L]>x-half-4) L++;
-    lv[L]=x+half;
-    h+='<span class="wtag'+(w===curW?' cur':'')+'" data-w="'+esc(w)+'" style="left:'+data.place[w]+'%;bottom:'+(6+L*26)+'px;--stem:'+(6+L*26)+'px">'+esc(w)+'</span>';
-  });
-  box.style.setProperty('--th',(Math.max(lv.length,1)*26+16)+'px'); box.innerHTML=h;
-}
-function placeWord(w,p){
-  data.place[w]=Math.max(3,Math.min(97,p));
-  var pr=PAIRS[pi];
-  if(pr.indexOf(w)<0){ renderTags(); return; }
-  if(data.place[pr[0]]!=null && data.place[pr[1]]!=null){
-    curW=null; renderTags(); $('#tray').innerHTML='';
-    var nx=PAIRS.findIndex(function(q){ return data.place[q[0]]==null||data.place[q[1]]==null; });
-    if(nx>=0){ pi=nx; setTimeout(showPair,450); }
-    else { $('#pairCnt').textContent='十二組都擺好了'; $('#toR0').style.display='inline-block'; }
-  } else showPair();
-}
-function rulerPct(x){ var r=$('#bigrl').getBoundingClientRect(); return (x-r.left)/r.width*100; }
-function overBoard(x,y){ var r=$('#bigrl').getBoundingClientRect(), t=$('#tags').getBoundingClientRect(); return x>=r.left-20 && x<=r.right+20 && y>=t.top-30 && y<=r.bottom+40; }
-// 從下面拖一個詞上來
-$('#tray').addEventListener('pointerdown',function(e){
-  var t=e.target.closest('.tw'); if(!t||t.classList.contains('done')) return; e.preventDefault();
-  var w=t.textContent; curW=w;
-  $('#tray').querySelectorAll('.tw').forEach(function(x){ x.classList.toggle('cur',x===t); });
-  var g=document.createElement('div'); g.className='ghost'; g.textContent=w; g.style.left=e.clientX+'px'; g.style.top=e.clientY+'px'; document.body.appendChild(g);
-  t.style.opacity='.25';
-  function mv(ev){ g.style.left=ev.clientX+'px'; g.style.top=ev.clientY+'px'; }
-  function up(ev){ document.removeEventListener('pointermove',mv); document.removeEventListener('pointerup',up); document.removeEventListener('pointercancel',up); g.remove(); t.style.opacity='';
-    if(ev.type==='pointerup' && overBoard(ev.clientX,ev.clientY)) placeWord(w,rulerPct(ev.clientX)); }
-  document.addEventListener('pointermove',mv); document.addEventListener('pointerup',up); document.addEventListener('pointercancel',up);
-});
-// 已經放好的詞，隨時再拖
-$('#tags').addEventListener('pointerdown',function(e){
-  var t=e.target.closest('.wtag'); if(!t) return; e.preventDefault();
-  var w=t.getAttribute('data-w'); t.classList.add('drag');
-  function mv(ev){ var p=Math.max(3,Math.min(97,rulerPct(ev.clientX))); t.style.left=p+'%'; data.place[w]=p; }
-  function up(){ document.removeEventListener('pointermove',mv); document.removeEventListener('pointerup',up); document.removeEventListener('pointercancel',up); renderTags(); }
-  document.addEventListener('pointermove',mv); document.addEventListener('pointerup',up); document.addEventListener('pointercancel',up);
-});
-// 也可以直接在尺上點一下
-$('#bigrl').addEventListener('click',function(e){ if(curW) placeWord(curW,rulerPct(e.clientX)); });
-window.addEventListener('resize',function(){ if($('#s2').classList.contains('on')) renderTags(); });
 $('#toR0').addEventListener('click',function(){ startRound(0); });
 
 // ---- 三次量一量 ----
-var ri=0;
+var ri=0, OWN=[];   // OWN: 自己寫的組 [好, 不好]
+function allPairs(){ return PAIRS.concat(OWN); }
+function pkey(pr){ return pr[0]+'／'+pr[1]; }
+function goodOf(pr){ // 依「擺一擺」的位置，靠「好」那邊的詞；自己寫的組，第一個就是好的
+  if(OWN.indexOf(pr)>=0) return pr[0];
+  var a=data.place[pr[0]], b=data.place[pr[1]]; return (b!=null && (a==null||b>a)) ? pr[1] : pr[0];
+}
 function startRound(i){
   ri=i; var R=ROUNDS[i], d=data.rounds[i]; d.picks=d.picks||[]; d.pos=d.pos||{};
   $('#rKick').textContent=R.kick; $('#rTitle').textContent=R.title;
@@ -475,17 +487,30 @@ function whoTxt(){ return ri===2?'你自己':(data.rounds[ri].who||'他'); }
 function renderPicks(){
   var d=data.rounds[ri];
   $('#rWho2').textContent=whoTxt();
-  $('#picks').innerHTML=WORDS.map(function(w){ return '<span class="pk'+(d.picks.indexOf(w)>=0?' sel':'')+'" data-w="'+esc(w)+'">'+esc(w)+'</span>'; }).join('');
-  $('#pickCnt').textContent='挑了 '+d.picks.length+' / '+NPICK+' 個';
+  $('#picks').innerHTML=allPairs().map(function(pr){ var k=pkey(pr); return '<span class="pk'+(OWN.indexOf(pr)>=0?' own':'')+(d.picks.indexOf(k)>=0?' sel':'')+'" data-k="'+esc(k)+'">'+esc(k)+'</span>'; }).join('');
+  $('#pickCnt').textContent='挑了 '+d.picks.length+' / '+NPICK+' 組';
   $('#toMeasure').disabled=d.picks.length!==NPICK;
 }
-$('#picks').addEventListener('click',function(e){ var p=e.target.closest('.pk'); if(!p) return; var d=data.rounds[ri], w=p.getAttribute('data-w'), k=d.picks.indexOf(w);
-  if(k>=0) d.picks.splice(k,1); else if(d.picks.length<NPICK) d.picks.push(w); renderPicks(); });
+$('#picks').addEventListener('click',function(e){ var p=e.target.closest('.pk'); if(!p) return; var d=data.rounds[ri], k=p.getAttribute('data-k'), j=d.picks.indexOf(k);
+  if(j>=0) d.picks.splice(j,1); else if(d.picks.length<NPICK) d.picks.push(k); renderPicks(); });
+function addOwnPair(){
+  var g=$('#ownGood').value.trim(), b=$('#ownBad').value.trim(); if(!g||!b) return;
+  var k=g+'／'+b, d=data.rounds[ri];
+  if(!allPairs().some(function(pr){return pkey(pr)===k;})) OWN.push([g,b]);
+  if(d.picks.indexOf(k)<0 && d.picks.length<NPICK) d.picks.push(k);
+  $('#ownGood').value=''; $('#ownBad').value=''; renderPicks();
+}
+$('#ownAdd').addEventListener('click',addOwnPair);
+[$('#ownGood'),$('#ownBad')].forEach(function(el){ el.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){ e.preventDefault(); if(el.id==='ownGood') $('#ownBad').focus(); else addOwnPair(); } }); });
 $('#toMeasure').addEventListener('click',function(){
   var d=data.rounds[ri];
-  Object.keys(d.pos).forEach(function(w){ if(d.picks.indexOf(w)<0) delete d.pos[w]; });
+  d.goods=d.picks.map(function(k){ var pr=allPairs().filter(function(x){return pkey(x)===k;})[0]; return goodOf(pr); });
+  Object.keys(d.pos).forEach(function(w){ if(d.goods.indexOf(w)<0) delete d.pos[w]; });
   $('#mKick').textContent=ROUNDS[ri].kick; $('#mWho').textContent= ri===2?'你自己':d.who;
-  show('s4'); makeStack($('#stackB'),d.picks,d.pos,function(all){ $('#mDone').disabled=!all; });
+  show('s4');
+  boardB=new Board({rl:'#bigrl2',tags:'#tags2',tray:'#tray2',words:d.goods,store:d.pos,onCount:function(n,t){
+    $('#cnt2').textContent= n<t ? ('第 '+(n+1)+' 個 / 共 '+t+' 個') : '五個都量好了';
+    $('#mDone').style.display= n>=t ? 'inline-block':'none'; }});
 });
 $('#mDone').addEventListener('click',function(){ if(ri<2) startRound(ri+1); else toWalk(); });
 
@@ -512,7 +537,7 @@ function side(p){ return p>=60?'好':(p<=40?'不好':'中間'); }
 function amt(p){ return p>=67?'夠':(p<34?'不夠':'還差一點'); }
 function summary(){
   var L=[]; L.push('【擺一擺】'+PAIRS.map(function(p){return p[0]+'（'+side(data.place[p[0]])+'）／'+p[1]+'（'+side(data.place[p[1]])+'）';}).join('、'));
-  data.rounds.forEach(function(d,i){ L.push('【量'+(i===2?'自己':(i===0?'欣賞的人「'+d.who+'」':'討厭的人「'+d.who+'」'))+'】'+d.picks.map(function(w){return w+'：'+amt(d.pos[w]);}).join('、')); });
+  data.rounds.forEach(function(d,i){ L.push('【量'+(i===2?'自己':(i===0?'欣賞的人「'+d.who+'」':'討厭的人「'+d.who+'」'))+'】'+(d.goods||[]).map(function(w){return w+'：'+amt(d.pos[w]);}).join('、')); });
   return L;
 }
 $('#send').addEventListener('click',function(){
