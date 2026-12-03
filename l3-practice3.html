@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>給鏡子一個微笑 · 第三堂 練習三</title>
+<title>尺的兩端 · 第三堂 練習三</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -190,6 +190,9 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .mut{display:block;padding-left:1.2em;color:#6b5a48;font-style:normal}
 .stlast{display:block;text-align:center;font-size:20px;font-weight:700;letter-spacing:2px;color:var(--teal-deep);margin-top:20px}
 /* ===== 鏡子 ===== */
+.stimg.dark{background:#05070d;transition:opacity 4s,filter 4s}
+.stimg.small{max-width:320px;margin:0 auto 18px}
+.stimg.dim{opacity:.18;filter:blur(1px)}
 .mirror{max-width:320px;margin:0 auto 18px;border-radius:50%;overflow:hidden;aspect-ratio:1/1;background:#1b2428;box-shadow:0 0 0 8px var(--paper),0 0 0 9px var(--line),0 10px 30px rgba(0,0,0,.18)}
 .mirror video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
 </style>
@@ -201,8 +204,8 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <section class="stage on" id="s0">
     <header class="top">
       <div class="kicker">練 習 愛 自 己　·　第 三 堂</div>
-      <h1>給鏡子一個微笑</h1>
-      <div class="sub">一個小練習</div>
+      <h1>尺的兩端</h1>
+      <div class="sub">一個小練習，也是你可以隨時帶走的工具</div>
     </header>
     <hr class="rule">
     <p class="lead center">打了這麼久的架，<br>這一次，我們不打。</p>
@@ -221,7 +224,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
           <div class="opt" data-sec="90">90 秒</div>
         </div>
         <div class="custom"><input id="medCustom" type="text" inputmode="numeric" placeholder="自訂秒數"></div>
-        <p class="hint" style="margin-top:18px">閉上眼。<br>讓剛剛那一場架，慢慢放下來。<br>聽見磬聲，再張開眼。</p>
+        <p class="hint" style="margin-top:18px">閉上眼。<br>讓呼吸慢下來。<br>聽見磬聲，再張開眼。</p>
         <div class="center mt"><button class="b go" id="medStart">靜心開始</button></div>
       </div>
       <div id="medRun" style="display:none">
@@ -231,74 +234,43 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     </div>
   </section>
 
-  <!-- 2 問瓦薩那 -->
+  <!-- 2 圖 -->
   <section class="stage" id="s2">
-    <div id="aSetup">
-      <p class="lead center">閉上眼睛，在你心中，召喚瓦薩那。<br>這一次，不吵架。<br>請你輕輕地問它：</p>
-      <p class="qq">「你這麼用力地量我、管我，<br>其實，你想要什麼？」</p>
-      <p class="lead center">等它回答，再睜開眼睛。</p>
-      <div class="center mt"><button class="b go" id="aStart">開始</button></div>
-    </div>
-    <div id="aRun" style="display:none">
-      <div class="breath"></div>
-      <div class="sitting">閉上眼……</div>
-      <div class="center" style="min-height:64px;margin-top:22px"><button class="b go" id="aOpen" style="visibility:hidden;opacity:0;transition:opacity 1.2s">我睜開眼了</button></div>
-    </div>
+    <figure class="stimg dark"><img id="pic" src="l3p3-ruler.svg" alt=""></figure>
+    <p class="lead center" style="margin-top:20px">你站在尺的這一端。<br>尺的那一端，站著你的瓦薩那。</p>
+    <div class="center mt"><button class="b go" id="toWalk">往下</button></div>
   </section>
 
-  <!-- 3 瓦薩那想要 -->
+  <!-- 3 走近 -->
   <section class="stage" id="s3">
-    <p class="qq">瓦薩那說，它想要——</p>
-    <textarea id="vWant" placeholder="照它的原話寫" style="min-height:80px"></textarea>
-    <div class="center mt"><button class="b go" id="toB" disabled>寫好了</button></div>
+    <div id="wSetup">
+      <figure class="stimg dark small"><img src="l3p3-ruler.svg" alt=""></figure>
+      <p class="lead center">接下來，什麼都不用說。<br>你們彼此走近。</p>
+      <p class="lead center">走近的時候，<br>去感受你和它的不同。</p>
+      <p class="lead center">直到你能放下心結，<br>抱住它。</p>
+      <p class="hint center" style="margin-top:14px">準備好了，閉上眼睛。</p>
+      <div class="center mt"><button class="b go" id="wStart">開始</button></div>
+    </div>
+    <div id="wRun" style="display:none">
+      <figure class="stimg dark" id="wPic"><img src="l3p3-ruler.svg" alt=""></figure>
+      <div class="center" style="min-height:64px;margin-top:26px"><button class="b go" id="hugged" style="visibility:hidden;opacity:0;transition:opacity 2s">我抱住它了</button></div>
+    </div>
   </section>
 
-  <!-- 4 我想要 -->
+  <!-- 4 選擇 -->
   <section class="stage" id="s4">
-    <div class="ctx"><span class="lb">瓦 薩 那 想 要</span><span class="cV"></span></div>
-    <p class="qq">換你。<br>你這麼用力地跟瓦薩那吵、想贏它，<br>其實，你想要什麼？</p>
-    <textarea id="iWant" placeholder="照你心裡的原話寫" style="min-height:80px"></textarea>
-    <div class="center mt"><button class="b go" id="toC" disabled>寫好了</button></div>
+    <p class="lead center">慢慢張開眼。</p>
+    <div class="center mt" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="b go" id="toWrite">寫下這一次</button>
+      <button class="b ghost" id="toEnd">就到這裡</button>
+    </div>
+    <p class="hint center" style="margin-top:16px">課堂上的練習，請選「寫下這一次」。<br>之後自己拿來用，可以直接「就到這裡」。</p>
   </section>
 
-  <!-- 5 並排 -->
+  <!-- 5 寫下 + 送出 -->
   <section class="stage" id="s5">
-    <div class="lineup">
-      <div class="lu in" id="l1"><div class="lb">瓦薩那想要</div><div class="tx cV"></div></div>
-      <div class="lu out" id="l2"><div class="lb">我想要</div><div class="tx cI"></div></div>
-    </div>
-    <div class="fuse" style="margin-top:26px"><div class="fuseline" id="fuseL"></div></div>
-    <div class="reveal2" id="diffBox" style="margin-top:22px">
-      <p class="qq">這兩個，有什麼不一樣？</p>
-      <textarea id="diff" placeholder="寫下來……" style="min-height:70px"></textarea>
-      <div class="center mt"><button class="b go" id="toD" disabled>寫好了</button></div>
-    </div>
-  </section>
-
-  <!-- 6 鏡子 -->
-  <section class="stage" id="s6">
-    <div id="mSetup">
-      <p class="lead center">現在，請你看著鏡子。</p>
-      <p class="hint center">按下「打開鏡子」，畫面會變成一面鏡子。<br>只在你自己的手機或電腦上，不會錄下來，也不會傳出去。<br>也可以走到一面真的鏡子前。</p>
-      <div class="center mt" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-        <button class="b go" id="camOn">打開鏡子</button>
-        <button class="b ghost" id="realMirror">我用真的鏡子</button>
-      </div>
-      <div class="hint center" id="camMsg" style="margin-top:12px;min-height:1.4em"></div>
-    </div>
-    <div id="mRun" style="display:none">
-      <div class="mirror" id="mirrorBox"><video id="cam" playsinline muted autoplay></video></div>
-      <p class="lead center">看著鏡子裡的人。<br>那是你，也是你的瓦薩那。</p>
-      <p class="qq">給它一個微笑。<br>然後在心裡對它說：<br>「不論你是什麼，我都接納你。」</p>
-      <div class="center" id="mGoBox"><button class="b go" id="mGo">開始</button></div>
-      <div class="fuse" id="mFuse" style="margin-top:20px;display:none"><div class="fuseline" id="fuseM"></div></div>
-      <div class="center" style="min-height:64px;margin-top:22px"><button class="b go" id="toE" style="visibility:hidden;opacity:0;transition:opacity 1.2s">繼續</button></div>
-    </div>
-  </section>
-
-  <!-- 7 看見 + 感想 + 送出 -->
-  <section class="stage" id="s7">
-    <div class="fld"><div class="ask">看著鏡子微笑的時候，你看見了什麼？</div><textarea id="saw" placeholder="寫下來……" style="min-height:80px"></textarea></div>
+    <div class="fld"><div class="ask">走近的時候，你感覺到你和它，有什麼不同？</div><textarea id="w1" placeholder="寫下來……" style="min-height:80px"></textarea></div>
+    <div class="fld" style="margin-top:22px"><div class="ask">是什麼，讓你終於能抱住它？</div><textarea id="w2" placeholder="寫下來……" style="min-height:80px"></textarea></div>
     <div class="fld" style="margin-top:22px"><div class="ask">做完這個練習，你的感想是——</div><textarea id="feel" placeholder="寫下來……" style="min-height:80px"></textarea></div>
     <div style="max-width:420px;margin:22px auto 0;text-align:left">
       <div class="hint" style="margin-bottom:6px">你的暱稱（送出給引導人需要）</div>
@@ -308,15 +280,15 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     <div class="hint center" id="sendMsg" style="margin-top:12px;min-height:1.4em"></div>
   </section>
 
-  <!-- 8 留念 -->
-  <section class="stage" id="s8">
+  <!-- 6 留念 -->
+  <section class="stage" id="s6">
     <div class="keep">
       <div class="kk">帶 走 一 句</div>
-      <div class="ans">我和瓦薩那，<br>要的是同一樣東西。</div>
+      <div class="ans">不用說話，<br>也能走近。</div>
     </div>
     <div class="center mt" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <button class="b ghost" id="dlBtn">下載這次的紀錄（.md）</button>
-      <button class="b go" id="againBtn">再玩一次</button>
+      <button class="b ghost" id="dlBtn" style="display:none">下載這次的紀錄（.md）</button>
+      <button class="b go" id="againBtn">再走一次</button>
     </div>
     <footer>練 習 愛 自 己　·　關 於 自 我 認 同 的 24 個 練 習</footer>
   </section>
@@ -353,8 +325,7 @@ function fuse(sel,sec,done){ var line=$(sel); line.style.transition='none'; line
 function need(inp,btn){ var f=function(){ $(btn).disabled=!$(inp).value.trim(); }; $(inp).addEventListener('input',f); f(); }
 
 // ---- 靜心 ----
-var medSec=30, D={};
-function dbl(){ return medSec<=0 ? 3 : medSec*2; }
+var medSec=30, D={}, wrote=false;
 function shown(b){ b.style.visibility='visible'; b.style.opacity='1'; }
 $('#toMed').addEventListener('click',function(){ show('s1'); });
 $('#medOpts').addEventListener('click',function(e){ var o=e.target.closest('.opt'); if(!o)return; $$('#medOpts .opt').forEach(function(x){x.classList.remove('sel');}); o.classList.add('sel'); medSec=parseInt(o.getAttribute('data-sec'),10); $('#medCustom').value=''; });
@@ -370,56 +341,26 @@ $('#medStart').addEventListener('click',function(){
   $('#medSetup').style.display='none'; $('#medRun').style.display='block'; $('#medIntro').textContent='';
   setTimeout(function(){ bowl(); $('#medSit').textContent='慢慢張開眼。'; setTimeout(afterMed,2200); }, medSec*1000);
 });
-// ---- 問瓦薩那 ----
-$('#aStart').addEventListener('click',function(){
-  $('#aSetup').style.display='none'; $('#aRun').style.display='block';
-  setTimeout(function(){ shown($('#aOpen')); }, medSec<=0?1500:15000);
+$('#toWalk').addEventListener('click',function(){ show('s3'); });
+// ---- 走近（無聲，不計時；至少一段靜心時間後才出現按鈕）----
+$('#wStart').addEventListener('click',function(){
+  $('#wSetup').style.display='none'; $('#wRun').style.display='block';
+  setTimeout(function(){ $('#wPic').classList.add('dim'); },600);
+  setTimeout(function(){ shown($('#hugged')); }, medSec<=0?1500:Math.max(30,medSec)*1000);
 });
-$('#aOpen').addEventListener('click',function(){ show('s3'); setTimeout(function(){$('#vWant').focus();},400); });
-need('#vWant','#toB');
-$('#toB').addEventListener('click',function(){ D.v=$('#vWant').value.trim(); fill('cV',q(D.v)); show('s4'); setTimeout(function(){$('#iWant').focus();},400); });
-need('#iWant','#toC');
-// ---- 並排 ----
-$('#toC').addEventListener('click',function(){
-  D.i=$('#iWant').value.trim(); fill('cI',q(D.i));
-  $$('.lu').forEach(function(x){x.classList.remove('on');}); $('#diffBox').classList.remove('on');
-  show('s5');
-  setTimeout(function(){ $('#l1').classList.add('on'); },900);
-  setTimeout(function(){ $('#l2').classList.add('on'); },3100);
-  setTimeout(function(){ fuse('#fuseL',dbl(),function(){ $('#diffBox').classList.add('on'); $('#diff').focus(); }); },4600);
-});
-need('#diff','#toD');
-$('#toD').addEventListener('click',function(){ D.diff=$('#diff').value.trim(); show('s6'); });
-// ---- 鏡子 ----
-var stream=null;
-function stopCam(){ if(stream){ stream.getTracks().forEach(function(t){t.stop();}); stream=null; } }
-function startMirror(useCam){
-  $('#mSetup').style.display='none'; $('#mRun').style.display='block';
-  $('#mirrorBox').style.display=useCam?'block':'none';
-}
-$('#camOn').addEventListener('click',function(){
-  var msg=$('#camMsg'); msg.textContent='';
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ msg.textContent='這個瀏覽器打不開鏡頭，請用真的鏡子。'; return; }
-  navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(function(st){
-    stream=st; $('#cam').srcObject=st; startMirror(true);
-  }).catch(function(){ msg.textContent='鏡頭沒有打開，請用真的鏡子。'; });
-});
-$('#realMirror').addEventListener('click',function(){ startMirror(false); });
-$('#mGo').addEventListener('click',function(){
-  $('#mGoBox').style.display='none'; $('#mFuse').style.display='block';
-  fuse('#fuseM',dbl(),function(){ shown($('#toE')); });
-});
-$('#toE').addEventListener('click',function(){ stopCam(); show('s7'); chkSend(); setTimeout(function(){$('#saw').focus();},400); });
+$('#hugged').addEventListener('click',function(){ bowl(); show('s4'); });
+$('#toWrite').addEventListener('click',function(){ show('s5'); chkSend(); setTimeout(function(){$('#w1').focus();},400); });
+$('#toEnd').addEventListener('click',function(){ show('s6'); });
 // ---- 送出 ----
-function chkSend(){ var ok=$('#saw').value.trim()&&$('#feel').value.trim()&&$('#nick').value.trim(); $('#send').style.display=ok?'inline-block':'none'; }
-['#saw','#feel','#nick'].forEach(function(x){ $(x).addEventListener('input',chkSend); });
-function rows(){ return [['瓦薩那想要',D.v],['我想要',D.i],['這兩個有什麼不一樣',D.diff],['看著鏡子微笑時，我看見',$('#saw').value.trim()],['感想',$('#feel').value.trim()]]; }
+function chkSend(){ var ok=$('#w1').value.trim()&&$('#w2').value.trim()&&$('#feel').value.trim()&&$('#nick').value.trim(); $('#send').style.display=ok?'inline-block':'none'; }
+['#w1','#w2','#feel','#nick'].forEach(function(x){ $(x).addEventListener('input',chkSend); });
+function rows(){ return [['走近時，我和瓦薩那的不同',$('#w1').value.trim()],['讓我終於能抱住它的是',$('#w2').value.trim()],['感想',$('#feel').value.trim()]]; }
 $('#send').addEventListener('click',function(){
   var btn=this,msg=$('#sendMsg'); msg.style.color=''; msg.textContent='送出中……'; btn.disabled=true;
   fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
     body:JSON.stringify({name:$('#nick').value.trim(),lesson:'第三堂 練習三',answers:rows().map(function(r){return {q:r[0],a:r[1]};})})})
     .then(function(r){return r.json();})
-    .then(function(res){ if(!res||!res.ok) throw new Error(); show('s8'); })
+    .then(function(res){ if(!res||!res.ok) throw new Error(); wrote=true; $('#dlBtn').style.display='inline-block'; show('s6'); })
     .catch(function(){ msg.style.color='#b4524a'; msg.textContent='送出沒成功，請再按一次。'; btn.disabled=false; });
 });
 // ---- 留念 ----
@@ -427,12 +368,12 @@ $('#againBtn').addEventListener('click',function(){ location.reload(); });
 $('#dlBtn').addEventListener('click',function(){
   function pad(n){return String(n).padStart(2,'0');}
   var d=new Date(),st=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-  var L=['# 練習愛自己 · 第三堂 · 給鏡子一個微笑','','> 日期：'+st,''];
+  var L=['# 練習愛自己 · 第三堂 · 尺的兩端','','> 日期：'+st,''];
   rows().forEach(function(r){ L.push('## '+r[0],'',r[1],''); });
-  L.push('## 帶走一句','','我和瓦薩那，要的是同一樣東西。','');
+  L.push('## 帶走一句','','不用說話，也能走近。','');
   var blob=new Blob([L.join('\n')],{type:'text/markdown;charset=utf-8'});
   var u=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=u; a.download='練習愛自己_給鏡子一個微笑_'+st.replace(/-/g,'')+'.md';
+  a.href=u; a.download='練習愛自己_尺的兩端_'+st.replace(/-/g,'')+'.md';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(function(){URL.revokeObjectURL(u);},1500);
 });
