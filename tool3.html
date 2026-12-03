@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>練習愛自己｜隨身工具・尺的兩端</title>
+<title>練習愛自己｜隨身工具・跟自己和解</title>
 <!--FONTS-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,7 +98,7 @@ footer{margin-top:46px;color:var(--ink-soft);opacity:.6;font-family:var(--sans);
 
 <div class="screen">
   <div class="kicker">練 習 愛 自 己　·　隨 身 工 具</div>
-  <h1>尺的兩端</h1>
+  <h1>跟自己和解</h1>
   <div class="sub">吵完架，或心裡又在跟自己較勁的時候，<br>走一次。</div>
   <div class="pair"><div class="pv" id="pvF"></div><div class="pv" id="pvB"></div></div>
   <div class="btns">
@@ -144,8 +144,8 @@ footer{margin-top:46px;color:var(--ink-soft);opacity:.6;font-family:var(--sans);
 (function(){
   var ST=['靜心，讓光注入全身','尺的兩端，召喚瓦薩那','不說話，彼此走近','每一步，感受你的感受','不到一步，抱住它','雙手合十，感謝'];
   function wrap(inner){ return '<div class="cardfit"><div class="card '+inner; }
-  function FRONT(){ return '<div class="card front"><div class="ttl">尺的兩端</div><div class="art"><img src="l3p3-far.jpg" alt=""></div><div class="foot2">當我與自己結合，<br>就是世界與我的和解。</div></div>'; }
-  function BACK(){ var h='<div class="card back"><div class="kick">隨 身 工 具</div><div class="rule"></div><div class="big2">尺的兩端</div><div class="steps">';
+  function FRONT(){ return '<div class="card front"><div class="ttl">跟自己和解</div><div class="art"><img src="l3p3-far.jpg" alt=""></div><div class="foot2">當我與自己結合，<br>就是世界與我的和解。</div></div>'; }
+  function BACK(){ var h='<div class="card back"><div class="kick">隨 身 工 具</div><div class="rule"></div><div class="big2">跟自己和解</div><div class="steps">';
     ST.forEach(function(t,i){ h+='<div class="st'+(i==ST.length-1?' nob':'')+'"><div class="disc">'+(i+1)+'</div><div class="tx">'+t+'</div></div>'; });
     return h+'</div><div style="position:absolute;left:0;right:0;top:790px;text-align:center;font-size:26px;letter-spacing:8px;text-indent:8px;color:#EDE8DA;opacity:.8">練 習 愛 自 己 · 第 三 堂</div></div>'; }
   function fit(id){ var el=document.getElementById(id); var c=el.querySelector('.card'); if(!c)return; var w=el.clientWidth; c.style.transform='scale('+(w/720)+')'; }
