@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>尺的兩端 · 第三堂 練習三</title>
+<title>練習愛自己｜第三堂 練習三｜跟自己和解</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -206,7 +206,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <section class="stage on" id="s0">
     <header class="top">
       <div class="kicker">練 習 愛 自 己　·　第 三 堂</div>
-      <h1>尺的兩端</h1>
+      <h1>跟自己和解</h1>
       <div class="sub">一個小練習</div>
     </header>
     <hr class="rule">
@@ -277,7 +277,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     <figure class="stimg dark"><img src="l3p3-near.jpg" alt=""></figure>
     <div class="keep">
       <div class="kk">帶 走 一 句</div>
-      <div class="ans">真正的贏家，<br>是懂得怎麼輸的人。</div>
+      <div class="ans">當我與自己結合，<br>就是世界與我的和解。</div>
     </div>
     <div class="center mt" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <button class="b ghost" id="dlBtn" style="display:none">下載這次的紀錄（.md）</button>
@@ -359,12 +359,12 @@ $('#againBtn').addEventListener('click',function(){ location.reload(); });
 $('#dlBtn').addEventListener('click',function(){
   function pad(n){return String(n).padStart(2,'0');}
   var d=new Date(),st=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-  var L=['# 練習愛自己 · 第三堂 · 尺的兩端','','> 日期：'+st,''];
+  var L=['# 練習愛自己 · 第三堂 · 跟自己和解','','> 日期：'+st,''];
   rows().forEach(function(r){ L.push('## '+r[0],'',r[1],''); });
-  L.push('## 帶走一句','','真正的贏家，是懂得怎麼輸的人。','');
+  L.push('## 帶走一句','','當我與自己結合，就是世界與我的和解。','');
   var blob=new Blob([L.join('\n')],{type:'text/markdown;charset=utf-8'});
   var u=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=u; a.download='練習愛自己_尺的兩端_'+st.replace(/-/g,'')+'.md';
+  a.href=u; a.download='練習愛自己_跟自己和解_'+st.replace(/-/g,'')+'.md';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(function(){URL.revokeObjectURL(u);},1500);
 });
