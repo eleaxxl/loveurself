@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>練習愛自己｜隨身工具・尺的兩端</title>
+<!--FONTS-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<!--/FONTS-->
+<style>
+:root{
+  --bg:#EDF1EF;--paper:#FBFCFB;--ink:#22303A;--ink-soft:#5B6A72;
+  --teal:#2F6F73;--teal-deep:#22555A;--line:#D3DDDA;
+  --cream:#F7F2E7;--gold:#C9A04A;--gold-txt:#A97B1E;--green:#1F5B54;--sage:#8EA58C;
+  --hand:"LXGW WenKai TC","Kaiti TC","DFKai-SB","BiauKai",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--hand);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* ===== 卡片：以 720×880 設計，外框固定為 72×88mm ===== */
+.cardbox{width:70mm;height:83.8mm;position:relative;overflow:hidden}
+img.face{display:block;width:100%;height:100%}
+.card{position:absolute;left:0;top:0;width:720px;height:880px;transform-origin:0 0;transform:scale(.3675);overflow:hidden}
+.card > svg.bgart{position:absolute;inset:0;width:720px;height:880px}
+.card .layer{position:absolute;inset:0}
+
+/* 正面 */
+.front{background:var(--cream)}
+.front .ttl{position:absolute;left:0;right:0;top:96px;text-align:center;font-size:84px;font-weight:700;color:#1E4B4E;letter-spacing:12px;text-indent:12px;line-height:1}
+.front .lbl{position:absolute;left:436px;font-size:38px;color:#22303A;letter-spacing:6px;transform:translateY(-50%)}
+.front .foot{position:absolute;left:0;right:0;top:770px;text-align:center;font-size:31px;color:#22303A;letter-spacing:5px;text-indent:5px}
+
+/* 背面 */
+.back{background:var(--green);color:#F1EEE4}
+.back .kick{position:absolute;left:0;right:0;top:92px;text-align:center;font-size:27px;letter-spacing:12px;color:#EDE8DA;text-indent:12px}
+.back .rule{position:absolute;left:340px;top:140px;width:40px;height:3px;background:#EDE8DA;opacity:.85}
+.back .big{position:absolute;left:0;right:0;top:160px;text-align:center;font-size:80px;font-weight:700;letter-spacing:26px;text-indent:26px;color:#E2B862;line-height:1}
+.back .ring{position:absolute;top:192px;width:18px;height:18px;border:2.5px solid #EDE8DA;border-radius:50%;opacity:.9}
+.back .steps{position:absolute;left:74px;right:70px;top:262px}
+.back .st{display:flex;align-items:center;gap:26px;height:66px;border-bottom:2px solid rgba(237,232,218,.35)}
+.back .st.nob{border-bottom:none}
+.back .disc{flex:0 0 54px;height:54px;border-radius:50%;background:radial-gradient(circle at 45% 40%,#F1EEDC 0%,#DCDDBF 60%,#C7CBA8 100%);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#1F4F4A}
+.back .tx{font-size:35px;letter-spacing:4px;color:#F1EEE4;line-height:1}
+.back .wl{margin-left:80px;height:46px;border-bottom:2px solid rgba(237,232,218,.55)}
+.back .anchor{margin-left:80px;height:66px;display:flex;align-items:center;font-size:31px;letter-spacing:3px;color:#E2B862;font-weight:700;border-bottom:2px solid rgba(237,232,218,.35)}
+
+/* ===== 螢幕 ===== */
+.screen{max-width:820px;margin:0 auto;padding:56px 22px 70px;text-align:center}
+.screen .kicker{font-family:var(--sans);font-size:13px;letter-spacing:7px;color:var(--teal);margin-bottom:16px;text-indent:7px}
+.screen h1{font-size:34px;font-weight:700;letter-spacing:5px;margin:0 0 10px;color:var(--teal-deep)}
+.screen .sub{font-family:var(--sans);font-size:15px;color:var(--ink-soft);letter-spacing:1.5px;line-height:1.9}
+.pair{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin:38px 0 6px}
+.pv{width:min(340px,86vw);aspect-ratio:720/880;position:relative;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(34,48,58,.18),0 2px 6px rgba(34,48,58,.08)}
+.pv .card{transform-origin:0 0}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btns a,.btns button{font-family:var(--sans);font-size:15px;letter-spacing:.18em;border-radius:999px;padding:13px 30px;cursor:pointer;text-indent:.18em;border:1px solid var(--teal);text-decoration:none;display:inline-block}
+.btns .go{color:#fff;background:var(--teal)}
+.btns .ghost{color:var(--teal);background:transparent}
+.how{max-width:480px;margin:34px auto 0;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 24px}
+.how .h{font-family:var(--sans);font-size:12px;letter-spacing:4px;color:var(--teal);margin-bottom:10px}
+.how ol{margin:0;padding-left:1.3em;font-family:var(--sans);font-size:14px;color:var(--ink-soft);line-height:2}
+footer{margin-top:46px;color:var(--ink-soft);opacity:.6;font-family:var(--sans);font-size:12px;letter-spacing:3px}
+
+/* ===== 列印：A4 直式，三張對折卡（左正面、右背面，沿中線往後折） ===== */
+.sheet{display:none}
+@page{size:A4 landscape;margin:0}
+@media print{
+  html,body{background:#fff}
+  .screen{display:none}
+  .sheet{display:grid;grid-template-columns:140mm 140mm;column-gap:13mm;row-gap:16mm;align-content:center;justify-content:center;width:297mm;height:210mm}
+  .fold{position:relative;display:flex;width:140mm;height:83.8mm}
+  .fold i{position:absolute;background:#9aa7a5}
+  .fold .h{width:3.5mm;height:.15mm}.fold .v{width:.15mm;height:3.5mm}
+  .fold .h.l{left:-5mm}.fold .h.r{right:-5mm}.fold .v.t{top:-4.5mm}.fold .v.b{bottom:-4.5mm}
+  .fold .h.t0{top:0}.fold .h.b0{bottom:0}.fold .v.l0{left:0}.fold .v.r0{right:0}
+  .fold .v.m{left:70mm;width:0;background:none;border-left:.2mm dashed #9aa7a5}
+}
+
+/* 尺的兩端：程式排版的暫代卡 */
+.front .art{position:absolute;left:60px;right:60px;top:230px;height:420px;border-radius:26px;overflow:hidden;background:#05070d}
+.front .art img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.front .foot2{position:absolute;left:0;right:0;top:720px;text-align:center;font-size:33px;line-height:1.6;color:#22303A;letter-spacing:4px;text-indent:4px}
+.back .big2{position:absolute;left:0;right:0;top:160px;text-align:center;font-size:64px;font-weight:700;letter-spacing:14px;text-indent:14px;color:#E2B862;line-height:1}
+.back .st{height:62px}
+.back .tx{font-size:32px;letter-spacing:3px}
+.use{max-width:560px;margin:34px auto 0;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 26px}
+.use .h{font-family:var(--sans);font-size:12px;letter-spacing:4px;color:var(--teal);margin-bottom:12px}
+.use p{margin:0 0 12px;font-size:16.5px;line-height:1.95}
+.use ol{margin:0 0 6px;padding-left:1.4em;font-size:16px;line-height:1.95}
+.use ol li{margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<div class="screen">
+  <div class="kicker">練 習 愛 自 己　·　隨 身 工 具</div>
+  <h1>尺的兩端</h1>
+  <div class="sub">吵完架，或心裡又在跟自己較勁的時候，<br>走一次。</div>
+  <div class="pair"><div class="pv" id="pvF"></div><div class="pv" id="pvB"></div></div>
+  <div class="btns">
+    <a class="go" href="l3-practice3.html" target="_blank" rel="noopener">開始走一次</a>
+    <button class="ghost" id="printBtn">印出小卡</button>
+    <a class="ghost" href="tool-ruler-ends.pdf" download>下載 PDF</a>
+  </div>
+
+  <div class="use">
+    <div class="h">什 麼 時 候 用</div>
+    <p>跟人意見不同、吵完一架，心裡還在轉；或者沒有對手，自己跟自己較勁，一直在想「應該」怎樣才對。那就是瓦薩那拿起尺的時候。</p>
+    <div class="h" style="margin-top:18px">怎 麼 走</div>
+    <p>先把步驟讀一遍，記在心裡。閉上眼睛之後，就不再看任何提醒，讓自己一路走完。</p>
+    <ol>
+      <li>靜心。想像從天而降的光籠罩全身，從頭頂注入身體，直到全身都在發光。</li>
+      <li>想像地上有一把巨大的尺。你站在這一端，召喚瓦薩那，讓它站在那一端。</li>
+      <li>看著瓦薩那的心（或眼睛），慢慢向它走近。你也會看到它，向你走近。</li>
+      <li>每走一步，都停下來，感受你的感受。抗拒的時候，就待在那裡，直到願意往前，再走下一步。</li>
+      <li>想哭、情緒起伏，都是正常的。持續感受，它們會慢慢平靜。</li>
+      <li>距離不到一步的時候，抱住它。擁抱中，感受你的感受。</li>
+      <li>不用想什麼時候結束。自然會知道它已經回到你的身心裡，這時放開手，深呼吸。</li>
+      <li>雙手合十，感謝瓦薩那，感謝自己，感謝老天。三次深呼吸，再睜開眼睛。</li>
+    </ol>
+    <div class="h" style="margin-top:18px">記 得</div>
+    <p>不用說話，也不用走得很快。願意走近，就已經很好了。</p>
+  </div>
+
+  <div class="how">
+    <div class="h">怎 麼 做 成 一 張 卡</div>
+    <ol>
+      <li>用 A4 紙橫印，一張可以做四張卡。</li>
+      <li>沿著角外面的細線，把整條（正面＋背面）剪下來。</li>
+      <li>從中間的虛線記號往後對折，正面、背面就都有了。</li>
+      <li>用厚一點的紙印更好；想耐用，可以拿去護貝。</li>
+    </ol>
+  </div>
+  <footer>練 習 愛 自 己　·　關 於 自 我 認 同 的 24 個 練 習</footer>
+</div>
+
+<div class="sheet" id="sheet"></div>
+
+<script>
+(function(){
+  var ST=['靜心，讓光注入全身','尺的兩端，召喚瓦薩那','不說話，彼此走近','每一步，感受你的感受','不到一步，抱住它','雙手合十，感謝'];
+  function wrap(inner){ return '<div class="cardfit"><div class="card '+inner; }
+  function FRONT(){ return '<div class="card front"><div class="ttl">尺的兩端</div><div class="art"><img src="l3p3-far.jpg" alt=""></div><div class="foot2">真正的贏家，<br>是懂得怎麼輸的人。</div></div>'; }
+  function BACK(){ var h='<div class="card back"><div class="kick">隨 身 工 具</div><div class="rule"></div><div class="big2">尺的兩端</div><div class="steps">';
+    ST.forEach(function(t,i){ h+='<div class="st'+(i==ST.length-1?' nob':'')+'"><div class="disc">'+(i+1)+'</div><div class="tx">'+t+'</div></div>'; });
+    return h+'</div><div style="position:absolute;left:0;right:0;top:790px;text-align:center;font-size:26px;letter-spacing:8px;text-indent:8px;color:#EDE8DA;opacity:.8">練 習 愛 自 己 · 第 三 堂</div></div>'; }
+  function fit(id){ var el=document.getElementById(id); var c=el.querySelector('.card'); if(!c)return; var w=el.clientWidth; c.style.transform='scale('+(w/720)+')'; }
+  document.getElementById('pvF').innerHTML=FRONT(); document.getElementById('pvB').innerHTML=BACK(); fit('pvF'); fit('pvB'); window.addEventListener('resize',function(){fit('pvF');fit('pvB');});
+  var marks='<i class="h l t0"></i><i class="h r t0"></i><i class="h l b0"></i><i class="h r b0"></i><i class="v t l0"></i><i class="v t r0"></i><i class="v b l0"></i><i class="v b r0"></i><i class="v t m"></i><i class="v b m"></i>';
+  var h=''; for(var i=0;i<4;i++){ h+='<div class="fold"><div class="cardbox">'+FRONT()+'</div><div class="cardbox">'+BACK()+'</div>'+marks+'</div>'; }
+  document.getElementById('sheet').innerHTML=h;
+  document.getElementById('printBtn').addEventListener('click',function(){ window.print(); });
+})();
+</script>
+</body>
+</html>
