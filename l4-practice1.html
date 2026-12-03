@@ -228,6 +228,14 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .tc .lb{font-family:var(--sans);font-size:12px;letter-spacing:1px;color:var(--ink-soft);text-align:center;line-height:1.5}
 .tc .nm{font-size:15px;color:var(--ink)}
 .three.small .tc{padding:8px 4px;max-width:110px}
+.em3{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:110px;align-content:center}
+.chat{max-width:420px;margin:10px auto 0;background:#8CABD9;border-radius:18px;padding:16px 14px 18px;min-height:190px}
+.chat .who{font-family:var(--sans);font-size:12.5px;color:#fff;margin:0 0 4px 6px}
+.bub{display:inline-block;max-width:78%;border-radius:18px;padding:10px 14px;font-family:var(--sans);font-size:16px;line-height:1.6}
+.bub.in{background:#fff;color:#222;border-top-left-radius:4px}
+.bub.out{display:block;margin:14px 0 0 auto;width:max-content;max-width:78%;background:transparent;padding:0;opacity:0;transform:scale(.6);transition:opacity .35s,transform .35s}
+.bub.out.on{opacity:1;transform:none}
+.bub.out .nofit{display:inline-block;background:#B9EB8F;color:#333;border-radius:18px;border-top-right-radius:4px;padding:8px 12px;font-size:14px}
 </style>
 </head>
 <body>
@@ -283,11 +291,34 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     <p class="hint center" id="needMore">再做 6 個，就可以往下。</p>
   </section>
 
-  <!-- 3 最常用 -->
+  <!-- 2b 對話 -->
+  <section class="stage" id="s2b">
+    <p class="hint center" id="chatNo"></p>
+    <div class="chat">
+      <div class="who" id="chatWho"></div>
+      <div class="bub in" id="chatMsg"></div>
+      <div class="bub out" id="chatRe"></div>
+    </div>
+    <p class="lead center" style="margin-top:18px">你會回哪一個？</p>
+    <div class="gal pick" id="pickC"></div>
+    <div class="center" style="margin-top:14px"><button class="b ghost" id="noFit">沒有合適的</button></div>
+  </section>
+
+  <!-- 2c 還要再設計嗎 -->
+  <section class="stage" id="s2c">
+    <p class="qq">還要再設計嗎？</p>
+    <div class="center mt" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="b ghost" id="moreEm">再設計幾個</button>
+      <button class="b go" id="noMore">不用了</button>
+    </div>
+  </section>
+
+  <!-- 3 這個禮拜用最多 -->
   <section class="stage" id="s3">
-    <p class="qq">你平常跟人聊天，<br>最常用哪一個？</p>
+    <p class="qq">回想這個禮拜，<br>你在對話裡，哪些表情符號用得最多？</p>
+    <p class="hint center">選 3 個。</p>
     <div class="gal pick" id="pick1"></div>
-    <div class="center mt"><button class="b go" id="ok1" disabled>就是它</button></div>
+    <div class="center mt"><button class="b go" id="ok1" disabled>就是這些</button></div>
   </section>
 
   <!-- 4 那個人 -->
@@ -315,7 +346,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <!-- 7 並排 -->
   <section class="stage" id="s7">
     <div class="three">
-      <div class="tc" id="t1"><div class="em"></div><div class="lb">我最常用的</div><div class="nm"></div></div>
+      <div class="tc" id="t1"><div class="em em3"></div><div class="lb">這個禮拜我最常用的</div><div class="nm"></div></div>
       <div class="tc" id="t2"><div class="em"></div><div class="lb">最想收到<span class="cWho"></span>傳的</div><div class="nm"></div></div>
       <div class="tc" id="t3"><div class="em"></div><div class="lb">最不想收到<span class="cWho"></span>傳的</div><div class="nm"></div></div>
     </div>
@@ -511,8 +542,39 @@ function picker(gid,btn,key){
     D[key]=+g.getAttribute('data-i'); $(gid).innerHTML=galHtml(D[key]); $(btn).disabled=false;
   });
 }
-picker('#pick1','#ok1','use'); picker('#pick2','#ok3','want'); picker('#pick3','#ok4','nowant');
-$('#doneEm').addEventListener('click',function(){ $('#pick1').innerHTML=galHtml(-1); show('s3'); });
+picker('#pick2','#ok3','want'); picker('#pick3','#ok4','nowant');
+// ---- 對話：選一個能搭上的表情 ----
+var CHATS=[['好朋友','我升職了！'],['媽媽','天氣冷了，記得多穿一點。'],['主管','這份報告明天早上要。'],['朋友','抱歉，臨時有事，今天不能去了。'],['另一半','你今天怎麼都沒回我訊息？'],['同事','週末要不要一起去爬山？']];
+var ci=0, chatDone=false; D.chat=[];
+function showChat(){
+  var c=CHATS[ci];
+  $('#chatNo').textContent=(ci+1)+' / '+CHATS.length;
+  $('#chatWho').textContent=c[0]; $('#chatMsg').textContent=c[1];
+  $('#chatRe').innerHTML=''; $('#chatRe').classList.remove('on');
+  $('#pickC').innerHTML=galHtml(-1);
+}
+function nextChat(ans){
+  D.chat[ci]=ans;
+  setTimeout(function(){ ci++; if(ci<CHATS.length){ showChat(); } else { chatDone=true; show('s2c'); } },1100);
+}
+var chatLock=false;
+$('#pickC').addEventListener('click',function(e){
+  var g=e.target.closest('.gi'); if(!g||chatLock) return; chatLock=true;
+  var i=+g.getAttribute('data-i'); $('#pickC').innerHTML=galHtml(i);
+  $('#chatRe').innerHTML=face(mine[i].c,64); $('#chatRe').classList.add('on');
+  nextChat(desc(mine[i])); setTimeout(function(){chatLock=false;},1150);
+});
+$('#noFit').addEventListener('click',function(){ if(chatLock) return; chatLock=true; $('#chatRe').innerHTML='<span class="nofit">（沒有合適的）</span>'; $('#chatRe').classList.add('on'); nextChat('（沒有合適的）'); setTimeout(function(){chatLock=false;},1150); });
+$('#doneEm').addEventListener('click',function(){ if(chatDone){ show('s2c'); return; } ci=0; showChat(); show('s2b'); });
+$('#moreEm').addEventListener('click',function(){ show('s2'); });
+var sel3=[];
+$('#noMore').addEventListener('click',function(){ sel3=[]; $('#pick1').innerHTML=galHtml3(); $('#ok1').disabled=true; show('s3'); });
+function galHtml3(){ return mine.map(function(m,i){ return '<button type="button" class="gi'+(sel3.indexOf(i)>=0?' on':'')+'" data-i="'+i+'">'+face(m.c,64)+'<span>'+esc(m.name)+'</span></button>'; }).join(''); }
+$('#pick1').addEventListener('click',function(e){
+  var g=e.target.closest('.gi'); if(!g) return; var i=+g.getAttribute('data-i'), k=sel3.indexOf(i);
+  if(k>=0) sel3.splice(k,1); else { if(sel3.length>=3) sel3.shift(); sel3.push(i); }
+  $('#pick1').innerHTML=galHtml3(); $('#ok1').disabled=sel3.length!==3;
+});
 // 那個人：從準備週的「期望」紀錄來
 function people(){
   var out=[], seen={};
@@ -534,8 +596,9 @@ $('#ok2').addEventListener('click',function(){ D.who=$('#whoIn').value.trim(); f
 $('#ok3').addEventListener('click',function(){ $('#pick3').innerHTML=galHtml(-1); show('s6'); });
 // ---- 並排 ----
 function card(id,i){ var el=$(id); el.querySelector('.em').innerHTML=face(mine[i].c,110); el.querySelector('.nm').textContent=mine[i].name; }
+function card3(id){ var el=$(id); el.querySelector('.em').innerHTML=sel3.map(function(i){return face(mine[i].c,52);}).join(''); el.querySelector('.nm').textContent=sel3.map(function(i){return mine[i].name;}).join('、'); }
 $('#ok4').addEventListener('click',function(){
-  card('#t1',D.use); card('#t2',D.want); card('#t3',D.nowant);
+  card3('#t1'); card('#t2',D.want); card('#t3',D.nowant);
   $$('.tc').forEach(function(x){x.classList.remove('on');}); $('#whoDrew').classList.remove('on'); $('#fuseBwrap').classList.remove('on');
   show('s7');
   setTimeout(function(){ $('#t1').classList.add('on'); },800);
@@ -552,7 +615,7 @@ function chkSend(){ var ok=$('#feel').value.trim()&&$('#nick').value.trim(); $('
 ['#feel','#nick'].forEach(function(x){ $(x).addEventListener('input',chkSend); });
 var PN={}; ['skin','brow','eyes','mouth','extra'].forEach(function(p){ PN[p]={}; OPT[p].forEach(function(o){ PN[p][o[0]]=o[1]; }); });
 function desc(m){ var c=m.c; return m.name+'（眼睛'+PN.eyes[c.eyes]+'、嘴巴'+PN.mouth[c.mouth]+(c.brow!=='none'?'、眉毛'+PN.brow[c.brow]:'')+(c.extra.length?'、'+c.extra.map(function(x){return PN.extra[x];}).join('、'):'')+(c.skin!=='yellow'?'、'+PN.skin[c.skin]+'臉':'')+'）'; }
-function rows(){ return [['我設計的表情（'+mine.length+' 個）',mine.map(desc).join('\n')],['我最常用的',desc(mine[D.use])],['那個人',D.who],['最想收到他傳的',desc(mine[D.want])],['最不想收到他傳的',desc(mine[D.nowant])],['感想',$('#feel').value.trim()]]; }
+function rows(){ return [['我設計的表情（'+mine.length+' 個）',mine.map(desc).join('\n')],['六段對話，我回的表情',CHATS.map(function(c,k){ return c[0]+'「'+c[1]+'」→ '+(D.chat[k]||''); }).join('\n')],['這個禮拜我最常用的（3 個）',sel3.map(function(i){return desc(mine[i]);}).join('\n')],['那個人',D.who],['最想收到他傳的',desc(mine[D.want])],['最不想收到他傳的',desc(mine[D.nowant])],['感想',$('#feel').value.trim()]]; }
 $('#send').addEventListener('click',function(){
   var btn=this,msg=$('#sendMsg'); msg.style.color=''; msg.textContent='送出中……'; btn.disabled=true;
   fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
@@ -562,7 +625,7 @@ $('#send').addEventListener('click',function(){
     .catch(function(){ msg.style.color='#b4524a'; msg.textContent='送出沒成功，請再按一次。'; btn.disabled=false; });
 });
 function toKeep(){
-  $('#keep3').innerHTML=[D.use,D.want,D.nowant].map(function(i){ return '<div class="tc on"><div class="em">'+face(mine[i].c,72)+'</div></div>'; }).join('');
+  $('#keep3').innerHTML=[sel3[0],D.want,D.nowant].map(function(i){ return '<div class="tc on"><div class="em">'+face(mine[i].c,72)+'</div></div>'; }).join('');
   show('s9');
 }
 // ---- 留念 ----
