@@ -201,7 +201,10 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .reveal2{opacity:0;transform:translateY(8px);transition:opacity 1.6s,transform 1.6s}
 .reveal2.on{opacity:1;transform:none}
 .rules{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-top:10px}
-.rules p{font-size:17px;line-height:1.95;margin:0 0 10px}
+.rules{background:#FFF3CF;border:2px solid #E0A82E}
+.rules p{font-size:19px;line-height:1.95;margin:0 0 10px;color:#4A3000}
+.rules b{color:#B8322A}
+.rules .rnote{font-size:16px;font-weight:700;color:#B8322A;text-align:center;margin-top:12px}
 .rules .two{display:flex;align-items:center;justify-content:center;gap:14px;text-align:center;margin-top:6px}
 .rules .two span:nth-child(1),.rules .two span:nth-child(3){background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15.5px;line-height:1.5}
 .rules small{color:var(--ink-soft);font-size:13px}
@@ -226,7 +229,10 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 @keyframes glow{from{filter:drop-shadow(0 0 0 #F2C94C)}to{filter:drop-shadow(0 0 14px #F2C94C)}}
 .choose{text-align:center;margin-top:8px}
 .ask2{font-size:18px;line-height:1.7;margin:0 0 6px}
-.rulehint{font-family:var(--sans);font-size:13.5px;line-height:1.7;color:var(--ink-soft);margin:0 0 14px}
+.rulehint{background:#FFF3CF;border:2px solid #E0A82E;border-radius:14px;padding:10px 14px 12px;font-size:18px;line-height:1.75;color:#5A3A00;margin:0 auto 14px;max-width:420px}
+.rulehint:empty{display:none}
+.rulehint .rt{font-family:var(--sans);font-size:13px;letter-spacing:4px;color:#B8322A;font-weight:700;margin-bottom:2px}
+.rulehint b{color:#B8322A}
 .b.gold{background:#F2C94C;color:#5a3d00;border:1px solid #D9A441}
 .b.gold:disabled{opacity:.35}
 .quiz{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;margin-top:6px}
@@ -295,9 +301,11 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     <div class="rules">
       <p>這裡有 <b>12 個寶箱</b>。其中一個，藏著一把<b>鑰匙</b>。<br>拿到鑰匙，就能打開最後的<b>寶藏</b>。</p>
       <p>你手上有 <b>3 張金卡</b>。答題時用一張，就自動答對。</p>
-      <p>每一回合，你可以選：</p>
-      <p class="two"><span>直接挑一個寶箱</span><span>或</span><span>回答一個問題<br><small>答對，寶箱會變少</small></span></p>
+      <p>每一回合，你可以：</p>
+      <p class="two"><span>直接點一個寶箱</span><span>或</span><span>回答一個問題<br><small>答對，寶箱會變少</small></span></p>
+      <p class="rnote">規則，可能會變。看清楚每一回合的規則。</p>
     </div>
+    <p class="hint center" style="margin-top:10px">如果跳出相機權限的詢問，請按「允許」。</p>
     <div class="cards3" id="cardsShow"></div>
     <div class="center mt"><button class="b go" id="startGame">開始尋寶</button></div>
   </section>
@@ -309,12 +317,9 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     <div class="boxes" id="boxes"></div>
 
     <div class="choose" id="choose">
-      <p class="ask2" id="chooseQ">你要——</p>
       <div class="rulehint" id="ruleHint"></div>
-      <div class="center" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-        <button class="b go" id="cPick">挑一個寶箱</button>
-        <button class="b ghost" id="cQuiz">回答問題</button>
-      </div>
+      <p class="ask2" id="chooseQ"></p>
+      <div class="center"><button class="b go" id="cQuiz">我要答題</button></div>
     </div>
     <p class="lead center" id="pickTip" style="display:none">點一個寶箱。</p>
 
@@ -435,11 +440,11 @@ $('#medStart').addEventListener('click',function(){
 
 // ================= 遊戲 =================
 var Q={
-  q1:{lv:'第 一 題 · 簡 單',text:'第一堂說：「不是不好，只是＿＿。」',opts:['不對','不夠','不乖','不行'],a:1},
-  q2:{lv:'第 二 題 · 有 點 難',text:'第二堂的核心句：「我是被＿＿的。我也能＿＿所有人。」',opts:['愛／愛','接納／接納','看見／看見','原諒／原諒'],a:1},
-  q3:{lv:'第 三 題 · 難',text:'第二堂「羞愧溫度計」的第四句話，是哪一句？',opts:['不論你做什麼，我都接納你。','不論你是什麼，我都接納你。','不論你是誰，我都愛你。','不論怎樣，我都會陪著你。'],a:1},
+  q1:{lv:'第 一 題 · 簡 單',text:'一年之中，有幾個月有 28 天？',opts:['1 個月','2 個月','12 個月','要看是不是閏年'],a:2},
+  q2:{lv:'第 二 題 · 有 點 難',text:'池塘裡的荷葉，每天面積變成前一天的兩倍。第 30 天，荷葉蓋滿整個池塘。請問第幾天，荷葉蓋住半個池塘？',opts:['第 15 天','第 20 天','第 28 天','第 29 天'],a:3},
+  q3:{lv:'第 三 題 · 難',text:'一支球棒和一顆球，合起來 110 元。球棒比球貴 100 元。請問球多少元？',opts:['10 元','5 元','15 元','1 元'],a:1},
   qx:{lv:'第 四 題',text:'練習一裡的那個人，下一次，會傳哪一個表情給你？',free:true,nocard:true},
-  q4:{lv:'最 後 一 題',text:'第三堂的核心句：「放下＿＿，才有和解。」',opts:['執著','比較','過去','憤怒'],a:1}
+  q4:{lv:'最 後 一 題',text:'5 台機器，5 分鐘做出 5 個零件。100 台機器做出 100 個零件，要幾分鐘？',opts:['100 分鐘','20 分鐘','5 分鐘','1 分鐘'],a:2}
 };
 var G={n:12,gold:3,phase:'r',lv:1,sixQuiz:false,threeMissed:false,chances:0,afterWrong:false,picking:false,cur:null,log:[],opened:[]};
 function L(t){ G.log.push(t); }
@@ -455,20 +460,23 @@ function drawBoxes(shuffle){
 }
 function banner(t){ var b=$('#banner'); b.classList.remove('on'); void b.offsetWidth; b.innerHTML=t; b.classList.add('on'); }
 function ruleText(){
-  if(G.phase==='six') return '這一回合，規則變了：<br>答對，寶箱減三個；答錯，寶箱<b>多兩個</b>。';
-  if(G.phase==='three') return '挑中，就拿到鑰匙；挑錯，整個遊戲<b>退回十二選一</b>。<br>答題：答對，多兩次挑錯的機會；答錯，就只能直接挑。';
-  return '答對，寶箱減兩個。';
+  if(G.phase==='six') return '<div class="rt">規則變了！</div>答對，寶箱<b>減三個</b>。<br>答錯，寶箱<b>多兩個</b>。';
+  if(G.phase==='three') return '<div class="rt">最後一關</div>挑中，拿到鑰匙；挑錯，整個遊戲<b>退回十二選一</b>。<br>答題答對，<b>多兩次</b>挑錯的機會；答錯，只能直接挑。';
+  return '<div class="rt">規則</div>答對，寶箱<b>減兩個</b>。';
 }
 function choose(q){
-  G.picking=false; $('#quiz').style.display='none'; $('#pickTip').style.display='none';
-  $('#chooseQ').innerHTML=q||('你要從 '+G.n+' 個寶箱裡挑一個，還是回答問題？');
+  G.picking=true; $('#quiz').style.display='none'; $('#pickTip').style.display='none';
+  $('#chooseQ').innerHTML=q||('直接點一個寶箱，<br>或者——');
   $('#ruleHint').innerHTML=ruleText(); $('#choose').style.display='block';
 }
 function pickMode(tip){ G.picking=true; $('#choose').style.display='none'; $('#quiz').style.display='none'; $('#pickTip').textContent=tip||'點一個寶箱。'; $('#pickTip').style.display='block'; }
 function label(){ return G.n+' 選 1'; }
-$('#startGame').addEventListener('click',function(){ drawBoxes(false); banner('12 個寶箱。其中一個，有鑰匙。'); choose(); show('s3'); });
-$('#cPick').addEventListener('click',function(){ pickMode(); });
+$('#startGame').addEventListener('click',function(){
+  // 先取得鏡頭權限（立刻關掉），最後開寶藏時就不會再跳詢問、打斷遊戲
+  try{ if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){ navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(function(st){ st.getTracks().forEach(function(t){t.stop();}); }).catch(function(){}); } }catch(e){}
+  drawBoxes(false); banner('12 個寶箱。其中一個，有鑰匙。'); choose(); show('s3'); });
 $('#cQuiz').addEventListener('click',function(){
+  G.picking=false;
   if(G.phase==='r') return quiz(['q1','q2','q3'][G.lv-1]);
   if(G.phase==='six') return quiz(G.sixQuiz?'q1':'qx');
   if(G.phase==='three') return quiz('q4');
@@ -477,7 +485,7 @@ var EMPTY=['空的。','還是空的。','這個也是空的。','空的……',
 var ei=0;
 $('#boxes').addEventListener('click',function(e){
   var b=e.target.closest('.bx'); if(!b||!G.picking||b.classList.contains('op')) return;
-  G.picking=false; $('#pickTip').style.display='none';
+  G.picking=false; $('#pickTip').style.display='none'; $('#choose').style.display='none';
   var i=+b.getAttribute('data-i');
   b.classList.add('opening');
   setTimeout(function(){ resolvePick(b,i); },650);
@@ -507,7 +515,7 @@ function resolvePick(b,i){
   if(G.afterWrong||G.threeMissed){ return win(b); }
   b.innerHTML=OPEN; G.threeMissed=true; L(label()+'｜挑寶箱 → 空的');
   banner('空的。');
-  setTimeout(function(){ drawBoxes(true); choose('是不是有點後悔沒選答題？金卡用完了嗎？<br><br>再給你一次機會——<br>你要答題，還是三選一？'); $('#ruleHint').innerHTML=''; },1600);
+  setTimeout(function(){ drawBoxes(true); choose('是不是有點後悔沒選答題？金卡用完了嗎？<br><br>再給你一次機會——<br>你要答題，還是直接點一個寶箱？'); $('#ruleHint').innerHTML=''; },1600);
 }
 // ---- 答題 ----
 function quiz(id){
@@ -540,7 +548,7 @@ function answered(ok,card,ans){
   }
   if(G.phase==='six'){
     if(G.cur==='qx'){ G.sixQuiz=true; banner('答錯了。');
-      setTimeout(function(){ banner('這次放過你，寶箱不增加。'); choose('你再做一次選擇：<br>六選一，還是答題？'); },1800); return; }
+      setTimeout(function(){ banner('這次放過你，寶箱不增加。'); choose('你再做一次選擇：<br>直接點一個寶箱，還是答題？'); },1800); return; }
     if(ok){ banner('答對了！寶箱減三個，現在剩三個。'); setTimeout(function(){ G.n=3; G.phase='three'; G.opened=[]; drawBoxes(true); choose(); },1600); }
     else { banner('答錯了。再試一次。'); setTimeout(function(){ quiz('q1'); },1200); }
     return;
