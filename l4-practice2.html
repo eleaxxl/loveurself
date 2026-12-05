@@ -209,14 +209,10 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .rules .two span:nth-child(1),.rules .two span:nth-child(3){background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15.5px;line-height:1.5}
 .rules small{color:var(--ink-soft);font-size:13px}
 .cards3{display:flex;gap:10px;justify-content:center;margin-top:18px}
-.gc svg{width:44px;height:58px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.15))}
 .hud{display:flex;justify-content:space-between;align-items:center;font-family:var(--sans);font-size:14px;color:var(--ink-soft);margin:4px 2px 8px}
 .hud b{font-size:20px;color:var(--teal-deep)}
 .hud .gold{display:flex;gap:4px}
 .gc.used{opacity:.22;filter:grayscale(1)}
-.banner{min-height:3.2em;text-align:center;font-size:18px;line-height:1.6;color:var(--teal-deep);opacity:0;transition:opacity .5s}
-.banner.on{opacity:1}
-.banner small{font-size:13.5px;color:var(--ink-soft)}
 .boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;margin:6px auto 14px}
 .bx{aspect-ratio:64/56;background:transparent;border:none;padding:2px;cursor:pointer;border-radius:10px;transition:transform .2s}
 .bx:hover{transform:translateY(-2px)}
@@ -246,15 +242,44 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .keybox{text-align:center;margin-top:40px}
 .keyimg{display:flex;justify-content:center;margin-bottom:8px;animation:popin .6s ease-out}
 @keyframes popin{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-.chest{position:relative;width:min(300px,78vw);margin:30px auto 10px;perspective:700px}
-.chest .body{position:relative;height:250px;background:linear-gradient(#8A4F28,#6B3B1C);border:4px solid #4A2810;border-radius:12px;box-shadow:inset 0 0 0 6px #D9A441}
-.chest .lid{position:absolute;left:-4px;right:-4px;top:-70px;height:80px;background:linear-gradient(#B86F38,#8A4F28);border:4px solid #4A2810;border-radius:60px 60px 8px 8px;box-shadow:inset 0 -8px 0 #D9A441;transform-origin:50% 100%;transition:transform 1.8s cubic-bezier(.3,.7,.2,1);z-index:2}
-.chest.open .lid{transform:translateY(-34px) rotateX(-78deg)}
-.glass{position:absolute;left:50%;top:50%;width:210px;height:210px;margin:-105px 0 0 -105px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 30%,#EAF3F5,#9DB7BE 70%,#6F8C94);opacity:0;transition:opacity 1.6s 1s;border:3px solid #D9A441}
-.chest.open .glass{opacity:1}
+.chest{position:relative;width:min(320px,80vw);margin:18px auto 10px}
+.chest .bigc{display:block;width:100%;height:auto;transition:transform 1.2s,opacity 1.6s 1.1s,filter 1.2s}
+.chest .glow{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.95),rgba(255,200,80,0) 70%);opacity:0;transition:transform 1.6s,opacity 1.6s}
+.chest.open .bigc{animation:wob .7s ease-in-out 2;filter:brightness(1.35) drop-shadow(0 0 26px #F2C94C);opacity:.35}
+.chest.open .glow{opacity:1;transform:scale(48)}
+.glass{position:absolute;left:50%;top:50%;width:210px;height:210px;margin:-105px 0 0 -105px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 30%,#EAF3F5,#9DB7BE 70%,#6F8C94);opacity:0;transform:scale(.4);transition:opacity 1.6s 1.6s,transform 1.6s 1.6s;border:5px solid #E8C066;box-shadow:0 0 30px rgba(242,201,76,.7)}
+.chest.open .glass{opacity:1;transform:none}
 .glass video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 .glass .sheen{position:absolute;inset:0;background:linear-gradient(130deg,rgba(255,255,255,.35),rgba(255,255,255,0) 40%)}
 .glass.nocam video{display:none}
+/* 寶庫 */
+.vault{background:linear-gradient(rgba(24,14,4,.18),rgba(24,14,4,.55)),url(l4img/vault.jpg) center/cover no-repeat;border-radius:20px;padding:14px 12px 22px;color:#F6E7C6;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.vault.tall{min-height:78vh}
+.vault .hud{color:#F1DDB0}
+.vault .hud b{color:#FFE9A8}
+.vault .ask2,.vault #pickTip{color:#FBEFD5;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.vault .qq{color:#FFF1CC;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.say{display:flex;align-items:flex-end;gap:8px;margin:2px 0 10px}
+.say .kp{width:74px;height:auto;flex:0 0 auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.bubble{position:relative;flex:1;background:#FBF1D9;color:#4A3000;border:2px solid #D9A441;border-radius:16px;padding:10px 14px;font-size:17px;line-height:1.6;min-height:2.4em;margin-bottom:18px}
+.bubble:before{content:"";position:absolute;left:-10px;bottom:14px;border:8px solid transparent;border-right-color:#D9A441}
+.bubble small{font-size:13px;color:#7A5A20}
+#banner{opacity:0;transition:opacity .5s}
+#banner.on{opacity:1}
+.boxes{gap:4px 6px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.bx{aspect-ratio:auto;min-width:0;padding:0}
+.bx img{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
+.bx.op img{filter:none}
+.keyimg img{width:180px;height:auto;filter:drop-shadow(0 0 18px rgba(242,201,76,.8))}
+.keeperbig{display:flex;justify-content:center;margin:6px 0 4px}
+.keeperbig img{width:190px;height:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.2))}
+.stimg{margin:14px 0 6px;border-radius:14px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.12)}
+.stimg img{display:block;width:100%;height:auto}
+.story{max-width:560px;margin:14px auto 0}
+.story p{font-size:18px;line-height:2;margin:0 0 14px;text-align:center}
+.gc img{width:40px;height:auto;display:block;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25))}
+.hud .gc img{width:26px}
+.cards3 .gc img{width:62px}
 .log{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px 4px;margin:14px 0 22px;font-family:var(--sans);font-size:13.5px;line-height:1.7;color:var(--ink-soft)}
 .log ol{margin:0;padding-left:1.4em}
 .log li{margin-bottom:6px}
@@ -296,8 +321,29 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     </div>
   </section>
 
+  <!-- 故事一 -->
+  <section class="stage" id="st1">
+    <figure class="stimg"><img src="l4img/entrance.jpg" alt=""></figure>
+    <div class="story">
+      <p>山的深處，有一座寶庫。</p>
+      <p>傳說，寶庫裡藏著一樣寶藏：<br>找到它的人，從此不再缺少任何東西。</p>
+    </div>
+    <div class="center mt"><button class="b go" id="toSt2">往下</button></div>
+  </section>
+
+  <!-- 故事二 -->
+  <section class="stage" id="st2">
+    <div class="keeperbig"><img src="l4img/keeper1.webp" alt="守箱人"></div>
+    <div class="story">
+      <p>很多人來過。有人帶著地圖，有人帶著運氣。<br>沒有一個人，帶走它。</p>
+      <p>寶庫裡住著一位守箱人。<br>他守著十二個寶箱，也守著規則。</p>
+    </div>
+    <div class="center mt"><button class="b go" id="toRules">走進寶庫</button></div>
+  </section>
+
   <!-- 2 規則 -->
   <section class="stage" id="s2">
+    <div class="say"><img class="kp" src="l4img/keeper1.webp" alt=""><div class="bubble">十二個寶箱，只有一個裡面有鑰匙。<br>這三張金卡，送你。</div></div>
     <div class="rules">
       <p>這裡有 <b>12 個寶箱</b>。其中一個，藏著一把<b>鑰匙</b>。<br>拿到鑰匙，就能打開最後的<b>寶藏</b>。</p>
       <p>你手上有 <b>3 張金卡</b>。答題時用一張，就自動答對。</p>
@@ -312,8 +358,9 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 
   <!-- 3 遊戲 -->
   <section class="stage" id="s3">
+   <div class="vault">
     <div class="hud"><span>寶箱 <b id="hudN">12</b></span><span class="gold" id="hudGold"></span></div>
-    <div class="banner" id="banner"></div>
+    <div class="say"><img class="kp" id="kpImg" src="l4img/keeper1.webp" alt=""><div class="bubble" id="banner"></div></div>
     <div class="boxes" id="boxes"></div>
 
     <div class="choose" id="choose">
@@ -335,21 +382,23 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
       <div class="center" style="margin-top:14px"><button class="b gold" id="useCard">使用金卡</button></div>
       <div class="qmsg" id="qMsg"></div>
     </div>
+   </div>
   </section>
 
   <!-- 4 寶藏 -->
   <section class="stage" id="s4">
+   <div class="vault tall">
     <div class="keybox" id="keyStep">
-      <div class="keyimg" aria-hidden="true">
-        <svg viewBox="0 0 120 60" width="150"><circle cx="24" cy="30" r="16" fill="none" stroke="#D9A441" stroke-width="8"/><path d="M40 30 H110 M90 30 V44 M104 30 V40" stroke="#D9A441" stroke-width="8" stroke-linecap="round"/></svg>
-      </div>
-      <p class="qq">你拿到鑰匙了。</p>
+      <div class="say"><img class="kp" src="l4img/keeper3.webp" alt=""><div class="bubble">你找到了。</div></div>
+      <div class="keyimg"><img src="l4img/chest_key.webp" alt="鑰匙"></div>
       <div class="center mt"><button class="b go" id="toChest">去打開寶藏</button></div>
     </div>
     <div id="chestStep" style="display:none">
+      <div class="say"><img class="kp" src="l4img/keeper3.webp" alt=""><div class="bubble">打開它吧。</div></div>
       <div class="chest" id="chest">
-        <div class="lid"></div>
-        <div class="body"><div class="glass" id="glass"><video id="cam" playsinline muted autoplay></video><div class="sheen"></div></div></div>
+        <img class="bigc" src="l4img/bigchest.webp" alt="寶藏">
+        <div class="glow"></div>
+        <div class="glass" id="glass"><video id="cam" playsinline muted autoplay></video><div class="sheen"></div></div>
       </div>
       <p class="hint center" id="camNote">寶藏打開時，會用到你手機或電腦的前鏡頭。<br>只在你自己的裝置上，不會錄下來，也不會傳出去。</p>
       <div class="center mt" id="openBox"><button class="b go" id="openChest">打開</button></div>
@@ -357,6 +406,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
       <div class="fuse reveal2" id="fuseWrap" style="margin-top:18px"><div class="fuseline" id="fuseM"></div></div>
       <div class="center" style="min-height:64px;margin-top:20px"><button class="b go" id="toLook" style="visibility:hidden;opacity:0;transition:opacity 1.2s">繼續</button></div>
     </div>
+   </div>
   </section>
 
   <!-- 5 回看 + 送出 -->
@@ -430,8 +480,10 @@ document.querySelector('#medOpts .opt').classList.add('sel');
 function afterMed(){
   try{ var cc=JSON.parse(localStorage.getItem('aixue_collect_v1')||'{}'); if(cc.nick) $('#nick').value=cc.nick; }catch(e){}
   try{ var ex=JSON.parse(localStorage.getItem('aixue_expect_v1')||'{}'); if(ex.nick&&!$('#nick').value) $('#nick').value=ex.nick; }catch(e){}
-  drawGold('#cardsShow'); show('s2');
+  show('st1');
 }
+$('#toSt2').addEventListener('click',function(){ show('st2'); });
+$('#toRules').addEventListener('click',function(){ drawGold('#cardsShow'); show('s2'); });
 $('#medStart').addEventListener('click',function(){
   if(medSec<=0){ afterMed(); return; }
   $('#medSetup').style.display='none'; $('#medRun').style.display='block'; $('#medIntro').textContent='';
@@ -448,17 +500,17 @@ var Q={
 };
 var G={n:12,gold:3,phase:'r',lv:1,sixQuiz:false,threeMissed:false,chances:0,afterWrong:false,picking:false,cur:null,log:[],opened:[]};
 function L(t){ G.log.push(t); }
-var CARD='<svg viewBox="0 0 30 40" width="22" height="29"><rect x="1" y="1" width="28" height="38" rx="4" fill="#F2C94C" stroke="#B8860B" stroke-width="2"/><path d="M15 11 L18 18 L25 18 L19.5 22.5 L21.5 30 L15 25.5 L8.5 30 L10.5 22.5 L5 18 L12 18 Z" fill="#fff8d6"/></svg>';
+var CARD='<img src="l4img/goldcard.webp" alt="金卡">';
 function drawGold(sel){ var h=''; for(var i=0;i<3;i++) h+='<span class="gc'+(i<G.gold?'':' used')+'">'+CARD+'</span>'; $(sel).innerHTML=h; }
-var CHEST='<svg viewBox="0 0 64 56" width="100%" height="100%"><rect x="4" y="22" width="56" height="30" rx="4" fill="#9C5B2E" stroke="#5E3417" stroke-width="2.5"/><path d="M4 24 Q4 6 32 6 Q60 6 60 24 Z" fill="#B86F38" stroke="#5E3417" stroke-width="2.5"/><rect x="4" y="22" width="56" height="5" fill="#D9A441"/><rect x="28" y="20" width="8" height="12" rx="2" fill="#D9A441" stroke="#5E3417" stroke-width="1.5"/><path d="M16 6.5 V52 M48 6.5 V52" stroke="#D9A441" stroke-width="3"/></svg>';
-var OPEN='<svg viewBox="0 0 64 56" width="100%" height="100%"><rect x="4" y="22" width="56" height="30" rx="4" fill="#7A4524" stroke="#5E3417" stroke-width="2.5"/><rect x="9" y="26" width="46" height="20" rx="2" fill="#3B2210"/><path d="M6 22 L10 4 L58 4 L58 22" fill="#B86F38" stroke="#5E3417" stroke-width="2.5" opacity=".85"/></svg>';
-var KEYBOX='<svg viewBox="0 0 64 56" width="100%" height="100%"><rect x="4" y="22" width="56" height="30" rx="4" fill="#7A4524" stroke="#5E3417" stroke-width="2.5"/><rect x="9" y="26" width="46" height="20" rx="2" fill="#3B2210"/><circle cx="24" cy="36" r="5" fill="none" stroke="#F2C94C" stroke-width="3"/><path d="M29 36 H46 M42 36 V41" stroke="#F2C94C" stroke-width="3" stroke-linecap="round"/><path d="M6 22 L10 4 L58 4 L58 22" fill="#B86F38" stroke="#5E3417" stroke-width="2.5" opacity=".85"/></svg>';
+var CHEST='<img src="l4img/chest_closed.webp" alt="寶箱">';
+var OPEN='<img src="l4img/chest_open.webp" alt="空的寶箱">';
+var KEYBOX='<img src="l4img/chest_key.webp" alt="有鑰匙的寶箱">';
 function hud(){ $('#hudN').textContent=G.n; drawGold('#hudGold'); }
 function drawBoxes(shuffle){
   var h=''; for(var i=0;i<G.n;i++){ var op=G.opened.indexOf(i)>=0; h+='<button type="button" class="bx'+(op?' op':'')+(shuffle?' sh':'')+'" data-i="'+i+'" style="animation-delay:'+(Math.random()*.25).toFixed(2)+'s">'+(op?OPEN:CHEST)+'</button>'; }
   $('#boxes').innerHTML=h; hud();
 }
-function banner(t){ var b=$('#banner'); b.classList.remove('on'); void b.offsetWidth; b.innerHTML=t; b.classList.add('on'); }
+function banner(t,m){ var b=$('#banner'); b.classList.remove('on'); void b.offsetWidth; b.innerHTML=t; b.classList.add('on'); $('#kpImg').src='l4img/keeper'+(m||1)+'.webp'; }
 function ruleText(){
   if(G.phase==='six') return '<div class="rt">規則變了！</div>答對，寶箱<b>減三個</b>。<br>答錯，寶箱<b>多兩個</b>。';
   if(G.phase==='three') return '<div class="rt">最後一關</div>挑中，拿到鑰匙；挑錯，整個遊戲<b>退回十二選一</b>。<br>答題答對，<b>多兩次</b>挑錯的機會；答錯，只能直接挑。';
@@ -474,7 +526,7 @@ function label(){ return G.n+' 選 1'; }
 $('#startGame').addEventListener('click',function(){
   // 先取得鏡頭權限（立刻關掉），最後開寶藏時就不會再跳詢問、打斷遊戲
   try{ if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){ navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(function(st){ st.getTracks().forEach(function(t){t.stop();}); }).catch(function(){}); } }catch(e){}
-  drawBoxes(false); banner('12 個寶箱。其中一個，有鑰匙。'); choose(); show('s3'); });
+  drawBoxes(false); banner('十二個寶箱，只有一個裡面有鑰匙。<br>你要怎麼找？',1); choose(); show('s3'); });
 $('#cQuiz').addEventListener('click',function(){
   G.picking=false;
   if(G.phase==='r') return quiz(['q1','q2','q3'][G.lv-1]);
@@ -491,38 +543,38 @@ $('#boxes').addEventListener('click',function(e){
   setTimeout(function(){ resolvePick(b,i); },650);
 });
 function win(b){
-  b.innerHTML=KEYBOX; b.classList.add('win'); banner('<b>鑰匙！</b>'); bowl(); L(label()+'｜挑寶箱 → 挑中，拿到鑰匙');
+  b.innerHTML=KEYBOX; b.classList.add('win'); banner('你找到了。',3); bowl(); L(label()+'｜挑寶箱 → 挑中，拿到鑰匙');
   setTimeout(function(){ show('s4'); },2200);
 }
 function resolvePick(b,i){
   if(G.phase==='r'){
     b.innerHTML=OPEN; L(label()+'｜挑寶箱 → 空的');
-    banner(EMPTY[ei++%EMPTY.length]+'<br><small>寶箱的位置重新洗牌了。</small>');
+    banner(EMPTY[ei++%EMPTY.length]+'<br><small>（守箱人輕輕一揮手，寶箱換了位置）</small>',2);
     setTimeout(function(){ drawBoxes(true); choose(); },1500); return;
   }
   if(G.phase==='six'){
     b.innerHTML=OPEN; L(label()+'｜挑寶箱 → 運氣很好，挑到減箱機制');
-    banner('<b>你的運氣很好！</b><br>你挑到減箱機制，現在剩三個。');
-    setTimeout(function(){ G.n=3; G.phase='three'; G.opened=[]; drawBoxes(true); choose(); },2600); return;
+    banner('你的運氣很好。<br>你挑到減箱機制，現在剩三個。',2);
+    setTimeout(function(){ G.n=3; G.phase='three'; G.opened=[]; drawBoxes(true); banner('最後一關。',1); choose(); },2600); return;
   }
   // three
   if(G.chances>0){
     G.chances--;
     if(G.chances===0){ return win(b); }
     b.innerHTML=OPEN; b.classList.add('op'); G.opened.push(i); L(label()+'｜挑寶箱（還有機會）→ 空的');
-    banner('空的。<br><small>你還有 '+G.chances+' 次機會。</small>'); setTimeout(function(){ pickMode('再挑一個。'); },1200); return;
+    banner('空的。<br><small>你還有 '+G.chances+' 次機會。</small>',1); setTimeout(function(){ pickMode('再挑一個。'); },1200); return;
   }
   if(G.afterWrong||G.threeMissed){ return win(b); }
   b.innerHTML=OPEN; G.threeMissed=true; L(label()+'｜挑寶箱 → 空的');
-  banner('空的。');
-  setTimeout(function(){ drawBoxes(true); choose('是不是有點後悔沒選答題？金卡用完了嗎？<br><br>再給你一次機會——<br>你要答題，還是直接點一個寶箱？'); $('#ruleHint').innerHTML=''; },1600);
+  banner('空的。',1);
+  setTimeout(function(){ drawBoxes(true); banner('後悔了嗎？<br>金卡，還在嗎？',2); choose('再給你一次機會——<br>你要答題，還是直接點一個寶箱？'); $('#ruleHint').innerHTML=''; },1600);
 }
 // ---- 答題 ----
 function quiz(id){
   var q=Q[id]; G.cur=id;
   $('#choose').style.display='none'; $('#pickTip').style.display='none'; $('#quiz').style.display='block';
   $('#qLv').textContent=q.lv; $('#qText').textContent=q.text; $('#qMsg').textContent=''; $('#qMsg').className='qmsg';
-  $('#noCard').style.display=q.nocard?'block':'none';
+  $('#noCard').style.display=q.nocard?'block':'none'; if(q.nocard) banner('這一題，金卡沒有用。',2);
   $('#useCard').disabled=!!q.nocard||G.gold<=0; $('#useCard').textContent=G.gold>0?('使用金卡（剩 '+G.gold+' 張）'):'金卡用完了';
   if(q.free){ $('#qOpts').innerHTML=''; $('#qFree').style.display='block'; $('#qFreeIn').value=''; $('#qFreeOk').disabled=true; }
   else { $('#qFree').style.display='none'; $('#qOpts').innerHTML=q.opts.map(function(o,k){ return '<button type="button" class="qo" data-k="'+k+'">'+esc(o)+'</button>'; }).join(''); }
@@ -542,20 +594,20 @@ function answered(ok,card,ans){
   L(tag);
   $('#quiz').style.display='none';
   if(G.phase==='r'){
-    if(ok){ G.n-=2; G.lv++; banner('答對了！寶箱少了兩個。'); if(G.lv>3){ G.phase='six'; } setTimeout(function(){ drawBoxes(true); choose(); },1400); }
-    else { banner('答錯了。寶箱沒有變少。'); setTimeout(function(){ drawBoxes(true); choose(); },1400); }
+    if(ok){ G.n-=2; G.lv++; banner('答對了。寶箱少了兩個。',3); if(G.lv>3){ G.phase='six'; setTimeout(function(){ banner('接下來——<br>規則變了。',2); },1300); } setTimeout(function(){ drawBoxes(true); choose(); },1400); }
+    else { banner('答錯了。寶箱沒有變少。',1); setTimeout(function(){ drawBoxes(true); choose(); },1400); }
     return;
   }
   if(G.phase==='six'){
-    if(G.cur==='qx'){ G.sixQuiz=true; banner('答錯了。');
-      setTimeout(function(){ banner('這次放過你，寶箱不增加。'); choose('你再做一次選擇：<br>直接點一個寶箱，還是答題？'); },1800); return; }
-    if(ok){ banner('答對了！寶箱減三個，現在剩三個。'); setTimeout(function(){ G.n=3; G.phase='three'; G.opened=[]; drawBoxes(true); choose(); },1600); }
-    else { banner('答錯了。再試一次。'); setTimeout(function(){ quiz('q1'); },1200); }
+    if(G.cur==='qx'){ G.sixQuiz=true; banner('答不出來，對吧？',2);
+      setTimeout(function(){ banner('這次，放過你。<br>寶箱不增加。',2); choose('你再做一次選擇：<br>直接點一個寶箱，還是答題？'); },2200); return; }
+    if(ok){ banner('答對了。寶箱減三個，現在剩三個。',3); setTimeout(function(){ G.n=3; G.phase='three'; G.opened=[]; drawBoxes(true); banner('最後一關。',1); choose(); },1800); }
+    else { banner('答錯了。再試一次。',1); setTimeout(function(){ quiz('q1'); },1200); }
     return;
   }
   // three
-  if(ok){ G.chances=3; banner('答對了！你多了兩次挑錯的機會。'); setTimeout(function(){ drawBoxes(true); pickMode('點一個寶箱。你有 3 次機會。'); },1500); }
-  else { G.afterWrong=true; banner('答錯了。只能直接挑。'); setTimeout(function(){ drawBoxes(true); pickMode('點一個寶箱。'); },1500); }
+  if(ok){ G.chances=3; banner('答對了。<br>你多了兩次挑錯的機會。',3); setTimeout(function(){ drawBoxes(true); pickMode('點一個寶箱。你有 3 次機會。'); },1500); }
+  else { G.afterWrong=true; banner('答錯了。<br>只能直接挑。',1); setTimeout(function(){ drawBoxes(true); pickMode('點一個寶箱。'); },1500); }
 }
 // ---- 寶藏：鏡子 ----
 var stream=null;
