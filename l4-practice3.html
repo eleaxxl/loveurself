@@ -291,67 +291,66 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .log{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px 4px;margin:14px 0 22px;font-family:var(--sans);font-size:13.5px;line-height:1.7;color:var(--ink-soft)}
 .log ol{margin:0;padding-left:1.4em}
 .log li{margin-bottom:6px}
-/* ===== 第四堂 練習三：見瓦薩那神 ===== */
-.scene{position:relative;min-height:84vh;border-radius:20px;overflow:hidden;padding:12px 12px 20px;display:flex;flex-direction:column;color:#F6E7C6;background:linear-gradient(rgba(24,14,4,.05),rgba(24,14,4,.25) 55%,rgba(24,14,4,.72)),var(--bg,url(l4img/hall.jpg)) center/cover no-repeat;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:background-size 1.4s}
-.scene .spacer{flex:1;min-height:40px}
-.bag{display:flex;gap:8px;justify-content:flex-end}
-.bi{display:flex;flex-direction:column;align-items:center;gap:1px;background:rgba(20,12,4,.45);border:1px solid rgba(217,164,65,.5);border-radius:12px;padding:5px 6px 3px;transition:box-shadow .6s,transform .6s}
-.bi img{width:38px;height:38px;object-fit:contain}
-.bi span{font-size:10.5px;color:#F1DDB0;letter-spacing:1px}
-.bi.glow{box-shadow:0 0 0 2px #F2C94C,0 0 24px 6px rgba(242,201,76,.8);transform:scale(1.12);animation:pulse 1.2s ease-in-out infinite alternate}
-@keyframes pulse{from{box-shadow:0 0 0 2px #F2C94C,0 0 10px 2px rgba(242,201,76,.5)}to{box-shadow:0 0 0 2px #F2C94C,0 0 28px 8px rgba(242,201,76,.9)}}
-.doors{position:absolute;left:7%;right:7%;top:33%;height:31%;display:flex;gap:4%}
-.dr{flex:1;background:transparent;border:2px solid transparent;border-radius:46% 46% 6px 6px;cursor:pointer;position:relative}
-.dr span{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);font-size:15px;color:#FFE9A8;text-shadow:0 1px 6px #000;letter-spacing:2px}
-.dr.next{border-color:rgba(242,201,76,.9);box-shadow:0 0 24px rgba(242,201,76,.6),inset 0 0 30px rgba(242,201,76,.35);animation:pulse2 1.4s ease-in-out infinite alternate}
-@keyframes pulse2{from{box-shadow:0 0 10px rgba(242,201,76,.4),inset 0 0 18px rgba(242,201,76,.2)}to{box-shadow:0 0 30px rgba(242,201,76,.8),inset 0 0 40px rgba(242,201,76,.45)}}
-.dr.done{background:rgba(255,236,170,.16)}
-.dr.done span:after{content:" ✓"}
-.meter{margin:10px 4px 0;background:rgba(20,12,4,.5);border-radius:12px;padding:8px 12px}
-.meter .lab{font-size:12px;letter-spacing:3px;color:#F1DDB0;margin-bottom:4px}
-.meter .bar{height:12px;background:rgba(255,255,255,.15);border-radius:8px;overflow:hidden}
-.meter .fill{height:100%;width:100%;background:linear-gradient(90deg,#6FB7E0,#9ED6F2);border-radius:8px}
-.meter .fill.low{background:linear-gradient(90deg,#C9765E,#E0A07F)}
-.scene .say{position:relative;z-index:3}
-.say.god .orb{width:58px;height:58px;flex:0 0 auto;border-radius:50%;background:radial-gradient(circle at 40% 38%,#FFF9E0,#FFD97A 35%,rgba(242,180,60,.6) 60%,rgba(242,180,60,0) 72%);animation:breathe 2.6s ease-in-out infinite alternate;margin-bottom:16px}
-@keyframes breathe{from{transform:scale(.92);filter:brightness(.95)}to{transform:scale(1.08);filter:brightness(1.15)}}
-.say.god .bubble{background:rgba(255,248,226,.96);border-color:#F2C94C;box-shadow:0 0 22px rgba(242,201,76,.45)}
-.say.god.rulerv .orb{background:url(l4img/item_ruler.webp) center/contain no-repeat;border-radius:0;animation:none}
-#kText,#gText,#narr{opacity:0;transition:opacity .6s}
-#kText.on,#gText.on,#narr.on{opacity:1}
-.narr{position:relative;z-index:3;min-height:1.6em;text-align:center;font-size:17.5px;line-height:1.8;color:#FFF1CC;text-shadow:0 1px 8px rgba(0,0,0,.85);margin:4px 6px 10px}
-.acts{position:relative;z-index:3;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.acts .b.ghost{background:rgba(255,248,226,.92);color:#4A3000;border-color:#D9A441}
-.acts .b.pray{background:linear-gradient(#F6D77E,#D9A441);color:#3B2600;border:1px solid #B8860B;font-size:16px;letter-spacing:2px;padding:12px 22px;box-shadow:0 0 18px rgba(242,201,76,.55)}
-.scene.walk{animation:sway .9s ease-in-out}
-@keyframes sway{0%,100%{background-position:center}50%{background-position:46% 50%}}
-.scene.near{background-size:auto 112%}
-.scene.far{background-size:auto 100%}
-.scene.rush{animation:shake .25s linear 8}
-@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-.scene.cut:after{content:"";position:absolute;left:-10%;right:-10%;top:58%;height:4px;background:#1a0f05;transform:rotate(-8deg);box-shadow:0 0 0 2px rgba(255,255,255,.15)}
-.scene.goldroad:before{content:"";position:absolute;left:50%;bottom:0;width:22%;height:0;transform:translateX(-50%);background:linear-gradient(to top,rgba(255,215,110,.85),rgba(255,215,110,0));clip-path:polygon(0 100%,100% 100%,56% 0,44% 0);animation:groad 2.4s ease-out forwards;pointer-events:none}
-@keyframes groad{to{height:78%}}
-.scene.arrive{background-size:auto 150%;background-position:50% 22%}
-.modal{position:fixed;inset:0;background:rgba(10,6,2,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .6s;z-index:50}
-.modal.on{opacity:1;pointer-events:auto}
-.page{max-width:360px;width:100%;background:linear-gradient(#F6E9C8,#EAD6A8);border:3px solid #B8862E;border-radius:10px 18px 18px 10px;padding:26px 22px 22px;box-shadow:0 10px 40px rgba(0,0,0,.6);text-align:center;color:#3B2600}
-.page .bkk{font-size:12px;letter-spacing:6px;color:#8A5A10;margin-bottom:14px}
-.spell{font-size:26px;line-height:1.7;font-weight:700;letter-spacing:3px;margin:0 0 12px}
-.pn{font-size:15px;color:#6A4A10;margin:0 0 18px}
-.pn.light{color:#FFF1CC;text-align:center;margin-top:16px;line-height:1.8}
-.ball{width:min(330px,82vw);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 50px rgba(242,201,76,.6)}
-.ball img{width:100%;height:100%;object-fit:cover}
-.templeS{--bg:url(l4img/temple.jpg);align-items:center;justify-content:flex-end}
-.tdoor{position:absolute;left:28%;right:28%;top:18%;height:37%;pointer-events:none}
-.tdoor .seam{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#FFF3C4;box-shadow:0 0 20px 6px rgba(255,220,120,.8);transition:width 2.4s ease-in,margin-left 2.4s ease-in,box-shadow 2.4s}
-.tdoor.open .seam{width:100%;margin-left:-50%;left:50%;box-shadow:0 0 80px 40px rgba(255,230,150,.95)}
-.templeS .mirror{position:absolute;left:50%;top:20%;width:220px;height:220px;margin-left:-110px;border-radius:50%;overflow:hidden;border:5px solid #E8C066;box-shadow:0 0 40px rgba(242,201,76,.9);background:radial-gradient(circle at 35% 30%,#EAF3F5,#9DB7BE 70%,#6F8C94);opacity:0;transform:scale(.5);transition:opacity 1.8s,transform 1.8s}
-.templeS .mirror.on{opacity:1;transform:none}
-.templeS .mirror video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-.templeS .mirror .sheen{position:absolute;inset:0;background:linear-gradient(130deg,rgba(255,255,255,.3),rgba(255,255,255,0) 40%)}
-.templeS .mirror.nocam video{display:none}
-.smile{font-size:24px;font-weight:700;letter-spacing:4px;color:#FFF1CC;text-shadow:0 2px 12px rgba(0,0,0,.9);text-align:center;margin:0}
+/* ===== 第四堂 練習三：文本遊戲 ===== */
+.book{background:#1E140A;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25);color:#F6E7C6}
+.book.in .pic,.book.in .txt{animation:fadein .7s ease-out both}
+.book.in .txt{animation-delay:.15s}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pic{position:relative;aspect-ratio:4/3;overflow:hidden;background:#2A1C0E}
+.pic>img:first-child{width:100%;height:100%;object-fit:cover;display:block}
+.pic .kpic{position:absolute;left:8px;bottom:0;width:96px;height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.dmark{position:absolute;top:40%;width:24%;height:34%;border:3px solid rgba(242,201,76,.95);border-radius:46% 46% 6px 6px;box-shadow:0 0 26px rgba(242,201,76,.8),inset 0 0 26px rgba(242,201,76,.4);animation:pulse2 1.4s ease-in-out infinite alternate}
+.dmark.d1{left:7%}.dmark.d2{left:38%}.dmark.d3{left:69%}
+@keyframes pulse2{from{opacity:.6}to{opacity:1}}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;text-align:center;background:radial-gradient(circle at 50% 40%,#5A3E20,#24170A);color:#E9D3A0;font-size:16px;line-height:1.6}
+.ph span{font-size:11px;letter-spacing:4px;color:#C9A866;border:1px solid #8A6A30;border-radius:10px;padding:2px 10px}
+.itemglow{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;align-items:center;background:rgba(20,12,4,.55);border:1px solid #F2C94C;border-radius:12px;padding:6px 8px 3px;box-shadow:0 0 24px rgba(242,201,76,.8);animation:pulse2 1.2s ease-in-out infinite alternate}
+.itemglow img{width:56px;height:56px;object-fit:contain}
+.itemglow span{font-size:11px;color:#FFE9A8;letter-spacing:1px}
+.bookpage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#6A4A22,#2A1C0E)}
+.bookpage img{width:42%;filter:drop-shadow(0 0 30px rgba(242,201,76,.8))}
+.txt{padding:18px 20px 6px}
+.nar{font-size:17.5px;line-height:1.95;margin:0 0 12px;color:#F6E7C6}
+.line{font-size:17.5px;line-height:1.9;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:rgba(255,248,226,.08);border-left:3px solid #8A6A30}
+.line .who{display:block;font-size:12px;letter-spacing:3px;color:#C9A866;margin-bottom:2px}
+.line.w-g{background:rgba(242,201,76,.14);border-left-color:#F2C94C;color:#FFF1CC;box-shadow:0 0 18px rgba(242,201,76,.12)}
+.line.w-g .who{color:#F2C94C}
+.line.w-y{border-left-color:#7FB8C8;background:rgba(127,184,200,.10)}
+.line.w-y .who{color:#9ED0DD}
+.line.w-r{border-left-color:#E8C066}
+.txt b{color:#FFE08A}
+.page{background:linear-gradient(#F6E9C8,#EAD6A8);color:#3B2600;border:2px solid #B8862E;border-radius:8px 14px 14px 8px;padding:18px 18px 16px;margin:4px 0 14px;font-size:17px;line-height:1.9;text-align:center}
+.page .bt{display:block;font-size:13px;letter-spacing:3px;color:#8A5A10;margin-bottom:8px}
+.page b,.page .spell{color:#5A2A00;font-size:19px}
+.chs{display:flex;flex-direction:column;gap:10px;padding:6px 18px 22px}
+.chs .b.go{align-self:center}
+.chs .b.choice{background:rgba(255,248,226,.95);color:#3B2600;border:1.5px solid #D9A441;border-radius:14px;text-align:left;padding:12px 16px;font-size:16.5px;line-height:1.6}
+.chs .b.pray{background:linear-gradient(#F6D77E,#D9A441);color:#3B2600;border:1px solid #B8860B;font-size:16.5px;letter-spacing:1px;padding:13px 18px;box-shadow:0 0 18px rgba(242,201,76,.55)}
+.fx-shake .pic{animation:shake .25s linear 6}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.fx-quake .pic{animation:shake .18s linear 10}
+.fx-quake .pic:after{content:"";position:absolute;inset:0;background:#fff;animation:flash .9s ease-out both;pointer-events:none}
+@keyframes flash{0%{opacity:.9}100%{opacity:0}}
+.fx-blur .txt,.fx-blur .pic{filter:blur(1.6px);animation:unblur 6s ease-in forwards}
+@keyframes unblur{0%{filter:blur(2.5px)}70%{filter:blur(1px)}100%{filter:blur(0)}}
+.fx-fog .pic:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(230,220,200,.15),rgba(230,220,200,.75));pointer-events:none}
+.fx-heal .pic:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,236,170,.75),rgba(255,236,170,0) 60%);animation:flash 2.2s ease-out both;pointer-events:none}
+.fx-drip .pic:after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(transparent,rgba(110,170,210,.25));pointer-events:none}
+.reveal2{opacity:0;transform:translateY(8px);transition:opacity 1.6s,transform 1.6s}
+.reveal2.on{opacity:1;transform:none}
+.endv{position:relative;background:#120B04;border-radius:20px;padding:0 0 22px;min-height:84vh;overflow:hidden;color:#FFF1CC}
+.endpic{position:relative;transition:opacity 1.8s}
+.endpic img{width:100%;display:block}
+.endpic .flash{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#FFF3C4;box-shadow:0 0 20px 6px rgba(255,220,120,.8);transition:all 2.4s ease-in}
+.endpic .flash.on{width:100%;left:0;margin-left:0;background:rgba(255,240,190,.75);box-shadow:0 0 80px 40px rgba(255,230,150,.9)}
+.endpic.gone{opacity:.18}
+.etxt{position:relative;text-align:center;font-size:18px;line-height:1.9;margin:14px 16px 0;text-shadow:0 1px 8px #000}
+.endv .mirror{position:absolute;left:50%;top:9%;width:230px;height:230px;margin-left:-115px;border-radius:50%;overflow:hidden;border:5px solid #E8C066;box-shadow:0 0 40px rgba(242,201,76,.9);background:radial-gradient(circle at 35% 30%,#EAF3F5,#9DB7BE 70%,#6F8C94);opacity:0;transform:scale(.5);transition:opacity 1.8s,transform 1.8s;z-index:2}
+.endv .mirror.on{opacity:1;transform:none}
+.endv .mirror video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.endv .mirror .sheen{position:absolute;inset:0;background:linear-gradient(130deg,rgba(255,255,255,.3),rgba(255,255,255,0) 40%)}
+.endv .mirror.nocam video{display:none}
+.smile{position:relative;z-index:3;font-size:24px;font-weight:700;letter-spacing:4px;color:#FFF1CC;text-shadow:0 2px 12px rgba(0,0,0,.9);text-align:center;margin:18px 0 0}
 </style>
 </head>
 <body>
@@ -362,7 +361,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     <header class="top">
       <div class="kicker">練 習 愛 自 己　·　第 四 堂</div>
       <h1>見瓦薩那神</h1>
-      <div class="sub">一個小遊戲</div>
+      <div class="sub">一個故事，偶爾，由你選擇</div>
     </header>
     <hr class="rule">
     <div class="center mt"><button class="b go" id="toMed">開始</button></div>
@@ -390,60 +389,32 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     </div>
   </section>
 
-  <!-- 2 遊戲（同一個舞台，換場景） -->
+  <!-- 2 故事 -->
   <section class="stage" id="s2">
-    <div class="scene" id="scene">
-      <div class="bag" id="bag">
-        <div class="bi" id="biRuler"><img src="l4img/item_ruler.webp" alt=""><span>黃金尺</span></div>
-        <div class="bi" id="biBook"><img src="l4img/item_book.webp" alt=""><span>古老的書</span></div>
-        <div class="bi" id="biCrystal"><img src="l4img/item_crystal.webp" alt=""><span>水晶球</span></div>
-      </div>
-      <div class="doors" id="doors" style="display:none">
-        <button type="button" class="dr" data-d="1"><span>一</span></button>
-        <button type="button" class="dr" data-d="2"><span>二</span></button>
-        <button type="button" class="dr" data-d="3"><span>三</span></button>
-      </div>
-      <div class="meter" id="meter" style="display:none"><div class="lab">水桶</div><div class="bar"><div class="fill" id="fill"></div></div></div>
-      <div class="spacer"></div>
-      <div class="say" id="sayK"><img class="kp" id="kpImg" src="l4img/keeper1.webp" alt=""><div class="bubble" id="kText"></div></div>
-      <div class="say god" id="sayG" style="display:none"><div class="orb"></div><div class="bubble" id="gText"></div></div>
-      <p class="narr" id="narr"></p>
-      <div class="acts" id="acts"></div>
+    <div class="book" id="bookv">
+      <div class="pic" id="pic"></div>
+      <div class="txt" id="txt"></div>
+      <div class="chs" id="chs"></div>
     </div>
   </section>
 
-  <!-- 3 書 -->
-  <div class="modal" id="bookModal">
-    <div class="page">
-      <div class="bkk">古 老 的 書</div>
-      <p class="spell">不論你是什麼，<br>我都接納你。</p>
-      <p class="pn">這是一句咒語。</p>
-      <div class="center"><button class="b go" id="sayspell">念出咒語</button></div>
-    </div>
-  </div>
-  <!-- 水晶球 -->
-  <div class="modal" id="crystalModal">
-    <div class="ball"><img src="l4img/crystalmap.jpg" alt="從上面看見的迷宮"></div>
-    <p class="pn light">從上面看，整座迷宮一目了然。<br>一條金色的路，從入口通到出口。</p>
-    <div class="center"><button class="b go" id="followPath">照著金色的路走</button></div>
-  </div>
-
-  <!-- 4 鏡子 -->
-  <section class="stage" id="s4">
-    <div class="scene templeS">
-      <div class="tdoor" id="tdoor"><div class="seam"></div></div>
+  <!-- 3 結局：鏡子 -->
+  <section class="stage" id="s3">
+    <div class="endv">
+      <div class="endpic" id="endpic"><img src="l4img/temple.jpg" alt=""><div class="flash" id="flash"></div></div>
+      <p class="etxt reveal2" id="e1">門，打開了。</p>
+      <p class="etxt reveal2" id="e2">地上，是一張破裂的面具。<br>你抬起頭——</p>
       <div class="mirror" id="mirror"><video id="cam" playsinline muted autoplay></video><div class="sheen"></div></div>
-      <div class="center mt" id="openWrap"><button class="b go" id="openTemple">打開</button></div>
       <p class="smile reveal2" id="smile">對你的瓦薩那微笑。</p>
       <div class="fuse reveal2" id="fuseWrap" style="margin-top:18px"><div class="fuseline" id="fuseM"></div></div>
-      <div class="center" style="min-height:64px;margin-top:18px"><button class="b go" id="toFeel" style="visibility:hidden;opacity:0;transition:opacity 1.2s">繼續</button></div>
+      <div class="center" style="min-height:64px;margin-top:16px"><button class="b go" id="toFeel" style="visibility:hidden;opacity:0;transition:opacity 1.2s">繼續</button></div>
     </div>
   </section>
 
-  <!-- 5 感想 + 送出 -->
-  <section class="stage" id="s5">
+  <!-- 4 感想 + 送出 -->
+  <section class="stage" id="s4">
     <div class="fld"><div class="ask">看著鏡子裡的瓦薩那微笑的時候，你感覺到什麼？</div><textarea id="r1" placeholder="寫下來……" style="min-height:80px"></textarea></div>
-    <div class="fld" style="margin-top:18px"><div class="ask">做完這個遊戲，你的感想是——</div><textarea id="feel" placeholder="寫下來……" style="min-height:80px"></textarea></div>
+    <div class="fld" style="margin-top:18px"><div class="ask">讀完這個故事，你的感想是——</div><textarea id="feel" placeholder="寫下來……" style="min-height:80px"></textarea></div>
     <div style="max-width:420px;margin:22px auto 0;text-align:left">
       <div class="hint" style="margin-bottom:6px">你的暱稱（送出給引導人需要）</div>
       <input class="line" id="nick" type="text" placeholder="你的名字或暱稱" autocomplete="off">
@@ -452,15 +423,15 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     <div class="hint center" id="sendMsg" style="margin-top:12px;min-height:1.4em"></div>
   </section>
 
-  <!-- 6 留念 -->
-  <section class="stage" id="s6">
+  <!-- 5 留念 -->
+  <section class="stage" id="s5">
     <div class="keep">
       <div class="kk">帶 走 一 句</div>
       <div class="ans">對你的瓦薩那，<br>微笑。</div>
     </div>
     <div class="center mt" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <button class="b ghost" id="dlBtn">下載這次的紀錄（.md）</button>
-      <button class="b go" id="againBtn">再玩一次</button>
+      <button class="b go" id="againBtn">再讀一次</button>
     </div>
     <footer>練 習 愛 自 己　·　關 於 自 我 認 同 的 24 個 練 習</footer>
   </section>
@@ -508,7 +479,7 @@ document.querySelector('#medOpts .opt').classList.add('sel');
 function afterMed(){
   try{ var cc=JSON.parse(localStorage.getItem('aixue_collect_v1')||'{}'); if(cc.nick) $('#nick').value=cc.nick; }catch(e){}
   try{ var ex=JSON.parse(localStorage.getItem('aixue_expect_v1')||'{}'); if(ex.nick&&!$('#nick').value) $('#nick').value=ex.nick; }catch(e){}
-  show('s2'); intro();
+  show('s2'); go('i1');
 }
 $('#medStart').addEventListener('click',function(){
   if(medSec<=0){ afterMed(); return; }
@@ -516,177 +487,146 @@ $('#medStart').addEventListener('click',function(){
   setTimeout(function(){ bowl(); $('#medSit').textContent='慢慢張開眼。'; setTimeout(afterMed,2200); }, medSec*1000);
 });
 
-// ================= 舞台工具 =================
-function bg(name){ $('#scene').style.setProperty('--bg','url(l4img/'+name+')'); }
-function keeper(t,m){ $('#sayG').style.display='none'; var k=$('#sayK'); k.style.display='flex'; $('#kpImg').src='l4img/keeper'+(m||1)+'.webp'; pop($('#kText'),t); }
-function god(t){ $('#sayK').style.display='none'; var g=$('#sayG'); g.style.display='flex'; pop($('#gText'),t); }
-function hideSay(){ $('#sayK').style.display='none'; $('#sayG').style.display='none'; }
-function pop(el,t){ el.classList.remove('on'); void el.offsetWidth; el.innerHTML=t; el.classList.add('on'); }
-function narr(t){ pop($('#narr'),t||''); }
-function acts(list){ // [[label,fn,cls]]
-  var a=$('#acts'); a.innerHTML='';
-  (list||[]).forEach(function(x){ var b=document.createElement('button'); b.type='button'; b.className='b '+(x[2]||'go'); b.innerHTML=x[0]; b.addEventListener('click',function(){ a.innerHTML=''; x[1](); }); a.appendChild(b); });
-}
-function later(ms,fn){ setTimeout(fn,ms); }
-function glowItem(id,on){ $(id).classList.toggle('glow',!!on); }
-var done={1:false,2:false,3:false};
+// ===== 文本：每一頁 =====
+// img: 插圖檔名（l4img/），ph: 還沒畫的插圖說明
+// L: [['n',旁白],['g',瓦薩那],['k',守箱人],['o',老人],['m',魔法師],['r',黃金尺],['s',馬販],['y',你]]
+// next: 下一頁 id；ch: [[選項文字, 去哪一頁]]
+var P={
+ i1:{img:'hall.jpg',L:[['n','你帶著三樣寶物——魔法書、水晶球、黃金尺——走進寶庫的最深處。'],['n','眼前，是三扇門。']],next:'i2'},
+ i2:{img:'hall.jpg',kp:2,L:[['k','每一扇門後面，瓦薩那神都會給你一個要求。'],['k','完成三個要求，你就能見到祂。祂會實現你的願望。'],['k','敲門的時候，記得先問一句：<br>「偉大的瓦薩那，你在嗎？」']],ch:[['走向第一扇門','d1a']]},
 
-// ================= 序 =================
-function intro(){
-  bg('hall.jpg'); $('#doors').style.display='none'; $('#meter').style.display='none'; narr('');
-  keeper('往裡面走吧。那裡有三扇門。<br>每一扇門後面，神都會給你一個要求。',1);
-  acts([['往下',function(){
-    keeper('敲門的時候，記得先問一句：<br>「偉大的瓦薩那，你在嗎？」',2);
-    acts([['走向三扇門',function(){
-      // 先取得鏡頭權限（立刻關掉），最後開門時不會再打斷
-      try{ if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){ navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(function(st){ st.getTracks().forEach(function(t){t.stop();}); }).catch(function(){}); } }catch(e){}
-      hall();
-    }]]);
-  }]]);
-}
-function hall(){
-  bg('hall.jpg'); $('#meter').style.display='none'; narr(''); hideSay();
-  $('#doors').style.display='flex';
-  $$('.dr').forEach(function(d){ var n=+d.getAttribute('data-d'); d.classList.toggle('done',done[n]); d.classList.toggle('next',!done[n]&&(n===1||done[n-1])); });
-  var nx=!done[1]?'第一扇門':!done[2]?'第二扇門':'第三扇門';
-  narr('點'+nx+'，敲門。');
-  acts([]);
-}
-$('#doors').addEventListener('click',function(e){
-  var d=e.target.closest('.dr'); if(!d) return; var n=+d.getAttribute('data-d');
-  if(done[n]){ narr('這扇門，已經完成了。'); return; }
-  if(n>1&&!done[n-1]){ narr('還沒輪到這扇門。'); return; }
-  knock(n);
-});
-function knock(n){
-  $('#doors').style.display='none'; narr('');
-  acts([['偉大的瓦薩那，你在嗎？',function(){ knockSound(); later(700,function(){ [door1,door2,door3][n-1](); }); },'pray']]);
-}
-// 敲門聲
-function knockSound(){ try{ var C=window.AudioContext||window.webkitAudioContext; var c=new C(); [0,.18,.36].forEach(function(t){ var o=c.createOscillator(),g=c.createGain(); o.type='triangle'; o.frequency.value=110; g.gain.setValueAtTime(.0001,c.currentTime+t); g.gain.exponentialRampToValueAtTime(.5,c.currentTime+t+.01); g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+.15); o.connect(g); g.connect(c.destination); o.start(c.currentTime+t); o.stop(c.currentTime+t+.2); }); }catch(e){} }
+ // ---------- 第一扇門 ----------
+ d1a:{img:'hall.jpg',door:1,L:[['n','你站在第一扇門前，舉起手。']],ch:[['（敲門）偉大的瓦薩那，你在嗎？','d1b']],knock:1,prime:1},
+ d1b:{img:'hall.jpg',door:1,L:[['g','我在。'],['g','去把你記得的<b>喜怒哀樂</b>，帶回來給我。'],['n','你愣住了。喜怒哀樂……要怎麼帶？']],next:'d1c'},
+ d1c:{ph:'路邊，一個小女孩蹲著哭',L:[['n','你提著一只木桶上路。'],['n','路邊，一個小女孩蹲著哭。她心愛的東西掉了，再也找不到。']],next:'d1d'},
+ d1d:{ph:'一個媽媽拿著孩子的獎狀，喜極而泣',L:[['n','再往前走，一個媽媽拿著孩子的獎狀，哭得說不出話來。']],next:'d1e'},
+ d1e:{ph:'一個男人對著關上的門大吼，眼眶濕了',L:[['n','一個男人對著一扇關上的門大吼。吼完，他的眼眶是濕的。']],next:'d1f'},
+ d1f:{ph:'一個老人看著舊照片，笑著笑著也哭了',L:[['n','一個老人看著舊照片，笑著笑著，也哭了。']],next:'d1q'},
+ d1q:{ph:'哀、喜、怒、樂',L:[['n','哀、喜、怒、樂……'],['n','每一種，最後都流下同一樣東西。'],['n','瓦薩那要的，是什麼？']],ch:[['汗水','d1w1'],['淚水','d1g'],['雨水','d1w1'],['泉水','d1w1']],log:'第一扇門：喜怒哀樂最後都流下'},
+ d1w1:{ph:'哀、喜、怒、樂',L:[['n','不是它。'],['n','再想想，他們每一個人，臉上都有什麼？']],ch:[['再想一次','d1q']]},
+ d1g:{img:'door1.jpg',L:[['n','是<b>淚水</b>。'],['n','你的桶子裡，慢慢盛滿了淚水。'],['n','可是往回走的路上，桶子有一道破口，淚水一路滴、一路漏……']],next:'d1h',fx:'drip'},
+ d1h:{img:'door1.jpg',door:1,L:[['n','到了門口，只剩下一點點。'],['g','不夠。']],next:'d1i'},
+ d1i:{img:'door1.jpg',item:'book',L:[['n','這時，魔法書忽然亮了起來。'],['n','你翻開它。書裡記載著好多好多魔法。']],ch:[['翻到：「如果你的燈不亮」','d1p1'],['翻到：「如果你的路走不完」','d1p2'],['翻到：「如果你的桶子漏水」','d1p3']]},
+ d1p1:{book:1,L:[['b','<span class="bt">如果你的燈不亮</span>請先確認，你是不是閉著眼睛。']],ch:[['再翻翻看','d1i']]},
+ d1p2:{book:1,L:[['b','<span class="bt">如果你的路走不完</span>請停下來，問問自己：<br>你到底要去哪裡？']],ch:[['再翻翻看','d1i']]},
+ d1p3:{book:1,L:[['b','<span class="bt">如果你的桶子漏水</span>請對你的桶子，說以下咒語：<br><br><b class="spell">「你不是一個不好的桶子，<br>你只是覺得自己不夠。」</b>']],ch:[['對著桶子，念出咒語','d1j']],log:'第一扇門：找到咒語'},
+ d1j:{img:'door1.jpg',fx:'heal',L:[['y','你不是一個不好的桶子，你只是覺得自己不夠。'],['n','沒想到，桶子的破口，自己癒合了。']],next:'d1k'},
+ d1k:{img:'hall.jpg',door:1,L:[['n','你再走一趟。這一次，淚水一滴都沒有漏。'],['g','……滿了。']],ch:[['走向第二扇門','d2a']]},
 
-// ================= 第一扇門：會漏的水桶 =================
-var trips=0, fixed=false;
-function door1(){
-  bg('door1.jpg');
-  god('我在。<br>我的第一個要求是：去山谷那頭的泉水，替我打一桶水回來。<b>要滿的。</b>');
-  acts([['提起水桶，出發',trip]]);
-}
-function setFill(p,ms){ var f=$('#fill'); f.style.transition='width '+(ms||0)+'ms linear'; f.style.width=p+'%'; f.classList.toggle('low',p<35); }
-function trip(){
-  $('#meter').style.display='block'; hideSay(); setFill(100,0);
-  narr('打滿了水，往回走……');
-  later(400,function(){
-    if(fixed){ setFill(100,0); later(1800,function(){ narr('一滴都沒有漏。'); later(1200,function(){ god('……滿了。'); LOG.push('第一扇門：念了咒語，水桶不再漏，完成'); bowl(); acts([['回到三扇門前',function(){ done[1]=true; hall(); }]]); }); }); return; }
-    setFill(12,2600);
-    later(2800,function(){
-      trips++; narr('到門口時，只剩下一點點。'); LOG.push('第一扇門：第 '+trips+' 趟，水漏光了');
-      later(1000,function(){
-        god(trips===1?'不夠。再去。':'不夠。');
-        if(trips<2){ acts([['再去一趟',trip]]); }
-        else { later(1400,function(){ glowItem('#biBook',true); narr('古老的書，亮了起來。'); acts([['打開書',function(){ $('#bookModal').classList.add('on'); }]]); }); }
-      });
+ // ---------- 第二扇門 ----------
+ d2a:{img:'hall.jpg',door:2,L:[['n','你站在第二扇門前。']],ch:[['（敲門）偉大的瓦薩那，你在嗎？','d2b']],knock:1},
+ d2b:{img:'hall.jpg',door:2,L:[['g','我在。'],['g','去替我找一個，<b>可以隨身攜帶的樹洞</b>。'],['n','樹洞……怎麼可能隨身攜帶？']],next:'d2c'},
+ d2c:{img:'entrance.jpg',kp:1,L:[['n','路上，你遇見一位老人。'],['o','你在困惑什麼？'],['y','我要去找一個，可以隨身攜帶的樹洞。']],next:'d2d'},
+ d2d:{img:'entrance.jpg',kp:2,L:[['n','老人神秘地笑了。'],['o','我剛好知道，哪裡找得到。'],['o','不過，得穿過迷霧森林。在那裡很容易迷路——進去的人，從來沒有出來過。']],next:'d2e'},
+ d2e:{img:'door2.jpg',fx:'fog',L:[['n','你走進森林。霧越來越濃，每一條路，都長得一模一樣。']],ch:[['往左走','d2w'],['往右走','d2w'],['拿出水晶球','d2f']],log:'第二扇門：迷霧森林'},
+ d2w:{img:'door2.jpg',fx:'fog',L:[['n','你走了很久很久……'],['n','又回到同一棵樹下。']],ch:[['再選一次','d2e']]},
+ d2f:{img:'crystalmap.jpg',item:'crystal',L:[['n','水晶球裡，霧散開了。'],['n','你看得見下一步。一步，一步，保持清醒。'],['n','你穿過了森林。']],next:'d2g'},
+ d2g:{ph:'森林深處的小屋，一位面具魔法師在燈下刻著一張臉',L:[['n','森林深處，有一間小屋。一位做面具的魔法師，正在燈下刻著一張臉。'],['m','你要找的隨身樹洞，就是<b>面具</b>。'],['m','每個人戴上它，就可以躲在裡面。<br>可是戴上之後，就會忘了自己。']],next:'d2h'},
+ d2h:{ph:'面具魔法師遞出一張面具',L:[['m','我可以為你做一張。'],['m','你要戴上嗎？']],ch:[['戴上看看','d2m1'],['我不戴','d2n']],log:'第二扇門：魔法師問要不要戴面具'},
+ d2m1:{ph:'戴上面具',fx:'blur',L:[['n','你戴上了面具。'],['n','好安全……誰都看不見你。'],['n','可是——你是誰？你叫什麼名字？'],['n','你想不起來了。']],next:'d2m2'},
+ d2m2:{img:'crystalmap.jpg',item:'crystal',L:[['n','這時，水晶球亮了起來。球裡，浮現一句話：'],['b','<b class="spell">不論你是什麼，<br>我都接納你。</b>'],['n','你醒了過來。面具，從你臉上滑落。'],['n','難怪進去的人，從來沒有出來過。<br>出來的，已經不是他了。']],next:'d2o'},
+ d2n:{img:'crystalmap.jpg',item:'crystal',L:[['n','水晶球裡，浮現一句話：'],['b','<b class="spell">不論你是什麼，<br>我都接納你。</b>'],['n','被這樣接納的人，不需要躲。']],next:'d2o'},
+ d2o:{ph:'面具魔法師把面具交給主角',L:[['y','我要一張面具，但我不戴。<br>是瓦薩那神要的。'],['n','魔法師看了你很久，把面具交到你手上。']],next:'d2p'},
+ d2p:{img:'hall.jpg',door:2,L:[['n','你回到第二扇門前，把面具交了出去。'],['g','……是它。']],ch:[['走向第三扇門','d3a']]},
+
+ // ---------- 第三扇門 ----------
+ d3a:{img:'hall.jpg',door:3,L:[['n','你站在第三扇門前。']],ch:[['（敲門）偉大的瓦薩那，你在嗎？','d3b']],knock:1},
+ d3b:{img:'hall.jpg',door:3,L:[['g','我在。'],['g','去替我找一匹，<b>永遠先馳得點的馬</b>。']],next:'d3c'},
+ d3c:{ph:'賽馬場，每個人手上都拿著尺',L:[['n','你來到一座賽馬場。這裡每個人手上都拿著尺，一直在量。'],['s','這匹比那匹快！<br>不，等等——隔壁那匹，又更快一點……']],next:'d3d'},
+ d3d:{ph:'垂著頭的老馬，主人拿著皮鞭',L:[['n','一匹老馬垂著頭。'],['n','昨天，牠還是第一。今天，牠輸給了一匹更年輕的馬。'],['n','主人拿著皮鞭，一直抽牠。']],next:'d3e'},
+ d3e:{ph:'主角牽著一匹馬，手上拿著黃金尺',item:'ruler',L:[['n','你挑了一匹馬，拿出黃金尺。'],['r','我可以變成<b>皮鞭</b>，也可以變成<b>刀劍</b>。<br>你要用哪一樣，讓你的馬跑第一？']],ch:'RULER',log:'第三扇門：黃金尺'},
+ d3w:{ph:'馬被皮鞭抽著拼命跑',fx:'shake',L:[['n','你的馬被抽著，拼命地跑。'],['n','真的贏了一場。'],['n','下一場，來了一匹更快的馬。']],next:'d3e'},
+ d3s:{ph:'韁繩斷了，馬受驚逃遠',fx:'shake',L:[['n','你砍斷了韁繩。'],['n','馬受到驚嚇，逃得很遠很遠。'],['n','牠跑得很快——可是再也沒有人駕馭得了牠，也就無法先馳得點。']],next:'d3e'},
+ d3f:{img:'hall.jpg',door:3,L:[['n','你忽然停了下來。'],['n','你沒有再選。你轉身，回到瓦薩那的門前。'],['y','你為什麼要一匹先馳得點的馬？<br>你想去哪裡嗎？'],['g','……我只是，不想輸給別人。']],ch:[['「好吧，我再去找一匹更快的。」','d3g1'],['「你要的，不是馬。」','d3h']],log:'第三扇門：回去問瓦薩那'},
+ d3g1:{ph:'賽馬場',L:[['n','你又回到賽馬場。'],['n','這裡，永遠有一匹更快的馬。']],ch:[['回到門前','d3f']]},
+ d3h:{ph:'閃電劈開大地，神殿與主角之間裂開一道鴻溝',fx:'quake',L:[['g','你找不到就找不到，說什麼我要的不是馬！'],['g','我就是不想輸、不想輸……！'],['n','瓦薩那的怒吼，像閃電一樣，劈開了大地。'],['n','神殿和你之間，裂開了一道巨大的鴻溝。']],ch:[['「對不起，我再去找。」','d3x1'],['「你冷靜一點。」','d3x2'],['「你其實要的，是一個擁抱。」','d3i']],log:'第三扇門：瓦薩那怒吼'},
+ d3x1:{ph:'鴻溝',L:[['n','鴻溝沒有變窄。'],['n','對面，瓦薩那還在吼。']],ch:[['再說一次','d3h']]},
+ d3x2:{ph:'鴻溝',fx:'quake',L:[['n','裂縫，又寬了一些。']],ch:[['再說一次','d3h']]},
+ d3i:{ph:'黃金尺變成一座橋，架過鴻溝',item:'ruler',L:[['y','你其實要的，是一個擁抱。'],['n','黃金尺從你手中伸出，變成一座橋，剛好架過鴻溝。']],next:'d3j'},
+ d3j:{img:'temple.jpg',L:[['n','你走過橋，來到神殿門前。'],['n','門後，傳來瓦薩那的哭聲。']],ch:[['打開門','END']],log:'第三扇門：走過黃金橋'}
+};
+
+
+// ===== 文本引擎 =====
+var WHO={g:'瓦薩那',k:'守箱人',o:'老人',m:'魔法師',r:'黃金尺',s:'馬販',y:'你'};
+var ITEM={book:['item_book.webp','魔法書'],crystal:['item_crystal.webp','水晶球'],ruler:['item_ruler.webp','黃金尺']};
+var tried={};
+function knock(){ try{ var C=window.AudioContext||window.webkitAudioContext; var c=new C(); [0,.18,.36].forEach(function(t){ var o=c.createOscillator(),g=c.createGain(); o.type='triangle'; o.frequency.value=110; g.gain.setValueAtTime(.0001,c.currentTime+t); g.gain.exponentialRampToValueAtTime(.5,c.currentTime+t+.01); g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+.15); o.connect(g); g.connect(c.destination); o.start(c.currentTime+t); o.stop(c.currentTime+t+.2); }); }catch(e){} }
+function prime(){ try{ if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){ navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(function(st){ st.getTracks().forEach(function(t){t.stop();}); }).catch(function(){}); } }catch(e){} }
+function go(id){
+  if(id==='END'){ return ending(); }
+  var p=P[id], b=$('#bookv');
+  b.classList.remove('in'); void b.offsetWidth; b.classList.add('in');
+  b.className='book in'+(p.fx?' fx-'+p.fx:'')+(p.book?' isbook':'');
+  // 插圖
+  var pic=$('#pic');
+  if(p.book){ pic.innerHTML='<div class="bookpage"><img src="l4img/item_book.webp" alt=""></div>'; }
+  else if(p.img){ pic.innerHTML='<img src="l4img/'+p.img+'" alt="">'+(p.door?'<div class="dmark d'+p.door+'"></div>':'')+(p.kp?'<img class="kpic" src="l4img/keeper'+p.kp+'.webp" alt="">':''); }
+  else { pic.innerHTML='<div class="ph"><span>插圖</span>'+esc(p.ph||'')+'</div>'; }
+  if(p.item){ pic.innerHTML+='<div class="itemglow"><img src="l4img/'+ITEM[p.item][0]+'" alt=""><span>'+ITEM[p.item][1]+'</span></div>'; }
+  // 文字
+  var h='';
+  p.L.forEach(function(l){
+    var t=l[0], s=l[1];
+    if(t==='n') h+='<p class="nar">'+s+'</p>';
+    else if(t==='b') h+='<div class="page">'+s+'</div>';
+    else h+='<p class="line w-'+t+'"><span class="who">'+WHO[t]+'</span>'+s+'</p>';
+  });
+  $('#txt').innerHTML=h;
+  // 選項
+  var ch=p.ch;
+  if(ch==='RULER'){
+    ch=[];
+    if(!tried.w) ch.push(['皮鞭','d3w']);
+    if(!tried.s) ch.push(['刀劍','d3s']);
+    if(tried.w&&tried.s){ ch=[['（你看著黃金尺，沒有再選）','d3f']]; }
+  }
+  var c=$('#chs'); c.innerHTML='';
+  var list=ch||[['繼續',p.next]];
+  list.forEach(function(x){
+    var bt=document.createElement('button'); bt.type='button';
+    bt.className='b '+(ch?(x[0].indexOf('偉大的瓦薩那')>=0?'pray':'choice'):'go');
+    bt.innerHTML=x[0];
+    bt.addEventListener('click',function(){
+      if(p.log&&ch) LOG.push(p.log+' → '+x[0].replace(/<[^>]+>/g,''));
+      if(x[1]==='d3w') tried.w=1; if(x[1]==='d3s') tried.s=1;
+      if(p.knock){ knock(); if(p.prime) prime(); setTimeout(function(){ go(x[1]); },700); }
+      else go(x[1]);
     });
+    c.appendChild(bt);
   });
-}
-$('#sayspell').addEventListener('click',function(){
-  $('#bookModal').classList.remove('on'); glowItem('#biBook',false); fixed=true; bowl();
-  narr('你念出咒語。<br>水桶的裂縫，一條一條合起來了。'); LOG.push('第一扇門：打開書，念出「不論你是什麼，我都接納你。」');
-  acts([['再走一趟',trip]]);
-});
-
-// ================= 第二扇門：迷宮 =================
-var loops=0;
-function door2(){
-  bg('door2.jpg'); $('#meter').style.display='none';
-  god('我在。<br>第二個要求：穿過這座迷宮，到出口等我。');
-  acts([['走進迷宮',cross]]);
-}
-var LINES=['你選了一條路，走了一段……','轉了幾個彎……','你加快腳步……','又走了一段……'];
-function cross(){
-  hideSay(); narr(loops===0?'前面是一個岔路口。':'這裡……好像來過。');
-  acts([['往左',go1,'ghost'],['直走',go1,'ghost'],['往右',go1,'ghost']]);
-}
-function go1(){
-  var s=$('#scene'); s.classList.add('walk'); later(900,function(){ s.classList.remove('walk'); });
-  narr(LINES[loops%LINES.length]); loops++; LOG.push('第二扇門：岔路口選了一次（第 '+loops+' 次）');
-  later(1700,function(){
-    if(loops>=3){ narr('這裡……好像來過。'); later(1400,function(){ glowItem('#biCrystal',true); narr('水晶球，亮了起來。'); acts([['拿起水晶球',function(){ $('#crystalModal').classList.add('on'); }]]); }); }
-    else cross();
-  });
-}
-$('#followPath').addEventListener('click',function(){
-  $('#crystalModal').classList.remove('on'); glowItem('#biCrystal',false);
-  narr('你照著金色的路走。<br>一個轉彎，又一個轉彎——'); LOG.push('第二扇門：繞了 '+loops+' 次，拿起水晶球，照著金色的路走出來');
-  later(2200,function(){ narr('出口到了。'); later(900,function(){ god('你出來了。'); bowl(); acts([['回到三扇門前',function(){ done[2]=true; hall(); }]]); }); });
-});
-
-// ================= 第三扇門：走不到的神殿 =================
-var steps=0, tried={};
-function door3(){
-  bg('door3.jpg'); $('#meter').style.display='none';
-  god('我在。<br>第三個要求：走到那座神殿。');
-  acts([['往前走',walk]]);
-}
-function walk(){
-  hideSay(); steps++; var s=$('#scene');
-  s.classList.remove('near','far'); void s.offsetWidth; s.classList.add('near'); narr('近了……');
-  later(1500,function(){ s.classList.remove('near'); s.classList.add('far'); narr('……又遠了。');
-    later(1400,function(){
-      if(steps<3) acts([['再往前走',walk]]);
-      else { LOG.push('第三扇門：走了 '+steps+' 次，神殿一直一樣遠'); later(400,ruler); }
-    });
-  });
-}
-function ruler(){
-  $('#scene').classList.remove('far'); glowItem('#biRuler',true);
-  narr('');
-  keeperless('黃金尺開口了：<br>「我可以變成<b>皮鞭</b>，變成<b>刀劍</b>，<br>也可以變成一條<b>結合之路</b>。<br>你要我變成什麼？」');
-  acts([['皮鞭',function(){ pick('whip'); },'ghost'],['刀劍',function(){ pick('sword'); },'ghost'],['結合之路',function(){ pick('road'); },'ghost']]);
-}
-function keeperless(t){ $('#sayK').style.display='none'; var g=$('#sayG'); g.style.display='flex'; g.classList.add('rulerv'); pop($('#gText'),t); }
-function pick(k){
-  $('#sayG').classList.remove('rulerv'); hideSay();
-  if(k==='whip'){ LOG.push('第三扇門：黃金尺變成皮鞭'); var s=$('#scene'); s.classList.add('rush'); narr('皮鞭抽著你往前衝。<br>你跑得更快，神殿卻退得更遠……');
-    later(2600,function(){ s.classList.remove('rush'); narr('直到你累得停下來。'); later(1300,function(){ narr('黃金尺：「要再選一次嗎？」'); acts([['再選一次',ruler]]); }); }); return; }
-  if(k==='sword'){ LOG.push('第三扇門：黃金尺變成刀劍'); var s2=$('#scene'); s2.classList.add('cut'); narr('你揮刀，砍向擋在前面的一切。');
-    later(1800,function(){ narr('路，斷了。'); later(1300,function(){ s2.classList.remove('cut'); narr('黃金尺：「要再選一次嗎？」'); acts([['再選一次',ruler]]); }); }); return; }
-  LOG.push('第三扇門：黃金尺變成結合之路'); glowItem('#biRuler',false);
-  var s3=$('#scene'); s3.classList.add('goldroad'); narr('黃金尺伸長、落地，<br>變成一條金色的路，那一頭，直接接上神殿。');
-  later(2600,function(){ s3.classList.add('arrive'); narr('幾步，就到了。'); later(1600,function(){ god('你到了。'); bowl(); acts([['回到三扇門前',function(){ s3.classList.remove('goldroad','arrive'); done[3]=true; finale(); }]]); }); });
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-// ================= 神殿 =================
-function finale(){
-  bg('hall.jpg'); $('#doors').style.display='flex'; $$('.dr').forEach(function(d){ d.classList.add('done'); d.classList.remove('next'); }); narr('');
-  keeper('三個要求，你都完成了。<br>去吧，去見瓦薩那神。<br>祂會實現你的願望。',3);
-  acts([['去見瓦薩那神',function(){ show('s4'); }]]);
-}
+// ===== 結局 =====
 var stream=null;
 function stopCam(){ if(stream){ stream.getTracks().forEach(function(t){t.stop();}); stream=null; } }
-$('#openTemple').addEventListener('click',function(){
-  $('#openWrap').style.display='none';
+function ending(){
+  LOG.push('打開神殿的門');
+  show('s3');
   function reveal(){
-    $('#tdoor').classList.add('open'); bowl();
-    later(2600,function(){ $('#mirror').classList.add('on'); });
-    later(4200,function(){ $('#smile').classList.add('on'); $('#fuseWrap').classList.add('on'); fuse('#fuseM',dbl(),function(){ shown($('#toFeel')); }); });
+    $('#flash').classList.add('on'); bowl();
+    setTimeout(function(){ $('#e1').classList.add('on'); },600);
+    setTimeout(function(){ $('#e2').classList.add('on'); },2400);
+    setTimeout(function(){ $('#endpic').classList.add('gone'); $('#mirror').classList.add('on'); },4600);
+    setTimeout(function(){ $('#smile').classList.add('on'); $('#fuseWrap').classList.add('on'); fuse('#fuseM',dbl(),function(){ shown($('#toFeel')); }); },6400);
   }
   if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
     navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(function(st){ stream=st; $('#cam').srcObject=st; reveal(); }).catch(function(){ $('#mirror').classList.add('nocam'); reveal(); });
   } else { $('#mirror').classList.add('nocam'); reveal(); }
-});
-$('#toFeel').addEventListener('click',function(){ stopCam(); show('s5'); chkSend(); });
+}
+$('#toFeel').addEventListener('click',function(){ stopCam(); show('s4'); chkSend(); });
 
 // ---- 送出 ----
 function chkSend(){ var ok=$('#r1').value.trim()&&$('#feel').value.trim()&&$('#nick').value.trim(); $('#send').style.display=ok?'inline-block':'none'; }
 ['#r1','#feel','#nick'].forEach(function(x){ $(x).addEventListener('input',chkSend); });
-function rows(){ return [['遊戲紀錄',LOG.map(function(t,i){return (i+1)+'. '+t;}).join('\n')],['對瓦薩那微笑時，我感覺到',$('#r1').value.trim()],['感想',$('#feel').value.trim()]]; }
+function rows(){ return [['故事裡的選擇',LOG.map(function(t,i){return (i+1)+'. '+t;}).join('\n')],['對瓦薩那微笑時，我感覺到',$('#r1').value.trim()],['感想',$('#feel').value.trim()]]; }
 $('#send').addEventListener('click',function(){
   var btn=this,msg=$('#sendMsg'); msg.style.color=''; msg.textContent='送出中……'; btn.disabled=true;
   fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
     body:JSON.stringify({name:$('#nick').value.trim(),lesson:'第四堂 練習三',answers:rows().map(function(r){return {q:r[0],a:r[1]};})})})
     .then(function(r){return r.json();})
-    .then(function(res){ if(!res||!res.ok) throw new Error(); show('s6'); })
+    .then(function(res){ if(!res||!res.ok) throw new Error(); show('s5'); })
     .catch(function(){ msg.style.color='#b4524a'; msg.textContent='送出沒成功，請再按一次。'; btn.disabled=false; });
 });
 $('#againBtn').addEventListener('click',function(){ location.reload(); });
