@@ -245,8 +245,16 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .chest{position:relative;width:min(320px,80vw);margin:18px auto 10px}
 .chest .bigc{display:block;width:100%;height:auto;transition:transform 1.2s,opacity 1.6s 1.1s,filter 1.2s}
 .chest .glow{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.95),rgba(255,200,80,0) 70%);opacity:0;transition:transform 1.6s,opacity 1.6s}
-.chest.open .bigc{animation:wob .7s ease-in-out 2;filter:brightness(1.35) drop-shadow(0 0 26px #F2C94C);opacity:.35}
+.chest.open .bigc{animation:wob .7s ease-in-out 2;filter:brightness(1.35) drop-shadow(0 0 26px #F2C94C);opacity:.22}
 .chest.open .glow{opacity:1;transform:scale(48)}
+.items{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:center;gap:10px;opacity:0;transition:opacity 1.4s 1.8s}
+.chest.open .items{opacity:1}
+.items .it{display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0;transform:translateY(24px) scale(.7);transition:opacity 1s,transform 1s}
+.chest.open .it{opacity:1;transform:none}
+.chest.open .it:nth-child(1){transition-delay:2s}.chest.open .it:nth-child(2){transition-delay:2.5s}.chest.open .it:nth-child(3){transition-delay:3s}
+.items img{width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(242,201,76,.8))}
+.items .ph{width:88px;height:88px;display:flex;align-items:center;justify-content:center;font-size:54px;filter:drop-shadow(0 0 14px rgba(242,201,76,.8))}
+.items span{font-size:14px;color:#FFF1CC;text-shadow:0 1px 6px rgba(0,0,0,.8);letter-spacing:2px}
 .glass{position:absolute;left:50%;top:50%;width:210px;height:210px;margin:-105px 0 0 -105px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 30%,#EAF3F5,#9DB7BE 70%,#6F8C94);opacity:0;transform:scale(.4);transition:opacity 1.6s 1.6s,transform 1.6s 1.6s;border:5px solid #E8C066;box-shadow:0 0 30px rgba(242,201,76,.7)}
 .chest.open .glass{opacity:1;transform:none}
 .glass video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
@@ -351,7 +359,6 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
       <p class="two"><span>直接點一個寶箱</span><span>或</span><span>回答一個問題<br><small>答對，寶箱會變少</small></span></p>
       <p class="rnote">規則，可能會變。看清楚每一回合的規則。</p>
     </div>
-    <p class="hint center" style="margin-top:10px">如果跳出相機權限的詢問，請按「允許」。</p>
     <div class="cards3" id="cardsShow"></div>
     <div class="center mt"><button class="b go" id="startGame">開始尋寶</button></div>
   </section>
@@ -394,15 +401,18 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
       <div class="center mt"><button class="b go" id="toChest">去打開寶藏</button></div>
     </div>
     <div id="chestStep" style="display:none">
-      <div class="say"><img class="kp" src="l4img/keeper3.webp" alt=""><div class="bubble">打開它吧。</div></div>
+      <div class="say" id="openSay"><img class="kp" src="l4img/keeper3.webp" alt=""><div class="bubble">打開它吧。</div></div>
       <div class="chest" id="chest">
         <img class="bigc" src="l4img/bigchest.webp" alt="寶藏">
         <div class="glow"></div>
-        <div class="glass" id="glass"><video id="cam" playsinline muted autoplay></video><div class="sheen"></div></div>
+        <div class="items" id="items">
+          <div class="it"><img src="l4img/item_ruler.webp" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'📏'}))"><span>黃金尺</span></div>
+          <div class="it"><img src="l4img/item_book.webp" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'📖'}))"><span>古老的書</span></div>
+          <div class="it"><img src="l4img/item_crystal.webp" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'🔮'}))"><span>水晶球</span></div>
+        </div>
       </div>
-      <p class="hint center" id="camNote">寶藏打開時，會用到你手機或電腦的前鏡頭。<br>只在你自己的裝置上，不會錄下來，也不會傳出去。</p>
       <div class="center mt" id="openBox"><button class="b go" id="openChest">打開</button></div>
-      <p class="qq reveal2" id="treasure" style="margin-top:22px">真正的寶藏，<br>是你自己。</p>
+      <div class="say reveal2" id="treasure" style="margin-top:16px"><img class="kp" src="l4img/keeper2.webp" alt=""><div class="bubble">這三樣寶物，給你。<br><br>想要心想事成，你得先滿足神的三個要求。<br>完成的時候，你就會見到神，祂會實現你的願望。</div></div>
       <div class="fuse reveal2" id="fuseWrap" style="margin-top:18px"><div class="fuseline" id="fuseM"></div></div>
       <div class="center" style="min-height:64px;margin-top:20px"><button class="b go" id="toLook" style="visibility:hidden;opacity:0;transition:opacity 1.2s">繼續</button></div>
     </div>
@@ -428,7 +438,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <section class="stage" id="s6">
     <div class="keep">
       <div class="kk">帶 走 一 句</div>
-      <div class="ans">真正的寶藏，<br>是你自己。</div>
+      <div class="ans">真正的寶藏，<br>在你心裡。</div>
     </div>
     <div class="center mt" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <button class="b ghost" id="dlBtn">下載這次的紀錄（.md）</button>
@@ -524,8 +534,6 @@ function choose(q){
 function pickMode(tip){ G.picking=true; $('#choose').style.display='none'; $('#quiz').style.display='none'; $('#pickTip').textContent=tip||'點一個寶箱。'; $('#pickTip').style.display='block'; }
 function label(){ return G.n+' 選 1'; }
 $('#startGame').addEventListener('click',function(){
-  // 先取得鏡頭權限（立刻關掉），最後開寶藏時就不會再跳詢問、打斷遊戲
-  try{ if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){ navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(function(st){ st.getTracks().forEach(function(t){t.stop();}); }).catch(function(){}); } }catch(e){}
   drawBoxes(false); banner('十二個寶箱，只有一個裡面有鑰匙。<br>你要怎麼找？',1); choose(); show('s3'); });
 $('#cQuiz').addEventListener('click',function(){
   G.picking=false;
@@ -609,22 +617,14 @@ function answered(ok,card,ans){
   if(ok){ G.chances=3; banner('答對了。<br>你多了兩次挑錯的機會。',3); setTimeout(function(){ drawBoxes(true); pickMode('點一個寶箱。你有 3 次機會。'); },1500); }
   else { G.afterWrong=true; banner('答錯了。<br>只能直接挑。',1); setTimeout(function(){ drawBoxes(true); pickMode('點一個寶箱。'); },1500); }
 }
-// ---- 寶藏：鏡子 ----
-var stream=null;
-function stopCam(){ if(stream){ stream.getTracks().forEach(function(t){t.stop();}); stream=null; } }
+// ---- 寶藏：三樣寶物 ----
 $('#toChest').addEventListener('click',function(){ $('#keyStep').style.display='none'; $('#chestStep').style.display='block'; });
 $('#openChest').addEventListener('click',function(){
-  $('#openBox').style.display='none'; $('#camNote').style.display='none';
-  function reveal(){
-    $('#chest').classList.add('open'); bowl();
-    setTimeout(function(){ $('#treasure').classList.add('on'); $('#fuseWrap').classList.add('on'); fuse('#fuseM',dbl(),function(){ shown($('#toLook')); }); },2600);
-  }
-  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
-    navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(function(st){ stream=st; $('#cam').srcObject=st; reveal(); })
-      .catch(function(){ $('#glass').classList.add('nocam'); reveal(); });
-  } else { $('#glass').classList.add('nocam'); reveal(); }
+  $('#openBox').style.display='none'; $('#openSay').style.display='none';
+  $('#chest').classList.add('open'); bowl();
+  setTimeout(function(){ $('#treasure').classList.add('on'); $('#fuseWrap').classList.add('on'); fuse('#fuseM',dbl(),function(){ shown($('#toLook')); }); },3200);
 });
-$('#toLook').addEventListener('click',function(){ stopCam(); $('#logView').innerHTML='<ol>'+G.log.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ol>'; show('s5'); chkSend(); });
+$('#toLook').addEventListener('click',function(){ $('#logView').innerHTML='<ol>'+G.log.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ol>'; show('s5'); chkSend(); });
 // ---- 送出 ----
 function chkSend(){ var ok=$('#r1').value.trim()&&$('#r2').value.trim()&&$('#feel').value.trim()&&$('#nick').value.trim(); $('#send').style.display=ok?'inline-block':'none'; }
 ['#r1','#r2','#feel','#nick'].forEach(function(x){ $(x).addEventListener('input',chkSend); });
@@ -643,7 +643,7 @@ $('#dlBtn').addEventListener('click',function(){
   var d=new Date(),st=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
   var Ls=['# 練習愛自己 · 第四堂 · 十二個寶箱','','> 日期：'+st,''];
   rows().forEach(function(r){ Ls.push('## '+r[0],'',r[1],''); });
-  Ls.push('## 帶走一句','','真正的寶藏，是你自己。','');
+  Ls.push('## 帶走一句','','真正的寶藏，在你心裡。','');
   var blob=new Blob([Ls.join('\n')],{type:'text/markdown;charset=utf-8'});
   var u=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=u; a.download='練習愛自己_十二個寶箱_'+st.replace(/-/g,'')+'.md';
