@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>練習愛自己｜第四堂 課前準備｜鏡頭準備</title>
+<title>練習愛自己｜第四堂 課前準備｜鏡頭與麥克風準備</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -202,13 +202,13 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <section class="stage on" id="s0">
     <header class="top">
       <div class="kicker">練 習 愛 自 己　·　課 前 準 備</div>
-      <h1>鏡頭準備</h1>
-      <div class="sub">第四堂的練習，會用到你的鏡頭</div>
+      <h1>鏡頭與麥克風準備</h1>
+      <div class="sub">第四堂的練習，會用到你的鏡頭和麥克風</div>
     </header>
     <hr class="rule">
-    <p class="lead center">請用你上課時會用的手機或電腦，<br>先在這裡打開一次鏡頭，確認可以用。</p>
-    <p class="hint center">鏡頭只在你自己的裝置上，<br>不會錄下來，也不會傳出去。</p>
-    <div class="center mt"><button class="b go" id="camOn">打開鏡頭</button></div>
+    <p class="lead center">請用你上課時會用的手機或電腦，<br>先在這裡打開一次鏡頭和麥克風，確認可以用。</p>
+    <p class="hint center">鏡頭和錄音都只在你自己的裝置上，<br>不會傳出去。</p>
+    <div class="center mt"><button class="b go" id="camOn">打開鏡頭和麥克風</button></div>
     <div class="hint center" id="camMsg" style="margin-top:12px;min-height:1.4em"></div>
     <div id="okBox" style="display:none">
       <div class="mirror"><video id="cam" playsinline muted autoplay></video></div>
@@ -218,9 +218,9 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     </div>
     <div class="tips" id="tips">
       <div class="th">如 果 打 不 開</div>
-      <p><b>iPhone（Safari）</b>：到「設定」→「Safari」→「相機」，選「允許」。選了「允許」，上課時就不會一直跳出詢問。</p>
-      <p><b>Android（Chrome）</b>：點網址列左邊的小圖示 →「權限」→「相機」，選「允許」。</p>
-      <p><b>電腦（Chrome、Edge）</b>：點網址列左邊的小圖示，把「相機」改成「允許」，再重新整理這一頁。</p>
+      <p><b>iPhone（Safari）</b>：到「設定」→「Safari」，把「相機」和「麥克風」都選「允許」。這樣上課時就不會一直跳出詢問。</p>
+      <p><b>Android（Chrome）</b>：點網址列左邊的小圖示 →「權限」，把「相機」和「麥克風」都選「允許」。</p>
+      <p><b>電腦（Chrome、Edge）</b>：點網址列左邊的小圖示，把「相機」和「麥克風」改成「允許」，再重新整理這一頁。</p>
       <p>如果在 LINE、Facebook 裡面打開這一頁，鏡頭可能不能用。請改用 Safari 或 Chrome 打開。</p>
     </div>
   </section>
@@ -262,10 +262,10 @@ function stopCam(){ if(stream){ stream.getTracks().forEach(function(t){t.stop();
 $('#camOn').addEventListener('click',function(){
   var msg=$('#camMsg'); msg.textContent='';
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ msg.textContent='這個瀏覽器打不開鏡頭。請看下面的說明。'; return; }
-  navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(function(st){
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:true}).then(function(st){
     stream=st; $('#cam').srcObject=st; $('#camOn').style.display='none'; $('#okBox').style.display='block';
     try{ localStorage.setItem('aixue_cam_ok','1'); }catch(e){}
-  }).catch(function(){ msg.textContent='鏡頭沒有打開。請看下面的說明，設定好之後再按一次。'; });
+  }).catch(function(){ msg.textContent='鏡頭或麥克風沒有打開。請看下面的說明，設定好之後再按一次。'; });
 });
 $('#camOff').addEventListener('click',function(){ stopCam(); $('#okBox').querySelector('.mirror').style.display='none'; this.style.display='none'; });
 })();

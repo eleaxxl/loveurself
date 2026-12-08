@@ -324,6 +324,16 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .fx-quake{animation:shake .18s linear 10}
 .fx-blur p{animation:unblur 6s ease-in forwards}
 @keyframes unblur{0%{filter:blur(2.5px)}70%{filter:blur(1px)}100%{filter:blur(0)}}
+.rec{background:#fff;border:1.5px solid #D9A441;border-radius:12px;padding:14px 14px 12px;text-align:center}
+.rtip{text-indent:0 !important;text-align:center !important;font-size:16.5px !important;line-height:1.8 !important;margin:0 0 12px !important}
+.rtip small{font-size:13px;color:#8A7A60}
+.rrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.b.recb{display:inline-flex;align-items:center;gap:8px;background:#FFF5F2;color:#8A2A1A;border:1.5px solid #C0645A;font-size:16.5px;padding:11px 22px}
+.b.recb .dot{width:12px;height:12px;border-radius:50%;background:#D23B2C}
+.b.recb.on .dot{border-radius:2px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.rtime{font-size:14px;color:#8A6420;margin-top:8px;min-height:1.3em}
+#recA{width:100%;margin-top:8px}
 .reveal2{opacity:0;transform:translateY(8px);transition:opacity 1.6s,transform 1.6s}
 .reveal2.on{opacity:1;transform:none}
 .endv{position:relative;background:#120B04;border-radius:20px;padding:0 0 22px;min-height:84vh;overflow:hidden;color:#FFF1CC}
@@ -501,7 +511,7 @@ var P={
  d1i:{img:'door1.jpg',item:'book',L:[['n','這時，魔法書忽然亮了起來。'],['n','你翻開它。書裡記載著好多好多魔法。']],ch:[['翻到：「如果你的燈不亮」','d1p1'],['翻到：「如果你的路走不完」','d1p2'],['翻到：「如果你的桶子漏水」','d1p3']]},
  d1p1:{book:1,L:[['b','<span class="bt">如果你的燈不亮</span>請先確認，你是不是閉著眼睛。']],ch:[['再翻翻看','d1i']]},
  d1p2:{book:1,L:[['b','<span class="bt">如果你的路走不完</span>請停下來，問問自己：<br>你到底要去哪裡？']],ch:[['再翻翻看','d1i']]},
- d1p3:{book:1,L:[['b','<span class="bt">如果你的桶子漏水</span>請對你的桶子，說以下咒語：<br><br><b class="spell">「你不是一個不好的桶子，<br>你只是覺得自己不夠。」</b>']],ch:[['對著桶子，念出咒語','d1j']],log:'第一扇門：找到咒語'},
+ d1p3:{book:1,L:[['b','<span class="bt">如果你的桶子漏水</span>請對你的桶子，說以下咒語：<br><br><b class="spell">「你不是一個不好的桶子，<br>你只是覺得自己不夠。」</b>']],rec:'d1j',log:'第一扇門：找到咒語'},
  d1j:{img:'door1.jpg',fx:'heal',L:[['y','你不是一個不好的桶子，你只是覺得自己不夠。'],['n','沒想到，木桶的破口，自己癒合了。']],next:'d1k'},
  d1k:{img:'hall.jpg',door:1,L:[['n','你回到淚之湖，再盛一次水。'],['n','這一次，淚水一滴都沒有漏。'],['g','……滿了。']],ch:[['走向第二扇門','d2a']]},
 
@@ -546,7 +556,7 @@ var PLATES={i1:1,d1c:1,d1g4:1,d1g5:1,d2e:1,d2f:1,d2g:1,d3c:1,d3h:1,d3j:1};
 var CHAP={d1a:'第一扇門',d2a:'第二扇門',d3a:'第三扇門'};
 var tried={};
 function knock(){ try{ var C=window.AudioContext||window.webkitAudioContext; var c=new C(); [0,.18,.36].forEach(function(t){ var o=c.createOscillator(),g=c.createGain(); o.type='triangle'; o.frequency.value=110; g.gain.setValueAtTime(.0001,c.currentTime+t); g.gain.exponentialRampToValueAtTime(.5,c.currentTime+t+.01); g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+.15); o.connect(g); g.connect(c.destination); o.start(c.currentTime+t); o.stop(c.currentTime+t+.2); }); }catch(e){} }
-function prime(){ try{ if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){ navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(function(st){ st.getTracks().forEach(function(t){t.stop();}); }).catch(function(){}); } }catch(e){} }
+function prime(){ try{ if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){ navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:true}).then(function(st){ st.getTracks().forEach(function(t){t.stop();}); }).catch(function(){}); } }catch(e){} }
 function plain(h){ return h.replace(/<br>/g,'').replace(/<[^>]+>/g,''); }
 function go(id){
   if(id==='END'){ return ending(); }
@@ -575,6 +585,7 @@ function go(id){
     if(tried.w&&tried.s){ ch=[['（你看著黃金尺，沒有再選）','d3f']]; }
   }
   var c=$('#chs'); c.innerHTML='';
+  if(p.rec){ recorder(c,p.rec); setTimeout(function(){ blk.scrollIntoView({behavior:'smooth',block:'start'}); },60); return; }
   var list=ch||[['繼續',p.next]];
   list.forEach(function(x){
     var bt=document.createElement('button'); bt.type='button';
@@ -592,6 +603,41 @@ function go(id){
     c.appendChild(bt);
   });
   setTimeout(function(){ blk.scrollIntoView({behavior:'smooth',block:'start'}); },60);
+}
+
+
+// ===== 錄音：念出咒語 =====
+var spellURL=null;
+function recorder(c,nextId){
+  c.innerHTML='<div class="rec"><p class="rtip">對著你的桶子，把咒語念出來。<br><small>錄音只留在你的手機上，不會傳出去。</small></p>'+
+    '<div class="rrow"><button type="button" class="b recb" id="recBtn"><span class="dot"></span>開始錄音</button></div>'+
+    '<div class="rtime" id="recT"></div><audio id="recA" controls playsinline style="display:none"></audio>'+
+    '<div class="rrow" id="recNext" style="display:none"><button type="button" class="b ghost" id="recAgain">再錄一次</button><button type="button" class="b go" id="recGo">繼續</button></div>'+
+    '<div class="rrow" id="recNo" style="display:none"><button type="button" class="b go" id="recSay">我念好了</button></div></div>';
+  var mr=null, chunks=[], st=null, t0=0, tick=null;
+  function fail(){ $('#recBtn').style.display='none'; $('#recT').innerHTML='麥克風打不開。沒關係，請大聲念出來。'; $('#recNo').style.display='flex'; }
+  function done(){ LOG.push('第一扇門：念出咒語'+(spellURL?'（有錄音）':'')); $$('#txt .blk').forEach(function(b){ b.classList.add('past'); }); c.innerHTML=''; go(nextId); }
+  $('#recSay').addEventListener('click',done);
+  $('#recGo').addEventListener('click',done);
+  $('#recAgain').addEventListener('click',function(){ $('#recA').style.display='none'; $('#recNext').style.display='none'; $('#recT').textContent=''; $('#recBtn').style.display='inline-flex'; });
+  $('#recBtn').addEventListener('click',function(){
+    var btn=this;
+    if(mr&&mr.state==='recording'){ mr.stop(); return; }
+    if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)) return fail();
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+      st=s; chunks=[]; mr=new MediaRecorder(s);
+      mr.ondataavailable=function(e){ if(e.data&&e.data.size) chunks.push(e.data); };
+      mr.onstop=function(){
+        clearInterval(tick); st.getTracks().forEach(function(t){t.stop();});
+        btn.classList.remove('on'); btn.innerHTML='<span class="dot"></span>開始錄音'; btn.style.display='none';
+        var blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'}); if(spellURL) URL.revokeObjectURL(spellURL); spellURL=URL.createObjectURL(blob);
+        var a=$('#recA'); a.src=spellURL; a.style.display='block'; $('#recT').textContent='聽聽看你自己的聲音：'; try{ a.play(); }catch(e){}
+        $('#recNext').style.display='flex';
+      };
+      mr.start(); t0=Date.now(); btn.classList.add('on'); btn.innerHTML='<span class="dot"></span>停止';
+      tick=setInterval(function(){ var s2=Math.floor((Date.now()-t0)/1000); $('#recT').textContent='錄音中… '+s2+' 秒'; if(s2>=30) mr.stop(); },250);
+    }).catch(fail);
+  });
 }
 
 // ===== 結局 =====
