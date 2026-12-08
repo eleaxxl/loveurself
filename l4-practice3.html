@@ -291,51 +291,39 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .log{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px 4px;margin:14px 0 22px;font-family:var(--sans);font-size:13.5px;line-height:1.7;color:var(--ink-soft)}
 .log ol{margin:0;padding-left:1.4em}
 .log li{margin-bottom:6px}
-/* ===== 第四堂 練習三：文本遊戲 ===== */
-.book{background:#1E140A;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25);color:#F6E7C6}
-.book.in .pic,.book.in .txt{animation:fadein .7s ease-out both}
-.book.in .txt{animation-delay:.15s}
+/* ===== 第四堂 練習三：小說 ===== */
+.novel{background:#FBF6EA;border:1px solid #E6DAC0;border-radius:6px;box-shadow:0 8px 28px rgba(60,40,10,.12);padding:30px 22px 24px;color:#2E2418}
+.ntitle{text-align:center;font-size:22px;letter-spacing:8px;text-indent:8px;color:#6A4A18;margin:4px 0 22px}
+.chap{text-align:center;font-size:15px;letter-spacing:10px;text-indent:10px;color:#8A6420;margin:34px 0 18px}
+.chap:before,.chap:after{content:"";display:inline-block;width:34px;height:1px;background:#C9A866;vertical-align:middle;margin:0 12px}
+.txt p{font-size:18px;line-height:2.15;margin:0 0 10px;text-indent:2em;text-align:justify}
+.txt p.dl{color:#2E2418}
+.txt p.dl .vb{color:#2E2418}
+.txt p.d-g{color:#7A4E00}
+.txt p.d-y{color:#24506A}
+.txt b{color:#7A3E00;font-weight:700}
+.txt p.picked{text-indent:0;text-align:right;font-size:15px;color:#8A6420;letter-spacing:1px;margin:4px 0 16px}
+.blk{animation:fadein .8s ease-out both}
 @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.pic{position:relative;aspect-ratio:4/3;overflow:hidden;background:#2A1C0E}
-.pic>img:first-child{width:100%;height:100%;object-fit:cover;display:block}
-.pic .kpic{position:absolute;left:8px;bottom:0;width:96px;height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
-.dmark{position:absolute;top:40%;width:24%;height:34%;border:3px solid rgba(242,201,76,.95);border-radius:46% 46% 6px 6px;box-shadow:0 0 26px rgba(242,201,76,.8),inset 0 0 26px rgba(242,201,76,.4);animation:pulse2 1.4s ease-in-out infinite alternate}
-.dmark.d1{left:7%}.dmark.d2{left:38%}.dmark.d3{left:69%}
-@keyframes pulse2{from{opacity:.6}to{opacity:1}}
-.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;text-align:center;background:radial-gradient(circle at 50% 40%,#5A3E20,#24170A);color:#E9D3A0;font-size:16px;line-height:1.6}
-.ph span{font-size:11px;letter-spacing:4px;color:#C9A866;border:1px solid #8A6A30;border-radius:10px;padding:2px 10px}
-.itemglow{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;align-items:center;background:rgba(20,12,4,.55);border:1px solid #F2C94C;border-radius:12px;padding:6px 8px 3px;box-shadow:0 0 24px rgba(242,201,76,.8);animation:pulse2 1.2s ease-in-out infinite alternate}
-.itemglow img{width:56px;height:56px;object-fit:contain}
-.itemglow span{font-size:11px;color:#FFE9A8;letter-spacing:1px}
-.bookpage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#6A4A22,#2A1C0E)}
-.bookpage img{width:42%;filter:drop-shadow(0 0 30px rgba(242,201,76,.8))}
-.txt{padding:18px 20px 6px}
-.nar{font-size:17.5px;line-height:1.95;margin:0 0 12px;color:#F6E7C6}
-.line{font-size:17.5px;line-height:1.9;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:rgba(255,248,226,.08);border-left:3px solid #8A6A30}
-.line .who{display:block;font-size:12px;letter-spacing:3px;color:#C9A866;margin-bottom:2px}
-.line.w-g{background:rgba(242,201,76,.14);border-left-color:#F2C94C;color:#FFF1CC;box-shadow:0 0 18px rgba(242,201,76,.12)}
-.line.w-g .who{color:#F2C94C}
-.line.w-y{border-left-color:#7FB8C8;background:rgba(127,184,200,.10)}
-.line.w-y .who{color:#9ED0DD}
-.line.w-r{border-left-color:#E8C066}
-.txt b{color:#FFE08A}
-.page{background:linear-gradient(#F6E9C8,#EAD6A8);color:#3B2600;border:2px solid #B8862E;border-radius:8px 14px 14px 8px;padding:18px 18px 16px;margin:4px 0 14px;font-size:17px;line-height:1.9;text-align:center}
+.blk.past p{color:#6E6252}
+.blk.past p.d-g{color:#8F7440}
+.plate{margin:22px -6px 22px;border-radius:4px;overflow:hidden;box-shadow:0 6px 18px rgba(60,40,10,.18)}
+.plate img{display:block;width:100%;height:auto;max-height:62vh;object-fit:cover}
+.plate.ph{aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;background:radial-gradient(circle at 50% 40%,#5A3E20,#24170A);color:#E9D3A0;font-size:15.5px;line-height:1.6;max-height:none}
+.plate.ph span{font-size:11px;letter-spacing:4px;color:#C9A866;border:1px solid #8A6A30;border-radius:10px;padding:2px 10px}
+.page{background:linear-gradient(#F3E5C2,#E8D3A3);color:#3B2600;border:1px solid #B8862E;border-radius:4px;padding:18px 18px 16px;margin:14px 6px 18px;font-size:17px;line-height:1.95;text-align:center;box-shadow:0 4px 12px rgba(60,40,10,.15)}
 .page .bt{display:block;font-size:13px;letter-spacing:3px;color:#8A5A10;margin-bottom:8px}
-.page b,.page .spell{color:#5A2A00;font-size:19px}
-.chs{display:flex;flex-direction:column;gap:10px;padding:6px 18px 22px}
+.page b{color:#5A2A00;font-size:18.5px}
+.chs{display:flex;flex-direction:column;gap:10px;padding:14px 0 4px;border-top:1px dashed #D8C8A2;margin-top:10px}
+.chs:empty{border-top:none}
 .chs .b.go{align-self:center}
-.chs .b.choice{background:rgba(255,248,226,.95);color:#3B2600;border:1.5px solid #D9A441;border-radius:14px;text-align:left;padding:12px 16px;font-size:16.5px;line-height:1.6}
-.chs .b.pray{background:linear-gradient(#F6D77E,#D9A441);color:#3B2600;border:1px solid #B8860B;font-size:16.5px;letter-spacing:1px;padding:13px 18px;box-shadow:0 0 18px rgba(242,201,76,.55)}
-.fx-shake .pic{animation:shake .25s linear 6}
+.chs .b.choice{background:#fff;color:#3B2600;border:1.5px solid #D9A441;border-radius:10px;text-align:left;padding:11px 16px;font-size:16.5px;line-height:1.6}
+.chs .b.pray{background:linear-gradient(#F6D77E,#D9A441);color:#3B2600;border:1px solid #B8860B;font-size:16.5px;letter-spacing:1px;padding:13px 18px;box-shadow:0 0 14px rgba(242,201,76,.45)}
+.fx-shake .plate{animation:shake .25s linear 6}
 @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.fx-quake .pic{animation:shake .18s linear 10}
-.fx-quake .pic:after{content:"";position:absolute;inset:0;background:#fff;animation:flash .9s ease-out both;pointer-events:none}
-@keyframes flash{0%{opacity:.9}100%{opacity:0}}
-.fx-blur .txt,.fx-blur .pic{filter:blur(1.6px);animation:unblur 6s ease-in forwards}
+.fx-quake{animation:shake .18s linear 10}
+.fx-blur p{animation:unblur 6s ease-in forwards}
 @keyframes unblur{0%{filter:blur(2.5px)}70%{filter:blur(1px)}100%{filter:blur(0)}}
-.fx-fog .pic:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(230,220,200,.15),rgba(230,220,200,.75));pointer-events:none}
-.fx-heal .pic:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,236,170,.75),rgba(255,236,170,0) 60%);animation:flash 2.2s ease-out both;pointer-events:none}
-.fx-drip .pic:after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(transparent,rgba(110,170,210,.25));pointer-events:none}
 .reveal2{opacity:0;transform:translateY(8px);transition:opacity 1.6s,transform 1.6s}
 .reveal2.on{opacity:1;transform:none}
 .endv{position:relative;background:#120B04;border-radius:20px;padding:0 0 22px;min-height:84vh;overflow:hidden;color:#FFF1CC}
@@ -361,7 +349,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     <header class="top">
       <div class="kicker">練 習 愛 自 己　·　第 四 堂</div>
       <h1>見瓦薩那神</h1>
-      <div class="sub">一個故事，偶爾，由你選擇</div>
+      <div class="sub">一則短篇，偶爾，由你選擇</div>
     </header>
     <hr class="rule">
     <div class="center mt"><button class="b go" id="toMed">開始</button></div>
@@ -391,8 +379,8 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 
   <!-- 2 故事 -->
   <section class="stage" id="s2">
-    <div class="book" id="bookv">
-      <div class="pic" id="pic"></div>
+    <div class="novel" id="bookv">
+      <div class="ntitle">見瓦薩那神</div>
       <div class="txt" id="txt"></div>
       <div class="chs" id="chs"></div>
     </div>
@@ -551,32 +539,33 @@ var P={
 };
 
 
-// ===== 文本引擎 =====
+// ===== 文本引擎（小說式：文字一路往下接，插圖偶爾出現） =====
 var WHO={g:'瓦薩那',k:'守箱人',o:'老人',m:'魔法師',r:'黃金尺',s:'馬販',y:'你'};
-var ITEM={book:['item_book.webp','魔法書'],crystal:['item_crystal.webp','水晶球'],ruler:['item_ruler.webp','黃金尺']};
+var VERB={g:'瓦薩那的聲音從門後傳來：',k:'守箱人說：',o:'老人說：',m:'魔法師說：',r:'黃金尺開口了：',s:'馬販嚷著：',y:'你說：'};
+var PLATES={i1:1,d1c:1,d1g4:1,d1g5:1,d2e:1,d2f:1,d2g:1,d3c:1,d3h:1,d3j:1};
+var CHAP={d1a:'第一扇門',d2a:'第二扇門',d3a:'第三扇門'};
 var tried={};
 function knock(){ try{ var C=window.AudioContext||window.webkitAudioContext; var c=new C(); [0,.18,.36].forEach(function(t){ var o=c.createOscillator(),g=c.createGain(); o.type='triangle'; o.frequency.value=110; g.gain.setValueAtTime(.0001,c.currentTime+t); g.gain.exponentialRampToValueAtTime(.5,c.currentTime+t+.01); g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+.15); o.connect(g); g.connect(c.destination); o.start(c.currentTime+t); o.stop(c.currentTime+t+.2); }); }catch(e){} }
 function prime(){ try{ if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){ navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(function(st){ st.getTracks().forEach(function(t){t.stop();}); }).catch(function(){}); } }catch(e){} }
+function plain(h){ return h.replace(/<br>/g,'').replace(/<[^>]+>/g,''); }
 function go(id){
   if(id==='END'){ return ending(); }
-  var p=P[id], b=$('#bookv');
-  b.classList.remove('in'); void b.offsetWidth; b.classList.add('in');
-  b.className='book in'+(p.fx?' fx-'+p.fx:'')+(p.book?' isbook':'');
-  // 插圖
-  var pic=$('#pic');
-  if(p.book){ pic.innerHTML='<div class="bookpage"><img src="l4img/item_book.webp" alt=""></div>'; }
-  else if(p.img){ pic.innerHTML='<img src="l4img/'+p.img+'" alt="">'+(p.door?'<div class="dmark d'+p.door+'"></div>':'')+(p.kp?'<img class="kpic" src="l4img/keeper'+p.kp+'.webp" alt="">':''); }
-  else { pic.innerHTML='<div class="ph"><span>插圖</span>'+esc(p.ph||'')+'</div>'; }
-  if(p.item){ pic.innerHTML+='<div class="itemglow"><img src="l4img/'+ITEM[p.item][0]+'" alt=""><span>'+ITEM[p.item][1]+'</span></div>'; }
-  // 文字
+  var p=P[id], box=$('#txt');
+  var blk=document.createElement('div'); blk.className='blk'+(p.fx?' fx-'+p.fx:'');
   var h='';
+  if(CHAP[id]) h+='<div class="chap">'+CHAP[id]+'</div>';
+  if(PLATES[id]){
+    if(p.img) h+='<figure class="plate"><img src="l4img/'+p.img+'" alt=""></figure>';
+    else if(p.ph) h+='<figure class="plate ph"><span>插圖</span>'+esc(p.ph)+'</figure>';
+  }
+  var last='';
   p.L.forEach(function(l){
-    var t=l[0], s=l[1];
-    if(t==='n') h+='<p class="nar">'+s+'</p>';
-    else if(t==='b') h+='<div class="page">'+s+'</div>';
-    else h+='<p class="line w-'+t+'"><span class="who">'+WHO[t]+'</span>'+s+'</p>';
+    var t=l[0], x=l[1];
+    if(t==='n'){ h+='<p>'+x+'</p>'; last=''; }
+    else if(t==='b'){ h+='<div class="page">'+x+'</div>'; last=''; }
+    else { var lead=(t!==last)?'<span class="vb">'+VERB[t]+'</span>':''; h+='<p class="dl d-'+t+'">'+lead+'「'+x+'」</p>'; last=t; }
   });
-  $('#txt').innerHTML=h;
+  blk.innerHTML=h; box.appendChild(blk);
   // 選項
   var ch=p.ch;
   if(ch==='RULER'){
@@ -592,14 +581,17 @@ function go(id){
     bt.className='b '+(ch?(x[0].indexOf('偉大的瓦薩那')>=0?'pray':'choice'):'go');
     bt.innerHTML=x[0];
     bt.addEventListener('click',function(){
-      if(p.log&&ch) LOG.push(p.log+' → '+x[0].replace(/<[^>]+>/g,''));
+      if(p.log&&ch) LOG.push(p.log+' → '+plain(x[0]));
       if(x[1]==='d3w') tried.w=1; if(x[1]==='d3s') tried.s=1;
+      $$('#txt .blk').forEach(function(b){ b.classList.add('past'); });
+      if(ch){ var m=document.createElement('p'); m.className='picked'; m.textContent='—— '+plain(x[0]); box.appendChild(m); }
+      c.innerHTML='';
       if(p.knock){ knock(); if(p.prime) prime(); setTimeout(function(){ go(x[1]); },700); }
       else go(x[1]);
     });
     c.appendChild(bt);
   });
-  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(function(){ blk.scrollIntoView({behavior:'smooth',block:'start'}); },60);
 }
 
 // ===== 結局 =====
