@@ -550,7 +550,7 @@ var P={
  d3h:{img:'chasm.jpg',ph:'閃電劈開大地，神殿與主角之間裂開一道鴻溝',fx:'quake',L:[['g','你找不到就找不到，說什麼我要的不是馬！'],['g','我就是不想輸、不想輸……！'],['n','瓦薩那的怒吼，像閃電一樣，劈開了大地。'],['n','神殿和你之間，裂開了一道巨大的鴻溝。']],ch:[['「對不起，我再去找。」','d3x1'],['「你冷靜一點。」','d3x2'],['「你其實要的，是一個擁抱。」','d3i']],log:'第三扇門：瓦薩那怒吼'},
  d3x1:{ph:'鴻溝',L:[['n','鴻溝沒有變窄。'],['n','對面，瓦薩那還在吼。']],ch:[['再說一次','d3h']]},
  d3x2:{ph:'鴻溝',fx:'quake',L:[['n','裂縫，又寬了一些。']],ch:[['再說一次','d3h']]},
- d3i:{ph:'黃金尺變成一座橋，架過鴻溝',item:'ruler',L:[['y','你其實要的，是一個擁抱。'],['n','黃金尺從你手中伸出，變成一座橋，剛好架過鴻溝。']],next:'d3j'},
+ d3i:{img:'bridge.jpg',ph:'黃金尺變成一座橋，架過鴻溝',item:'ruler',L:[['y','你其實要的，是一個擁抱。'],['n','黃金尺從你手中伸出，變成一座橋，剛好架過鴻溝。']],next:'d3j'},
  d3j:{img:'templedoor.jpg',L:[['n','你走過橋，來到神殿門前。'],['n','門後，傳來瓦薩那的哭聲。']],ch:[['打開門','END']],log:'第三扇門：走過黃金橋'}
 };
 
@@ -558,7 +558,7 @@ var P={
 // ===== 文本引擎（小說式：文字一路往下接，插圖偶爾出現） =====
 var WHO={g:'瓦薩那',k:'守箱人',o:'老人',m:'魔法師',r:'黃金尺',s:'馬販',y:'你'};
 var VERB={g:'瓦薩那的聲音從門後傳來：',k:'守箱人說：',o:'老人說：',m:'魔法師說：',r:'黃金尺開口了：',s:'馬販嚷著：',y:'你說：'};
-var PLATES={i1:1,d1c:1,d1g4:1,d1g5:1,d2e:1,d2f:1,d2g:1,d3c:1,d3h:1,d3j:1};
+var PLATES={i1:1,d1c:1,d1g4:1,d1g5:1,d2e:1,d2f:1,d2g:1,d3c:1,d3h:1,d3i:1,d3j:1};
 var CHAP={d1a:'第一扇門',d2a:'第二扇門',d3a:'第三扇門'};
 var tried={}, forestLoops=0;
 function knock(){ try{ var C=window.AudioContext||window.webkitAudioContext; var c=new C(); [0,.18,.36].forEach(function(t){ var o=c.createOscillator(),g=c.createGain(); o.type='triangle'; o.frequency.value=110; g.gain.setValueAtTime(.0001,c.currentTime+t); g.gain.exponentialRampToValueAtTime(.5,c.currentTime+t+.01); g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+.15); o.connect(g); g.connect(c.destination); o.start(c.currentTime+t); o.stop(c.currentTime+t+.2); }); }catch(e){} }
