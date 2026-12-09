@@ -349,6 +349,21 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .endv .mirror .sheen{position:absolute;inset:0;background:linear-gradient(130deg,rgba(255,255,255,.3),rgba(255,255,255,0) 40%)}
 .endv .mirror.nocam video{display:none}
 .smile{position:relative;z-index:3;font-size:24px;font-weight:700;letter-spacing:4px;color:#FFF1CC;text-shadow:0 2px 12px rgba(0,0,0,.9);text-align:center;margin:18px 0 0}
+.race{background:#F3E9D2;border:1px solid #DCC9A0;border-radius:10px;padding:14px 12px 10px}
+.lane{display:flex;align-items:center;gap:8px;margin:6px 0}
+.ln{width:36px;font-size:13px;color:#8A6420;text-align:right;flex:none}
+.trk{position:relative;flex:1;height:34px;background:repeating-linear-gradient(90deg,#E3D2AC 0 18px,#D9C59A 18px 20px);border-radius:4px;border-right:4px solid #B23A2A}
+.hs{position:absolute;top:2px;font-size:26px;font-style:normal;line-height:30px;transform:scaleX(-1);transition:left .05s linear}
+.hs.me{filter:drop-shadow(0 0 4px #F2C94C)}
+.hs.hit{animation:hit .18s}
+.hs.jerk{animation:jerk .25s}
+@keyframes hit{50%{transform:scaleX(-1) translateY(-4px)}}
+@keyframes jerk{25%{transform:scaleX(-1) rotate(-14deg)}75%{transform:scaleX(-1) rotate(14deg)}}
+.race.bump{animation:shake .25s linear 4}
+.rmsg{text-align:center;font-size:15px;color:#5A3E1A;min-height:24px;margin:10px 0 6px}
+.race .rrow{display:flex;justify-content:center}
+.b.whip{font-size:19px;letter-spacing:3px;padding:14px 40px;background:linear-gradient(#8A4A1E,#5A2A0A);color:#FFE9C0;border:1px solid #3A1A04;border-radius:40px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.b.whip:active{transform:scale(.95)}
 </style>
 </head>
 <body>
@@ -542,15 +557,18 @@ var P={
  d3b:{img:'hall.jpg',door:3,L:[['g','我在。'],['g','去替我找一匹，<b>永遠先馳得點的馬</b>。']],next:'d3c'},
  d3c:{img:'racecourse.jpg',ph:'賽馬場，騎士們手上都握著皮鞭',L:[['n','你來到一座賽馬場。這裡每個騎士手上，都握著一條皮鞭。'],['s','這匹比那匹快！<br>不，等等——隔壁那匹，又更快一點……']],next:'d3d'},
  d3d:{ph:'垂著頭的老馬，主人拿著皮鞭',L:[['n','一匹老馬垂著頭。'],['n','昨天，牠還是第一。今天，牠輸給了一匹更年輕的馬。'],['n','主人拿著皮鞭，一直抽牠。']],next:'d3e'},
- d3e:{ph:'主角牽著一匹馬，手上拿著黃金尺',item:'ruler',L:[['n','你挑了一匹馬，拿出黃金尺。'],['r','我可以變成<b>皮鞭</b>，也可以變成<b>刀劍</b>。<br>你要用哪一樣，讓你的馬跑第一？']],ch:'RULER',log:'第三扇門：黃金尺'},
- d3w:{ph:'馬被皮鞭抽著拼命跑',fx:'shake',L:[['n','你的馬被抽著，拼命地跑。'],['n','真的贏了一場。'],['n','下一場，來了一匹更快的馬。']],next:'d3e'},
- d3s:{ph:'韁繩斷了，馬受驚逃遠',fx:'shake',L:[['n','你砍斷了韁繩。'],['n','馬受到驚嚇，逃得很遠很遠。'],['n','牠跑得很快——可是再也沒有人駕馭得了牠，也就無法先馳得點。']],next:'d3e'},
- d3f:{img:'hall.jpg',door:3,L:[['n','你忽然停了下來。'],['n','你沒有再選。你轉身，回到瓦薩那的門前。'],['y','你為什麼要一匹先馳得點的馬？<br>你想去哪裡嗎？'],['g','……我只是，不想輸給別人。']],ch:[['「好吧，我再去找一匹更快的。」','d3g1'],['「你要的，不是馬。」','d3h']],log:'第三扇門：回去問瓦薩那'},
+ d3e:{L:[['n','怎樣，才能讓馬跑得更快呢？'],['n','你打開袋子——黃金尺不見了。袋子裡，反而多了一條皮鞭。'],['n','你抬頭看看四周。每個騎士手上，都握著一條。'],['n','……那就試試看吧。'],['n','你挑了一匹年輕的栗色駿馬，四肢結實，眼睛發亮。你翻身上馬，握緊皮鞭。'],['n','號角響了。']],race:{m:'whip1',next:'d3e2'}},
+ d3e2:{L:[['n','馬兒吃痛，像一支箭似地衝了出去。'],['n','<b>第一名。</b>'],['n','看台上的人在歡呼。你握著皮鞭的手還在發抖——原來，這麼簡單。'],['n','第二回合。號角，又響了。']],race:{m:'whip2',next:'d3e3'}},
+ d3e3:{L:[['n','跑到一半，一匹又高又瘦的老馬，斜斜地撞了過來。'],['n','你一個失神，差點摔下馬背。等你坐穩，終點線上已經有人了。'],['n','你輸了。'],['n','你氣得渾身發燙，卻什麼也做不了。規則裡，沒有一條說不能撞人。'],['n','到底要怎樣，才能讓馬跑得更快？'],['n','你想起那一撞。對了——只要控制好方向，躲開那匹作弊的老馬，就不會出事了吧。'],['n','第三回合。這一次，你把韁繩緊緊纏在手上。']],race:{m:'rein',next:'d3e4'}},
+ d3e4:{L:[['n','你一下往左拉，一下往右拉，提防著每一個靠近的影子。'],['n','馬甩著頭，喘著氣，怎麼也跑不開。牠被你勒得太緊了。'],['n','你又輸了。'],['n','你把皮鞭狠狠摔在地上。'],['n','皮鞭落地的地方，閃過一道光——它變成了一把刀。'],['n','你盯著那把刀。也許……不要控制牠，把韁繩砍斷，牠就能跑得最快了吧？']],ch:[['（拿起刀，砍斷韁繩）','d3s']],log:'第三扇門：刀'},
+ d3s:{fx:'shake',L:[['n','韁繩應聲而斷。'],['n','那一瞬間，馬弓起了身子。被抽打過的、被勒緊過的，牠全都記得。'],['n','牠把你甩下馬背，頭也不回地跑了。'],['n','一溜煙，不見了。']],next:'d3s2'},
+ d3s2:{L:[['n','你坐在地上。手掌擦破了，沙子黏在傷口上。'],['n','刀子躺在你身邊，你沒有力氣去撿。'],['n','號角又響了。一匹馬衝過終點，又一匹，又一匹。每一場都有第一名；每一場的第一名，都不一樣。'],['n','所以，到底怎樣的馬，才能<b>永遠</b>先馳得點呢？'],['n','……'],['n','你好像忽然想起了什麼。'],['n','你撿起刀，收進袋子，站了起來，走回神殿。']],next:'d3f'},
+ d3f:{img:'hall.jpg',door:3,L:[['n','你回到瓦薩那的門前。'],['y','你為什麼要一匹先馳得點的馬？<br>你想去哪裡嗎？'],['g','……我只是，不想輸給別人。']],ch:[['「好吧，我再去找一匹更快的。」','d3g1'],['「你要的，不是馬。」','d3h']],log:'第三扇門：回去問瓦薩那'},
  d3g1:{ph:'賽馬場',L:[['n','你又回到賽馬場。'],['n','這裡，永遠有一匹更快的馬。']],ch:[['回到門前','d3f']]},
  d3h:{img:'chasm.jpg',ph:'閃電劈開大地，神殿與主角之間裂開一道鴻溝',fx:'quake',L:[['g','你找不到就找不到，說什麼我要的不是馬！'],['g','我就是不想輸、不想輸……！'],['n','瓦薩那的怒吼，像閃電一樣，劈開了大地。'],['n','神殿和你之間，裂開了一道巨大的鴻溝。']],ch:[['「對不起，我再去找。」','d3x1'],['「你冷靜一點。」','d3x2'],['「你其實要的，是一個擁抱。」','d3i']],log:'第三扇門：瓦薩那怒吼'},
  d3x1:{ph:'鴻溝',L:[['n','鴻溝沒有變窄。'],['n','對面，瓦薩那還在吼。']],ch:[['再說一次','d3h']]},
  d3x2:{ph:'鴻溝',fx:'quake',L:[['n','裂縫，又寬了一些。']],ch:[['再說一次','d3h']]},
- d3i:{img:'bridge.jpg',ph:'黃金尺變成一座橋，架過鴻溝',item:'ruler',L:[['y','你其實要的，是一個擁抱。'],['n','黃金尺從你手中伸出，變成一座橋，剛好架過鴻溝。']],next:'d3j'},
+ d3i:{img:'bridge.jpg',ph:'黃金尺變成一座橋，架過鴻溝',item:'ruler',L:[['y','你其實要的，是一個擁抱。'],['n','你把手伸進袋子。摸到的，不是刀——是那把黃金尺。'],['n','黃金尺從你手中伸出，變成一座橋，剛好架過鴻溝。']],next:'d3j'},
  d3j:{img:'templedoor.jpg',L:[['n','你走過橋，來到神殿門前。'],['n','門後，傳來瓦薩那的哭聲。']],ch:[['打開門','END']],log:'第三扇門：走過黃金橋'}
 };
 
@@ -585,13 +603,8 @@ function go(id){
   blk.innerHTML=h; box.appendChild(blk);
   // 選項
   var ch=p.ch;
-  if(ch==='RULER'){
-    ch=[];
-    if(!tried.w) ch.push(['皮鞭','d3w']);
-    if(!tried.s) ch.push(['刀劍','d3s']);
-    if(tried.w&&tried.s){ ch=[['（你看著黃金尺，沒有再選）','d3f']]; }
-  }
   var c=$('#chs'); c.innerHTML='';
+  if(p.race){ race(c,p.race.m,p.race.next); setTimeout(function(){ blk.scrollIntoView({behavior:'smooth',block:'start'}); },60); return; }
   if(p.rec){ recorder(c,p.rec); setTimeout(function(){ blk.scrollIntoView({behavior:'smooth',block:'start'}); },60); return; }
   var list=ch||[['繼續',p.next]];
   list.forEach(function(x){
@@ -600,7 +613,6 @@ function go(id){
     bt.innerHTML=x[0];
     bt.addEventListener('click',function(){
       if(p.log&&ch) LOG.push(p.log+' → '+plain(x[0]));
-      if(x[1]==='d3w') tried.w=1; if(x[1]==='d3s') tried.s=1;
       $$('#txt .blk').forEach(function(b){ b.classList.add('past'); });
       if(ch){ var m=document.createElement('p'); m.className='picked'; m.textContent='—— '+plain(x[0]); box.appendChild(m); }
       c.innerHTML='';
@@ -612,6 +624,48 @@ function go(id){
   setTimeout(function(){ blk.scrollIntoView({behavior:'smooth',block:'start'}); },60);
 }
 
+
+// ===== 賽馬 =====
+function race(c,mode,nextId){
+  var lab=mode==='rein'?'拉緊韁繩':'揮鞭！';
+  var names=['你','白馬','老馬'];
+  c.innerHTML='<div class="race">'+names.map(function(n,i){ return '<div class="lane"><span class="ln">'+n+'</span><div class="trk"><i class="hs'+(i?'':' me')+'" id="hs'+i+'">🐎</i></div></div>'; }).join('')+
+    '<div class="rmsg" id="rmsg">'+(mode==='rein'?'小心那匹老馬。拉好韁繩，控制方向。':'一直按，讓馬跑快一點！')+'</div>'+
+    '<div class="rrow"><button type="button" class="b whip" id="rBtn">'+lab+'</button></div></div>';
+  var pos=[0,0,0], v=[0.42,0.33,0.30], boost=0, stall=0, bumped=false, over=false, t0=Date.now();
+  if(mode==='whip2') v=[0.42,0.36,0.34];
+  if(mode==='rein') v=[0.16,0.46,0.42];
+  var btn=$('#rBtn'), msg=$('#rmsg');
+  btn.addEventListener('pointerdown',function(e){
+    e.preventDefault(); if(over) return;
+    if(mode==='rein'){ boost+=0.12; var h=$('#hs0'); h.classList.remove('jerk'); void h.offsetWidth; h.classList.add('jerk'); if(Math.random()<.35) msg.textContent=['馬甩著頭。','牠喘著氣，跑不開。','你又拉了一下。'][Math.floor(Math.random()*3)]; }
+    else { boost+=1.1; var h2=$('#hs0'); h2.classList.remove('hit'); void h2.offsetWidth; h2.classList.add('hit'); }
+  });
+  function draw(){ for(var i=0;i<3;i++){ $('#hs'+i).style.left='calc('+Math.min(pos[i],100)+'% - '+(Math.min(pos[i],100)*0.3)+'px)'; } }
+  var tm=setInterval(function(){
+    if(over) return;
+    var me=v[0]+Math.min(boost,3)*0.35; boost*=0.86;
+    if(mode==='rein') me=v[0]+Math.min(boost,1)*0.1;
+    if(stall>0){ stall--; me=0; }
+    if(mode==='whip2'&&!bumped&&pos[0]>=55){ bumped=true; stall=36; pos[2]=pos[0]-1; msg.textContent='砰！一匹老馬撞了過來——'; $('.race').classList.add('bump'); pos[1]=Math.max(pos[1],pos[0]+6); v[1]=1.25; }
+    pos[0]+=me; pos[1]+=v[1]; pos[2]+=v[2];
+    if(mode==='whip1'){ pos[1]=Math.min(pos[1],Math.max(pos[0]-4,0)); pos[2]=Math.min(pos[2],Math.max(pos[0]-8,0)); }
+    else { pos[0]=Math.min(pos[0],Math.max(pos[1],pos[2])-3); }
+    draw();
+    var win=-1; for(var i=0;i<3;i++){ if(pos[i]>=100){ win=i; break; } }
+    if(win>=0){
+      over=true; clearInterval(tm); btn.disabled=true; btn.style.opacity=.4;
+      LOG.push('賽馬（'+(mode==='whip1'?'第一回合':mode==='whip2'?'第二回合':'第三回合')+'）：'+(win===0?'贏了':'輸了'));
+      msg.innerHTML=win===0?'<b>第一名！</b>':'終點線上，已經有人了。';
+      setTimeout(function(){
+        var g=document.createElement('button'); g.type='button'; g.className='b go'; g.textContent='繼續';
+        g.addEventListener('click',function(){ $$('#txt .blk').forEach(function(b){ b.classList.add('past'); }); c.innerHTML=''; go(nextId); });
+        c.appendChild(g);
+      },900);
+    }
+  },50);
+  draw();
+}
 
 // ===== 錄音：念出咒語 =====
 var spellURL=null;
