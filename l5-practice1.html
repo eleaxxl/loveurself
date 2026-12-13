@@ -210,17 +210,27 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .cme{fill:rgba(47,111,115,.38);stroke:#2F6F73;stroke-width:2}
 .chim{fill:rgba(217,164,65,.40);stroke:#B9862A;stroke-width:2}
 .ct{font-family:var(--hand);font-size:20px;fill:var(--ink);text-anchor:middle}
-#bline{stroke:#D9A441;stroke-width:5;stroke-linecap:round;stroke-dasharray:180;stroke-dashoffset:180;opacity:0}
-#pair.apart #bline{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.4s ease-out,opacity .3s}
+.bl{stroke:#D9A441;stroke-width:4;stroke-linecap:round;stroke-dasharray:180;stroke-dashoffset:180;transition:stroke-dashoffset 1.2s ease-out}
+.bl.on{stroke-dashoffset:0}
 .kline{stroke:#D9A441;stroke-width:5;stroke-linecap:round}
 #pen{position:absolute;inset:0;width:100%;height:100%;touch-action:none;pointer-events:none;opacity:1;transition:opacity 1s}
 #pen.on{pointer-events:auto;cursor:crosshair}
 #pen.fade{opacity:0;pointer-events:none}
 .pair.small{max-width:260px}
 .signs{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-.sg{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font-size:16px;line-height:1.7;color:var(--ink);transition:border-color .3s,background .3s}
-.sg input{margin-top:6px;accent-color:#B9862A;width:18px;height:18px;flex:none}
-.sg.on{border-color:#D9A441;background:rgba(217,164,65,.10)}
+.sg{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px 8px;font-size:16px;line-height:1.7;color:var(--ink);transition:border-color .3s,background .3s}
+.sg .sr{display:flex;align-items:center;gap:12px;margin-top:4px}
+.sg input[type=range]{flex:1;accent-color:#B9862A;height:28px;touch-action:pan-y}
+.sg .sv{width:2.4em;text-align:right;font-family:var(--sans);font-size:17px;color:var(--teal-deep)}
+.sg.hot{border-color:#D9A441;background:rgba(217,164,65,.10)}
+.sg.hot .sv{color:#B9862A}
+#drawLead .sm{display:block;font-size:15px;color:var(--ink-soft);margin-top:6px}
+.sumcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px 26px;text-align:left}
+.sumcard .kk{font-family:var(--sans);font-size:12px;letter-spacing:4px;color:var(--teal);margin-bottom:8px}
+.sumcard .sw{font-size:22px;color:var(--ink);letter-spacing:2px}
+.sumcard ol.todo{margin:0;padding-left:1.4em;font-size:17px;line-height:1.9;color:var(--ink)}
+.sumcard .none{font-size:16px;color:var(--ink-soft)}
+.whos .wc.used{opacity:.35;text-decoration:line-through}
 </style>
 </head>
 <body>
@@ -267,35 +277,41 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     <div class="center mt"><button class="b go" id="ok1" disabled>就是他</button></div>
   </section>
 
-  <!-- 3 辨認 -->
+  <!-- 3 辨認 + 劃線 -->
   <section class="stage" id="s3">
     <div class="pair"><svg id="pair" viewBox="0 0 340 200" aria-label="你和他，兩個圓">
-      <line id="bline" x1="170" y1="14" x2="170" y2="186" />
       <g id="cMe"><circle cx="0" cy="100" r="72" class="cme"/><text x="0" y="106" class="ct">我</text></g>
       <g id="cHim"><circle cx="0" cy="100" r="72" class="chim"/><text x="0" y="106" class="ct cWhoT"></text></g>
+      <g id="lines"></g>
     </svg><canvas id="pen"></canvas></div>
-    <div id="checkWrap">
-      <p class="lead center" style="margin-top:6px">跟<span class="cWho"></span>之間，<br>有沒有這些時候？</p>
-      <div class="signs" id="signs">
-        <label class="sg"><input type="checkbox" value="矛盾的心態"><span>跟他相處，常常不知道怎麼做才好。</span></label>
-        <label class="sg"><input type="checkbox" value="抗拒親密"><span>有時候，很想離他遠一點。</span></label>
-        <label class="sg"><input type="checkbox" value="競爭與偏愛"><span>我們常拌嘴，計較彼此。</span></label>
-        <label class="sg"><input type="checkbox" value="強烈的對比反應"><span>一下子很愛他，一下子又很討厭他。</span></label>
-        <label class="sg"><input type="checkbox" value="背負對方的情緒"><span>他難過，我也跟著難過；他開心，我也跟著開心。</span></label>
-        <label class="sg"><input type="checkbox" value="失去自我"><span>在這段關係裡，常常覺得被困住。</span></label>
-      </div>
-      <div class="center mt"><button class="b go" id="ok2">勾好了</button></div>
+    <div id="rateWrap">
+      <p class="lead center" style="margin-top:6px">跟<span class="cWho"></span>之間，<br>這些感覺有多強？</p>
+      <p class="hint center" style="margin-top:-6px">拖動滑軌，1 是幾乎沒有，10 是非常強烈。</p>
+      <div class="signs" id="signs"></div>
+      <div class="center mt"><button class="b go" id="ok2">好了</button></div>
     </div>
     <div id="seeWrap" style="display:none">
       <p class="qq reveal2" id="seeLine"></p>
       <div class="center" style="min-height:64px;margin-top:10px"><button class="b go" id="toDraw" style="visibility:hidden;opacity:0;transition:opacity 1.2s">繼續</button></div>
     </div>
     <div id="drawWrap" style="display:none">
-      <p class="lead center" id="drawLead">在你們之間，<br>用手指畫一條線。</p>
-      <div id="lineWrap" style="display:none">
-        <div class="fld" style="margin-top:8px"><div class="ask">我的底線是——</div><textarea id="bottom" placeholder="寫下來……" style="min-height:90px"></textarea></div>
-        <div class="center mt"><button class="b go" id="ok3" style="display:none">繼續</button></div>
+      <p class="hint center" id="lineNo"></p>
+      <p class="lead center" id="drawLead"></p>
+      <div id="doWrap" style="display:none">
+        <div class="fld" style="margin-top:8px"><div class="ask">我要做到——</div><textarea id="todo" placeholder="寫下來……" style="min-height:90px"></textarea></div>
+        <div class="center mt"><button class="b go" id="ok3" style="display:none">下一條</button></div>
       </div>
+    </div>
+  </section>
+
+  <!-- 3b 整合 -->
+  <section class="stage" id="s6">
+    <div class="sumcard" id="sumCard"></div>
+    <div class="center mt"><button class="b ghost" id="dlOne">下載這一份（.md）</button></div>
+    <p class="lead center" style="margin-top:34px">還要處理下一個人嗎？</p>
+    <div class="center" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:6px">
+      <button class="b ghost" id="nextOne">再處理一個</button>
+      <button class="b go" id="endAll">可以結束了</button>
     </div>
   </section>
 
@@ -392,41 +408,65 @@ function people(){
   return out;
 }
 function chkWho(){ $('#ok1').disabled=!$('#whoIn').value.trim(); }
-$('#whos').addEventListener('click',function(e){ var b=e.target.closest('.wc'); if(!b) return; $('#whoIn').value=b.getAttribute('data-w'); $$('#whos .wc').forEach(function(x){x.classList.toggle('on',x===b);}); chkWho(); });
+$('#whos').addEventListener('click',function(e){ var b=e.target.closest('.wc'); if(!b||b.disabled) return; $('#whoIn').value=b.getAttribute('data-w'); $$('#whos .wc').forEach(function(x){x.classList.toggle('on',x===b);}); chkWho(); });
 $('#whoIn').addEventListener('input',function(){ $$('#whos .wc').forEach(function(x){x.classList.remove('on');}); chkWho(); });
 
 // ================= 兩個圓 =================
-var FAR=92, STEP=10, SEP=84;   // 圓心離中線的距離
-function place(d){ $('#cMe').setAttribute('transform','translate('+(170-d)+',0)'); $('#cHim').setAttribute('transform','translate('+(170+d)+',0)'); }
+var SIGNS=[['矛盾的心態','跟他相處，常常不知道怎麼做才好。'],['抗拒親密','有時候，很想離他遠一點。'],['競爭與偏愛','我們常拌嘴，計較彼此。'],['強烈的對比反應','一下子很愛他，一下子又很討厭他。'],['背負對方的情緒','他難過，我也跟著難過；他開心，我也跟著開心。'],['失去自我','在這段關係裡，常常覺得被困住。']];
+var FAR=92, NEAR=26, SEP=84, LIMIT=5.5;
+var DONE=[], P=null, cur=0, dNow=FAR;
+function place(d){ dNow=d; $('#cMe').setAttribute('transform','translate('+(170-d)+',0)'); $('#cHim').setAttribute('transform','translate('+(170+d)+',0)'); }
 function short(w){ return w.length>4 ? w.slice(0,4)+'…' : w; }
+function vals(){ return $$('#signs input').map(function(x){ return parseFloat(x.value); }); }
+function closeness(){ var v=vals(), t=0; v.forEach(function(x){t+=x;}); return (t/v.length-1)/9; }
+function drawSigns(){
+  $('#signs').innerHTML=SIGNS.map(function(g,i){ return '<div class="sg"><div class="st">'+g[1]+'</div><div class="sr"><input type="range" min="1" max="10" step="0.5" value="1" data-i="'+i+'"><b class="sv">1</b></div></div>'; }).join('');
+}
+$('#signs').addEventListener('input',function(e){
+  var r=e.target; if(r.type!=='range') return;
+  var v=parseFloat(r.value); r.nextElementSibling.textContent=(v%1?v.toFixed(1):v);
+  r.closest('.sg').classList.toggle('hot',v>LIMIT);
+  place(FAR-closeness()*(FAR-NEAR));
+});
 $('#ok1').addEventListener('click',function(){
-  D.who=$('#whoIn').value.trim(); fill('cWho',D.who); fill('cWhoT',short(D.who));
-  $('#pair').classList.remove('apart'); place(FAR);
+  var w=$('#whoIn').value.trim();
+  P={who:w, rates:[], lines:[]}; fill('cWho',w); fill('cWhoT',short(w));
+  drawSigns(); $('#lines').innerHTML=''; $('#pair').classList.remove('apart'); place(FAR);
+  $('#rateWrap').style.display='block'; $('#seeWrap').style.display='none'; $('#drawWrap').style.display='none';
+  $('#seeLine').classList.remove('on'); $('#toDraw').style.visibility='hidden'; $('#toDraw').style.opacity='0';
   show('s3');
 });
-$('#signs').addEventListener('change',function(){
-  var n=$$('#signs input:checked').length;
-  place(FAR-n*STEP*1.45);
-  $$('#signs .sg').forEach(function(l){ l.classList.toggle('on',l.querySelector('input').checked); });
-});
 $('#ok2').addEventListener('click',function(){
-  D.signs=$$('#signs input:checked').map(function(x){ return x.value+'：'+x.nextElementSibling.textContent; });
-  var n=D.signs.length;
-  $('#checkWrap').style.display='none'; $('#seeWrap').style.display='block';
-  $('#seeLine').innerHTML = n>=4 ? '你們，<br>黏得很緊。' : n>=1 ? '你們，<br>黏在一起了。' : '你們之間，<br>好像還有一點空隙。';
+  var v=vals(); P.rates=SIGNS.map(function(g,i){ return {k:g[0],t:g[1],v:v[i]}; });
+  P.todo=P.rates.filter(function(r){ return r.v>LIMIT; });
+  var n=P.todo.length, c=closeness();
+  $('#rateWrap').style.display='none'; $('#seeWrap').style.display='block';
+  $('#seeLine').innerHTML = n===0 ? '你們之間，<br>還有空隙。' : c>0.6 ? '你們，<br>黏得很緊。' : '你們，<br>黏在一起了。';
+  $('#toDraw').textContent = n===0 ? '繼續' : '劃線';
   setTimeout(function(){ $('#seeLine').classList.add('on'); },600);
   setTimeout(function(){ shown($('#toDraw')); },2600);
   window.scrollTo({top:0,behavior:'smooth'});
 });
-$('#toDraw').addEventListener('click',function(){ $('#seeWrap').style.display='none'; $('#drawWrap').style.display='block'; penOn(); });
+$('#toDraw').addEventListener('click',function(){
+  if(!P.todo.length){ toSum(); return; }
+  P.d0=dNow; cur=0; $('#seeWrap').style.display='none'; $('#drawWrap').style.display='block'; nextLine();
+});
+function nextLine(){
+  var t=P.todo[cur], k=P.todo.length;
+  $('#lineNo').textContent='第 '+(cur+1)+' 條線，共 '+k+' 條';
+  $('#drawLead').innerHTML='「'+t.t+'」<br><span class="sm">在你們之間，用手指畫一條線。</span>';
+  $('#doWrap').style.display='none'; $('#todo').value=''; $('#ok3').style.display='none';
+  $('#ok3').textContent = cur+1<k ? '下一條' : '完成';
+  penOn();
+}
 
 // ---- 用手指畫一條線 ----
-var cv=$('#pen'), ctx=null, pts=[], drawing=false, done=false;
+var cv=$('#pen'), ctx=null, pts=[], drawing=false, done=true;
 function penOn(){
   var r=cv.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
-  cv.width=r.width*dpr; cv.height=r.height*dpr; ctx=cv.getContext('2d'); ctx.scale(dpr,dpr);
+  cv.width=r.width*dpr; cv.height=r.height*dpr; ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#D9A441'; ctx.lineWidth=5;
-  cv.classList.add('on'); done=false;
+  cv.classList.remove('fade'); cv.classList.add('on'); done=false;
 }
 function xy(e){ var r=cv.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; }
 cv.addEventListener('pointerdown',function(e){ if(done||!ctx) return; e.preventDefault(); drawing=true; pts=[xy(e)]; cv.setPointerCapture(e.pointerId); ctx.clearRect(0,0,cv.width,cv.height); });
@@ -435,23 +475,72 @@ function penUp(){
   if(!drawing) return; drawing=false;
   var r=cv.getBoundingClientRect(), ys=pts.map(function(p){return p[1];}), span=(Math.max.apply(null,ys)-Math.min.apply(null,ys))/r.height;
   var len=0; for(var i=1;i<pts.length;i++){ len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]); }
-  if(span<0.35||len<60){ setTimeout(function(){ ctx.clearRect(0,0,cv.width,cv.height); },500); $('#drawLead').innerHTML='再畫一次，<br>從上到下，畫長一點。'; return; }
-  done=true; split();
+  if(span<0.35||len<60){ setTimeout(function(){ ctx.clearRect(0,0,cv.width,cv.height); },500); $('#drawLead').querySelector('.sm').textContent='再畫一次，從上到下，畫長一點。'; return; }
+  done=true; cv.classList.remove('on'); split();
 }
 cv.addEventListener('pointerup',penUp); cv.addEventListener('pointercancel',penUp);
 function split(){
+  var k=P.todo.length, end=SEP+(k-1)*6;
   cv.classList.add('fade');
-  $('#pair').classList.add('apart'); place(SEP);
-  $('#drawLead').innerHTML='一條線。';
-  setTimeout(function(){ $('#lineWrap').style.display='block'; $('#bottom').focus(); },1800);
+  var x=170+(cur-(k-1)/2)*12;
+  var ln=document.createElementNS('http://www.w3.org/2000/svg','line');
+  ln.setAttribute('x1',x); ln.setAttribute('x2',x); ln.setAttribute('y1',14); ln.setAttribute('y2',186); ln.setAttribute('class','bl');
+  $('#lines').appendChild(ln); requestAnimationFrame(function(){ requestAnimationFrame(function(){ ln.classList.add('on'); }); });
+  $('#pair').classList.add('apart'); place(P.d0+(end-P.d0)*(cur+1)/k);
+  setTimeout(function(){ $('#doWrap').style.display='block'; $('#todo').focus(); },1500);
 }
-$('#bottom').addEventListener('input',function(){ $('#ok3').style.display=this.value.trim()?'inline-block':'none'; });
-$('#ok3').addEventListener('click',function(){ D.bottom=$('#bottom').value.trim(); show('s4'); chkSend(); setTimeout(function(){$('#feel').focus();},400); });
+$('#todo').addEventListener('input',function(){ $('#ok3').style.display=this.value.trim()?'inline-block':'none'; });
+$('#ok3').addEventListener('click',function(){
+  var t=P.todo[cur]; P.lines.push({k:t.k,t:t.t,v:t.v,todo:$('#todo').value.trim()});
+  cur++; if(cur<P.todo.length) nextLine(); else toSum();
+});
+
+// ---- 整合 ----
+function fmtV(v){ return v%1?v.toFixed(1):String(v); }
+function pMd(p){
+  var L=['## 對象：'+p.who,''];
+  if(p.lines.length){ L.push('我要做到：',''); p.lines.forEach(function(l,i){ L.push((i+1)+'. '+l.todo+'　（'+l.k+' '+fmtV(l.v)+'）'); }); }
+  else L.push('我要做到：（這一次，不需要劃線）');
+  L.push(''); return L;
+}
+function toSum(){
+  DONE.push(P);
+  var h='<div class="kk">對 象</div><div class="sw">'+esc(P.who)+'</div><div class="kk" style="margin-top:22px">我 要 做 到</div>';
+  h+= P.lines.length ? '<ol class="todo">'+P.lines.map(function(l){ return '<li>'+esc(l.todo)+'</li>'; }).join('')+'</ol>' : '<div class="none">這一次，不需要劃線。</div>';
+  $('#sumCard').innerHTML=h;
+  show('s6');
+}
+function today(){ function pad(n){return String(n).padStart(2,'0');} var d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function dl(name,lines){
+  var blob=new Blob([lines.join('\n')],{type:'text/markdown;charset=utf-8'});
+  var u=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=u; a.download=name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(u);},1500);
+}
+$('#dlOne').addEventListener('click',function(){
+  var p=DONE[DONE.length-1];
+  dl('練習愛自己_劃線_'+p.who+'_'+today().replace(/-/g,'')+'.md',['# 練習愛自己 · 第五堂 · 劃線','','> 日期：'+today(),''].concat(pMd(p)));
+});
+$('#nextOne').addEventListener('click',function(){
+  var used={}; DONE.forEach(function(p){ used[p.who]=1; });
+  $$('#whos .wc').forEach(function(b){ var u=used[b.getAttribute('data-w')]; b.disabled=!!u; b.classList.toggle('used',!!u); b.classList.remove('on'); });
+  $('#whoIn').value=''; chkWho();
+  $('#whoLead').innerHTML='下一個，<br>是誰？';
+  show('s2');
+});
+$('#endAll').addEventListener('click',function(){ show('s4'); chkSend(); setTimeout(function(){$('#feel').focus();},400); });
 
 // ---- 送出 ----
 function chkSend(){ var ok=$('#feel').value.trim()&&$('#nick').value.trim(); $('#send').style.display=ok?'inline-block':'none'; }
 $('#feel').addEventListener('input',chkSend); $('#nick').addEventListener('input',chkSend);
-function rows(){ return [['那個人',D.who],['黏連的跡象（勾了 '+D.signs.length+' 個）',D.signs.length?D.signs.join('\n'):'（都沒有勾）'],['我的底線',D.bottom],['感想',$('#feel').value.trim()]]; }
+function rows(){
+  var R=[];
+  DONE.forEach(function(p,i){
+    R.push(['對象 '+(i+1)+'：'+p.who+'（黏連的程度）', p.rates.map(function(r){ return r.k+' '+fmtV(r.v); }).join('\n')]);
+    R.push(['對象 '+(i+1)+'：'+p.who+'（我要做到）', p.lines.length ? p.lines.map(function(l,j){ return (j+1)+'. '+l.todo+'（'+l.k+'）'; }).join('\n') : '（這一次，不需要劃線）']);
+  });
+  R.push(['感想',$('#feel').value.trim()]); return R;
+}
 $('#send').addEventListener('click',function(){
   var btn=this,msg=$('#sendMsg'); msg.style.color=''; msg.textContent='送出中……'; btn.disabled=true;
   fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
@@ -463,16 +552,10 @@ $('#send').addEventListener('click',function(){
 // ---- 留念 ----
 $('#againBtn').addEventListener('click',function(){ location.reload(); });
 $('#dlBtn').addEventListener('click',function(){
-  function pad(n){return String(n).padStart(2,'0');}
-  var d=new Date(),st=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-  var L=['# 練習愛自己 · 第五堂 · 兩個圓','','> 日期：'+st,''];
-  rows().forEach(function(r){ L.push('## '+r[0],'',r[1],''); });
-  L.push('## 帶走一句','',$('#keepLine').textContent,'');
-  var blob=new Blob([L.join('\n')],{type:'text/markdown;charset=utf-8'});
-  var u=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=u; a.download='練習愛自己_兩個圓_'+st.replace(/-/g,'')+'.md';
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  setTimeout(function(){URL.revokeObjectURL(u);},1500);
+  var L=['# 練習愛自己 · 第五堂 · 劃線','','> 日期：'+today(),''];
+  DONE.forEach(function(p){ L=L.concat(pMd(p)); });
+  L.push('## 感想','',$('#feel').value.trim(),'','## 帶走一句','',$('#keepLine').textContent,'');
+  dl('練習愛自己_劃線_'+today().replace(/-/g,'')+'.md',L);
 });
 })();
 </script>
