@@ -504,6 +504,7 @@ function pMd(p){
 }
 function toSum(){
   DONE.push(P); keepArcs();
+  try{ var st=JSON.parse(localStorage.getItem('aixue_l5p1_v1')||'{}'); st.who=st.who||[]; st.who=st.who.filter(function(w){return w!==P.who;}); st.who.unshift(P.who); localStorage.setItem('aixue_l5p1_v1',JSON.stringify(st)); }catch(e){}
   var h='<div class="kk">對 象</div><div class="sw">'+esc(P.who)+'</div><div class="kk" style="margin-top:22px">我 要 做 到</div>';
   h+= P.lines.length ? '<ol class="todo">'+P.lines.map(function(l){ return '<li>'+esc(l.todo)+'</li>'; }).join('')+'</ol>' : '<div class="none">這一次，不需要劃線。</div>';
   $('#sumCard').innerHTML=h;
