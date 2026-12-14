@@ -229,6 +229,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .poss{display:flex;flex-direction:column;gap:8px}
 .ps{text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;font-family:var(--hand);font-size:16px;line-height:1.7;color:var(--ink);cursor:pointer;animation:psin .8s ease-out both}
 @keyframes psin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.whos .wc.used{opacity:.4;text-decoration:line-through}
 .ps.on{border-color:#D9A441;background:rgba(217,164,65,.12)}
 .skipb{background:none;border:none;color:var(--ink-soft);font-family:var(--sans);font-size:14px;letter-spacing:1px;padding:6px 10px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 </style>
@@ -296,7 +297,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     <div class="cardbox"><div class="qcard" id="card"><div class="cf front">？</div><div class="cf back" id="cardQ"></div></div></div>
     <div class="center"><button type="button" class="skipb" id="skip" style="visibility:hidden">這張不好回答，換一張 ↻</button></div>
     <div id="ansWrap" style="display:none">
-      <div class="fld" style="margin-top:6px"><div class="ask">這段關係，也可以是——</div><textarea id="ansIn" placeholder="寫下另一種可能……" style="min-height:80px"></textarea></div>
+      <div class="fld" style="margin-top:6px"><textarea id="ansIn" placeholder="寫下你的想法……" style="min-height:90px"></textarea></div>
       <div class="center mt"><button class="b go" id="ok3" style="display:none">寫好了</button></div>
     </div>
     <div id="moreWrap" style="display:none">
@@ -308,12 +309,18 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     </div>
   </section>
 
-  <!-- 5 鬆一口氣 -->
+  <!-- 5 換一個角度 -->
   <section class="stage" id="s5">
     <div class="olddef" id="oldDef"></div>
-    <div class="poss" id="poss"></div>
-    <p class="lead center" style="margin-top:28px">哪一個可能，<br>讓你鬆了一口氣？</p>
-    <div class="center mt"><button class="b go" id="ok4" disabled>就是這個</button></div>
+    <div class="fld"><div class="ask">如果不是「<span class="cRel"></span>」，換一個角度，你與<span class="cWho"></span>還可以是什麼關係？</div><textarea id="newRel" placeholder="寫下來……" style="min-height:80px"></textarea></div>
+    <div class="fld"><div class="ask">為什麼？你的看法是——</div><textarea id="why" placeholder="寫下來……" style="min-height:110px"></textarea></div>
+    <div id="nextWrap" style="display:none">
+      <p class="lead center" style="margin-top:26px">還要處理另一段關係嗎？</p>
+      <div class="center" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:6px">
+        <button class="b ghost" id="nextOne">再處理一段</button>
+        <button class="b go" id="endAll">可以結束了</button>
+      </div>
+    </div>
   </section>
 
   <!-- 6 感想 + 送出 -->
@@ -332,7 +339,6 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     <div class="keep">
       <div class="kk">帶 走 一 句</div>
       <div class="ans" id="keepLine">關係，<br>不只一種樣子。</div>
-      <div class="close" id="keepPick"></div>
     </div>
     <div class="center mt" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <button class="b ghost" id="dlBtn">下載這次的紀錄（.md）</button>
@@ -374,7 +380,7 @@ function fuse(sel,sec,done){ var line=$(sel); line.style.transition='none'; line
 function need(inp,btn){ var f=function(){ $(btn).disabled=!$(inp).value.trim(); }; $(inp).addEventListener('input',f); f(); }
 
 // ---- 靜心 ----
-var medSec=30, D={ans:[]};
+var medSec=30, D={ans:[]}, ROUNDS=[], medNext=null;
 function shown(b){ b.style.visibility='visible'; b.style.opacity='1'; }
 function esc(s){ return (s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
 $('#toMed').addEventListener('click',function(){ show('s1'); });
@@ -391,10 +397,15 @@ function afterMed(){
   show('s2');
 }
 $('#medStart').addEventListener('click',function(){
-  if(medSec<=0){ afterMed(); return; }
+  var go=medNext||afterMed;
+  if(medSec<=0){ go(); return; }
   $('#medSetup').style.display='none'; $('#medRun').style.display='block'; $('#medIntro').textContent='';
-  setTimeout(function(){ bowl(); $('#medSit').textContent='慢慢張開眼。'; setTimeout(afterMed,2200); }, medSec*1000);
+  setTimeout(function(){ bowl(); $('#medSit').textContent='慢慢張開眼。'; setTimeout(go,2200); }, medSec*1000);
 });
+function medAgain(intro,next){
+  medNext=next; $('#medSetup').style.display='block'; $('#medRun').style.display='none'; $('#medSit').textContent='閉上眼……';
+  $('#medIntro').innerHTML=intro; show('s1');
+}
 
 // ================= 那個人：先找練習一，再找「被踩線」紀錄 =================
 function people(){
@@ -508,26 +519,49 @@ function breakFrame(){
 $('#more').addEventListener('click',function(){ $('#moreLine').classList.remove('on'); drawCard(); });
 $('#enough').addEventListener('click',toPoss);
 
-// ================= 鬆一口氣 =================
+// ================= 換一個角度 =================
 function toPoss(){
-  $('#oldDef').textContent='我們是'+D.rel+'，'+D.def+'。';
-  $('#poss').innerHTML=D.ans.map(function(x,i){ return '<button type="button" class="ps" data-i="'+i+'" style="animation-delay:'+(0.3+i*0.25)+'s">'+esc(x.a)+'</button>'; }).join('');
-  $('#ok4').disabled=true; D.pick=-1;
-  show('s5');
+  medAgain('讓剛才寫下的那些可能，<br>在心裡停一會兒。',function(){
+    $('#oldDef').textContent='我們是'+D.rel+'，'+D.def+'。';
+    $('#newRel').value=''; $('#why').value=''; $('#nextWrap').style.display='none';
+    show('s5'); setTimeout(function(){ $('#newRel').focus(); },400);
+  });
 }
-$('#poss').addEventListener('click',function(e){ var b=e.target.closest('.ps'); if(!b) return; D.pick=+b.getAttribute('data-i'); $$('#poss .ps').forEach(function(x){x.classList.toggle('on',x===b);}); $('#ok4').disabled=false; });
-$('#ok4').addEventListener('click',function(){ show('s6'); chkSend(); setTimeout(function(){$('#feel').focus();},400); });
+function chkQ(){ $('#nextWrap').style.display=($('#newRel').value.trim()&&$('#why').value.trim())?'block':'none'; }
+$('#newRel').addEventListener('input',chkQ); $('#why').addEventListener('input',chkQ);
+function saveRound(){ D.newRel=$('#newRel').value.trim(); D.why=$('#why').value.trim(); ROUNDS.push(D); }
+$('#nextOne').addEventListener('click',function(){
+  saveRound();
+  var used={}; ROUNDS.forEach(function(r){ used[r.who]=1; });
+  D={ans:[]};
+  $$('#whos .wc').forEach(function(b){ var u=used[b.getAttribute('data-w')]; b.classList.toggle('used',!!u); b.classList.remove('on'); });
+  $('#whoIn').value=''; chk('#ok1','#whoIn'); $('#relIn').value=''; $('#defIn').value=''; $('#ok2').style.display='none'; $('#defWrap').style.display='none';
+  $('#whoLead').innerHTML='下一段關係，<br>是跟誰？';
+  show('s2');
+});
+$('#endAll').addEventListener('click',function(){ saveRound(); show('s6'); chkSend(); setTimeout(function(){$('#feel').focus();},400); });
 
 // ---- 送出 ----
 function chkSend(){ var ok=$('#feel').value.trim()&&$('#nick').value.trim(); $('#send').style.display=ok?'inline-block':'none'; }
 $('#feel').addEventListener('input',chkSend); $('#nick').addEventListener('input',chkSend);
-function rows(){ return [['那個人',D.who],['原來的定義','我們是'+D.rel+'，'+D.def+'。'],['另一種可能（'+D.ans.length+' 張）',D.ans.map(function(x,i){ return (i+1)+'. 〔'+x.q+'〕'+x.a; }).join('\n')],['讓我鬆了一口氣的',D.pick>=0?D.ans[D.pick].a:''],['跳過的提問（'+D.skipped.length+' 張）',D.skipped.join('\n')||'（沒有）'],['感想',$('#feel').value.trim()]]; }
+function rows(){
+  var R=[];
+  ROUNDS.forEach(function(r,i){
+    var h='關係 '+(i+1)+'：'+r.who+'（'+r.rel+'）';
+    R.push([h+' 原來的定義','我們是'+r.rel+'，'+r.def+'。']);
+    R.push([h+' 刺激卡（'+r.ans.length+' 張）',r.ans.map(function(x,j){ return (j+1)+'. 〔'+x.q+'〕'+x.a; }).join('\n')]);
+    if(r.skipped&&r.skipped.length) R.push([h+' 跳過的提問',r.skipped.join('\n')]);
+    R.push([h+' 換一個角度，還可以是',r.newRel]);
+    R.push([h+' 為什麼',r.why]);
+  });
+  R.push(['感想',$('#feel').value.trim()]); return R;
+}
 $('#send').addEventListener('click',function(){
   var btn=this,msg=$('#sendMsg'); msg.style.color=''; msg.textContent='送出中……'; btn.disabled=true;
   fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
     body:JSON.stringify({name:$('#nick').value.trim(),lesson:'第五堂 練習二',answers:rows().map(function(r){return {q:r[0],a:r[1]};})})})
     .then(function(r){return r.json();})
-    .then(function(res){ if(!res||!res.ok) throw new Error(); $('#keepPick').textContent='「'+D.ans[D.pick].a+'」'; show('s7'); })
+    .then(function(res){ if(!res||!res.ok) throw new Error(); show('s7'); })
     .catch(function(){ msg.style.color='#b4524a'; msg.textContent='送出沒成功，請再按一次。'; btn.disabled=false; });
 });
 // ---- 留念 ----
