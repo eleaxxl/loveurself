@@ -230,6 +230,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .ps{text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;font-family:var(--hand);font-size:16px;line-height:1.7;color:var(--ink);cursor:pointer;animation:psin .8s ease-out both}
 @keyframes psin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .ps.on{border-color:#D9A441;background:rgba(217,164,65,.12)}
+.skipb{background:none;border:none;color:var(--ink-soft);font-family:var(--sans);font-size:14px;letter-spacing:1px;padding:6px 10px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 </style>
 </head>
 <body>
@@ -293,6 +294,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     <div class="boxzone"><div class="kuang" id="frame"><div class="ftxt" id="ftxt"></div></div><div class="shards" id="shards"></div></div>
     <p class="hint center" id="cardNo" style="margin-top:18px"></p>
     <div class="cardbox"><div class="qcard" id="card"><div class="cf front">？</div><div class="cf back" id="cardQ"></div></div></div>
+    <div class="center"><button type="button" class="skipb" id="skip" style="visibility:hidden">這張不好回答，換一張 ↻</button></div>
     <div id="ansWrap" style="display:none">
       <div class="fld" style="margin-top:6px"><div class="ask">這段關係，也可以是——</div><textarea id="ansIn" placeholder="寫下另一種可能……" style="min-height:80px"></textarea></div>
       <div class="center mt"><button class="b go" id="ok3" style="display:none">寫好了</button></div>
@@ -436,18 +438,28 @@ var CARDS=[
  '一個五歲的孩子，會怎麼形容你們的關係？',
  '如果你們的角色對調呢？',
  '如果沒有人在看，你們會怎麼相處？',
- '一部讓人落淚的電影裡，這段關係會是什麼樣子？',
+ '如果把你們的故事拍成一部溫暖的電影，結局會是什麼？',
  '如果這個定義是別人塞給你的，你會想退貨嗎？想換成什麼？',
  '你見過跟你們完全不一樣、卻也很好的同一種關係嗎？它是什麼樣子？',
  '如果愛不需要證明，這段關係會長什麼樣子？',
- '如果你是你們兩個的好朋友，在旁邊看著，你會怎麼說這段關係？'
+ '如果你是你們兩個的好朋友，在旁邊看著，你會怎麼說這段關係？',
+ '如果你們是鄰居，這段關係會是什麼樣子？',
+ '如果你們之間不談責任，只談喜歡，會是什麼樣子？',
+ '你們在一起最輕鬆的那一刻，是什麼樣子？',
+ '如果他永遠不會改變，你還能怎麼跟他相處？',
+ '如果你不需要他的認可，這段關係會變成什麼？',
+ '你們可以各自有一些不讓對方知道的事嗎？那會是什麼樣子？',
+ '如果一年只見一次面，你們會怎麼過那一天？',
+ '如果你們的關係是一種天氣，你希望它是什麼天氣？',
+ '如果這段關係可以重新開始，你會怎麼開頭？',
+ '如果「夠好」的標準由你自己決定，這段關係怎樣就算夠好了？'
 ];
 var MIN=5, MAX=10, deck=[], cur='';
 function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 $('#ok2').addEventListener('click',function(){
   D.def=$('#defIn').value.trim().replace(/[。．.]$/,'');
   $('#ftxt').textContent='我們是'+D.rel+'，'+D.def+'。';
-  deck=shuffle(CARDS); D.ans=[];
+  deck=shuffle(CARDS); D.ans=[]; D.skip=[]; D.skipped=[];
   $('#frame').className='kuang'; $('#frame').style.cssText=''; $('#shards').innerHTML='';
   show('s4'); setTimeout(drawCard,700);
 });
@@ -462,19 +474,25 @@ function drawCard(){
   cur=deck.shift();
   $('#cardNo').textContent='第 '+(D.ans.length+1)+' 張'+(D.ans.length<MIN?'（至少 '+MIN+' 張）':'');
   $('#card').classList.remove('flip'); $('#cardQ').textContent=cur;
-  $('#ansWrap').style.display='none'; $('#moreWrap').style.display='none'; $('#ansIn').value=''; $('#ok3').style.display='none';
+  $('#ansWrap').style.display='none'; $('#moreWrap').style.display='none'; $('#ansIn').value=''; $('#ok3').style.display='none'; $('#skip').style.visibility='hidden';
   setTimeout(function(){ $('#card').classList.add('flip'); },350);
-  setTimeout(function(){ $('#ansWrap').style.display='block'; $('#ansIn').focus(); },1300);
+  setTimeout(function(){ $('#ansWrap').style.display='block'; $('#skip').style.visibility='visible'; $('#ansIn').focus(); },1300);
 }
+$('#skip').addEventListener('click',function(){
+  D.skip.push(cur); D.skipped.push(cur);
+  if(!deck.length){ deck=shuffle(D.skip); D.skip=[]; }
+  $('#skip').style.visibility='hidden';
+  drawCard();
+});
 $('#ansIn').addEventListener('input',function(){ $('#ok3').style.display=this.value.trim()?'inline-block':'none'; });
 $('#ok3').addEventListener('click',function(){
   D.ans.push({q:cur,a:$('#ansIn').value.trim()});
-  $('#ansWrap').style.display='none';
+  $('#ansWrap').style.display='none'; $('#skip').style.visibility='hidden';
   var n=D.ans.length;
   if(n<MIN){ grow(); setTimeout(drawCard,900); return; }
   if(n===MIN){ breakFrame(); }
   else grow();
-  if(n>=MAX){ setTimeout(toPoss,1600); return; }
+  if(n>=MAX||!deck.length){ setTimeout(toPoss,1600); return; }
   $('#moreLine').innerHTML = n===MIN ? '框框，破了。<br><span class="sm">還想再抽一張嗎？</span>' : '已經 '+n+' 張了。<br><span class="sm">還想再抽一張嗎？</span>';
   setTimeout(function(){ $('#moreWrap').style.display='block'; $('#moreLine').classList.add('on'); }, n===MIN?2000:700);
 });
@@ -503,7 +521,7 @@ $('#ok4').addEventListener('click',function(){ show('s6'); chkSend(); setTimeout
 // ---- 送出 ----
 function chkSend(){ var ok=$('#feel').value.trim()&&$('#nick').value.trim(); $('#send').style.display=ok?'inline-block':'none'; }
 $('#feel').addEventListener('input',chkSend); $('#nick').addEventListener('input',chkSend);
-function rows(){ return [['那個人',D.who],['原來的定義','我們是'+D.rel+'，'+D.def+'。'],['另一種可能（'+D.ans.length+' 張）',D.ans.map(function(x,i){ return (i+1)+'. 〔'+x.q+'〕'+x.a; }).join('\n')],['讓我鬆了一口氣的',D.pick>=0?D.ans[D.pick].a:''],['感想',$('#feel').value.trim()]]; }
+function rows(){ return [['那個人',D.who],['原來的定義','我們是'+D.rel+'，'+D.def+'。'],['另一種可能（'+D.ans.length+' 張）',D.ans.map(function(x,i){ return (i+1)+'. 〔'+x.q+'〕'+x.a; }).join('\n')],['讓我鬆了一口氣的',D.pick>=0?D.ans[D.pick].a:''],['跳過的提問（'+D.skipped.length+' 張）',D.skipped.join('\n')||'（沒有）'],['感想',$('#feel').value.trim()]]; }
 $('#send').addEventListener('click',function(){
   var btn=this,msg=$('#sendMsg'); msg.style.color=''; msg.textContent='送出中……'; btn.disabled=true;
   fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
