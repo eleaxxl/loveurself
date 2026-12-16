@@ -4,6 +4,7 @@
 <style>
 body{margin:0;background:#EDF1EF;font-family:'Noto Sans TC',-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;color:#22303A}
 .wrap{max-width:860px;margin:0 auto;padding:48px 22px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
 h1{font-size:28px;letter-spacing:6px;color:#22555A;margin:0 0 6px}
 .sub{color:#5B6A72;font-size:14px;margin-bottom:30px}
 h2{font-size:14px;letter-spacing:6px;color:#2F6F73;margin:28px 0 10px}
@@ -12,8 +13,18 @@ a.card:hover{border-color:#2F6F73}
 .t{font-size:18px;letter-spacing:2px}.go{color:#2F6F73;font-size:14px}
 .keys{margin-top:40px;font-size:13px;color:#5B6A72;line-height:2}
 kbd{background:#fff;border:1px solid #c9d3d0;border-radius:4px;padding:1px 6px;font-size:12px}
+button{padding:9px 18px;border-radius:20px;border:1px solid #2f6f73;background:#fff;color:#2f6f73;font-size:15px;cursor:pointer;font-family:inherit}
+button.pri{background:#2f6f73;color:#fff}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center}
+.dlg .box{background:#fbfcfb;border-radius:16px;padding:24px;width:min(440px,92vw);font-size:15px;line-height:1.7}
+.dlg h3{margin:0 0 8px}
+.dlg input,.dlg select{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #c9d3d0;border-radius:8px;font-size:15px;margin:4px 0 12px;font-family:inherit}
+.dlg .row{display:flex;gap:10px;justify-content:flex-end}
+.err{color:#b4524a;font-size:14px;min-height:1.4em}
+.hint{font-size:13px;color:#5B6A72}
 </style></head><body><div class="wrap">
-<h1>簡報書架</h1><div class="sub">點一份簡報開始播放。播放時按 E（或右下角「編輯」）輸入密碼，就能修改。</div>
+<div class="top"><div><h1>簡報書架</h1><div class="sub">點一份簡報開始播放。播放時按 E（或右下角「編輯」）輸入密碼，就能修改。</div></div>
+<button class="pri" id="newBtn">＋ 新簡報</button></div>
 <div id="list"></div>
 <div class="keys">
 播放快捷鍵：<kbd>→</kbd> <kbd>空白</kbd> <kbd>PageDown</kbd> 下一頁　<kbd>←</kbd> <kbd>PageUp</kbd> 上一頁　<kbd>Home</kbd> <kbd>End</kbd> 第一頁／最後一頁<br>
@@ -21,9 +32,67 @@ kbd{background:#fff;border:1px solid #c9d3d0;border-radius:4px;padding:1px 6px;f
 編輯：點一下選取，雙擊改字，拖藍色 ✥ 移動，拖右下角藍色方塊調大小，雙擊圖片換圖，<kbd>Ctrl</kbd>+<kbd>Z</kbd> 復原，<kbd>Ctrl</kbd>+<kbd>S</kbd> 儲存
 </div>
 </div>
+
+<div class="dlg" id="dNew"><div class="box">
+  <h3>新增一份簡報</h3>
+  <div class="hint">新簡報會沿用「練習愛自己」的版面和字型，先有一頁封面，打開後按「編輯」就能加頁。</div>
+  <label>簡報名稱</label><input id="nTitle" placeholder="例如：練習愛自己 5 界線">
+  <label>放在哪一區</label><input id="nGroup" list="groups" placeholder="例如：練習愛自己"><datalist id="groups"></datalist>
+  <div id="pwWrap"><label>編輯密碼</label><input type="password" id="nPw"></div>
+  <div class="err" id="nErr"></div>
+  <div class="row"><button id="nCancel">取消</button><button class="pri" id="nOk">建立</button></div>
+</div></div>
+
 <script>
-fetch('decks.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(L){
-  var g={}, order=[]; L.forEach(function(d){ var k=d.group||'其他'; if(!g[k]){ g[k]=[]; order.push(k); } g[k].push(d); });
-  document.getElementById('list').innerHTML=order.map(function(k){ return '<h2>'+k+'</h2>'+g[k].map(function(d){ return '<a class="card" href="deck.html?d='+encodeURIComponent(d.id)+'"><span class="t">'+d.title+'</span><span class="go">播放 →</span></a>'; }).join(''); }).join('');
-});
+var OWNER='eleaxxl', REPO='loveurself', BRANCH='main', ROOT='slides/', LIST=[], TOKEN=null;
+function $(s){ return document.querySelector(s); }
+function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function b64(u8){ var s='',ch=0x8000; for(var i=0;i<u8.length;i+=ch) s+=String.fromCharCode.apply(null,u8.subarray(i,i+ch)); return btoa(s); }
+function ub64(s){ var b=atob(s),u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
+function utf8b64(str){ return b64(new TextEncoder().encode(str)); }
+function draw(){
+  var g={}, order=[]; LIST.forEach(function(d){ var k=d.group||'其他'; if(!g[k]){ g[k]=[]; order.push(k); } g[k].push(d); });
+  $('#list').innerHTML=order.map(function(k){ return '<h2>'+esc(k)+'</h2>'+g[k].map(function(d){ return '<a class="card" href="deck.html?d='+encodeURIComponent(d.id)+'"><span class="t">'+esc(d.title)+'</span><span class="go">播放 →</span></a>'; }).join(''); }).join('');
+  $('#groups').innerHTML=order.map(function(k){ return '<option value="'+esc(k)+'">'; }).join('');
+}
+fetch('decks.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(L){ LIST=L; draw(); });
+
+try{ TOKEN=localStorage.getItem('slides_tok')||sessionStorage.getItem('slides_tok'); }catch(e){}
+$('#newBtn').onclick=function(){ $('#pwWrap').style.display=TOKEN?'none':'block'; $('#nErr').textContent=''; $('#dNew').style.display='flex'; $('#nTitle').focus(); };
+$('#nCancel').onclick=function(){ $('#dNew').style.display='none'; };
+function kdf(pw,salt){ return crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']).then(function(k){ return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:250000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']); }); }
+function unlock(){
+  if(TOKEN) return Promise.resolve();
+  var pw=$('#nPw').value; if(!pw) return Promise.reject(new Error('請輸入編輯密碼。'));
+  return fetch('auth.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('還沒設定編輯密碼，請先打開任一份簡報按「編輯」設定。'); return r.json(); })
+    .then(function(a){ return kdf(pw,ub64(a.salt)).then(function(k){ return crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(a.iv)},k,ub64(a.ct)); }); })
+    .then(function(buf){ TOKEN=new TextDecoder().decode(buf); try{ sessionStorage.setItem('slides_tok',TOKEN); }catch(e){} }, function(e){ if(e&&e.message) throw e; throw new Error('密碼不對。'); });
+}
+function gh(method,path,body){
+  return fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+path,{method:method,headers:{Authorization:'Bearer '+TOKEN,'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})
+    .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.message||('HTTP '+r.status)); return j; }); });
+}
+function commit(files,msg){
+  var head;
+  return gh('GET','/git/ref/heads/'+BRANCH).then(function(r){ head=r.object.sha; return gh('GET','/git/commits/'+head); })
+  .then(function(c){ return Promise.all(files.map(function(f){ return gh('POST','/git/blobs',{content:f.content,encoding:'base64'}).then(function(b){ return {path:f.path,mode:'100644',type:'blob',sha:b.sha}; }); }))
+    .then(function(tree){ return gh('POST','/git/trees',{base_tree:c.tree.sha,tree:tree}); }); })
+  .then(function(t){ return gh('POST','/git/commits',{message:msg,tree:t.sha,parents:[head]}); })
+  .then(function(c){ return gh('PATCH','/git/refs/heads/'+BRANCH,{sha:c.sha}); });
+}
+$('#nOk').onclick=function(){
+  var title=$('#nTitle').value.trim(), group=$('#nGroup').value.trim()||'其他', er=$('#nErr');
+  if(!title){ er.textContent='請寫簡報名稱。'; return; }
+  er.textContent='建立中……';
+  var id='d'+Date.now().toString(36);
+  var tpl=LIST[0]?LIST[0].id:'l4';
+  unlock().then(function(){ return fetch('decks/'+tpl+'/deck.json?t='+Date.now()).then(function(r){ return r.json(); }); })
+  .then(function(src){
+    var parts=title.split(/\s+/), big=parts.length>1?parts.slice(0,-1).join(' '):title, small=parts.length>1?parts[parts.length-1]:'';
+    var deck={title:title,faces:src.faces,css:src.css,slides:[{id:'cover',html:'<section id="cover" class="dark">\n<h1 class="cover-title rise">'+esc(big)+'</h1>\n'+(small?'<p class="cover-no rise2">'+esc(small)+'</p>\n':'')+'<hr class="cover-rule">\n</section>'}]};
+    var list=LIST.concat([{id:id,title:title,group:group}]);
+    return commit([{path:ROOT+'decks/'+id+'/deck.json',content:utf8b64(JSON.stringify(deck,null,1))},{path:ROOT+'decks.json',content:utf8b64(JSON.stringify(list,null,1))}],'新增簡報「'+title+'」')
+      .then(function(){ LIST=list; draw(); er.textContent='建立好了！大約一分鐘後網站更新，就能打開。'; setTimeout(function(){ location.href='deck.html?d='+id; },60000); });
+  }).catch(function(e){ er.textContent=(e&&e.message)||'沒有成功，請再試一次。'; });
+};
 </script></body></html>

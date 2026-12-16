@@ -139,6 +139,7 @@ body.penOn #penBar,body.typeOn #penBar{display:flex}
   <button id="cType" title="打字 T">打字</button>
   <button id="cFs" title="全螢幕 F">全螢幕</button>
   <button id="cEdit" title="編輯 E">編輯</button>
+  <button id="cShelf" title="回到簡報書架">書架</button>
 </div>
 <div id="penBar">
   <button data-w="6">細</button><button data-w="14" class="on">中</button><button data-w="30">粗</button>
@@ -295,7 +296,7 @@ var ctlT=null; function showCtl(){ if(mode!=='play') return; var c=$('#ctl'); c.
 $('#cPrev').onclick=prev; $('#cNext').onclick=next; $('#cOv').onclick=function(){ $('#ov').style.display==='block'?closeOv():openOv(); };
 $('#cLaser').onclick=function(){ setLaser(!laserOn); }; $('#cPen').onclick=function(){ eraser=false; setPen(!penOn); };
 $('#cType').onclick=function(){ setType(!typeOn); };
-$('#cFs').onclick=toggleFs; $('#cEdit').onclick=askEdit;
+$('#cFs').onclick=toggleFs; $('#cShelf').onclick=function(){ location.href='./'; }; $('#cEdit').onclick=askEdit;
 function toggleFs(){ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function(){}); }
 $('#viewport').addEventListener('click',function(e){ if(mode!=='play'||penOn||typeOn) return; if(e.clientX<innerWidth*0.25) prev(); else next(); });
 var tx=null; $('#viewport').addEventListener('touchstart',function(e){ tx=e.touches[0].clientX; },{passive:true});
