@@ -2,7 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>簡報</title>
 <style id="sysCss">
 *{box-sizing:border-box}
@@ -11,7 +12,9 @@ html,body{margin:0;height:100%;background:#0d1114;overflow:hidden;font-family:'N
 #side{display:none;width:220px;background:#1b2226;color:#cfd8dc;flex-direction:column;border-right:1px solid #2b353a}
 #mainCol{flex:1;display:flex;flex-direction:column;min-width:0}
 #bar{display:none;min-height:52px;background:#1b2226;border-bottom:1px solid #2b353a;align-items:center;gap:4px;padding:6px 10px;color:#cfd8dc;flex-wrap:wrap}
-#viewport{flex:1;position:relative;overflow:hidden}
+#viewport{flex:1;position:relative;overflow:hidden;touch-action:none}
+body:not(.editing){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#pen,#tlayer,#ctl,#penBar{touch-action:none}
 #stageWrap{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
 #stage{position:absolute;inset:0;overflow:hidden;background:#000}
 #stage>section,.thumb>section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden}
@@ -267,15 +270,19 @@ function stPt(e){ var r=$('#stage').getBoundingClientRect(); return [(e.clientX-
 function clearPen(){ pctx.clearRect(0,0,1920,1080); $('#tlayer').innerHTML=''; drew=false; if(shownId) delete annos[shownId]; }
 function saveAnno(){ if(!shownId) return; var t=$('#tlayer').innerHTML; if(drew||t){ annos[shownId]={img:drew?$('#pen').toDataURL():null,txt:t}; } else delete annos[shownId]; }
 function loadAnno(id){ pctx.clearRect(0,0,1920,1080); $('#tlayer').innerHTML=''; drew=false; shownId=id; var a=annos[id]; if(!a) return; $('#tlayer').innerHTML=a.txt||''; if(a.img){ var im=new Image(); im.onload=function(){ pctx.drawImage(im,0,0); }; im.src=a.img; drew=true; } }
-document.addEventListener('mousemove',function(e){ if(laserOn){ var l=$('#laser'); l.style.left=e.clientX+'px'; l.style.top=e.clientY+'px'; } showCtl(); });
-$('#pen').addEventListener('pointerdown',function(e){ drawing=true; last=stPt(e); this.setPointerCapture(e.pointerId); dot(last); });
+var lastPT='mouse', penSeen=false;
+function moveLaser(e){ if(laserOn){ var l=$('#laser'); l.style.left=e.clientX+'px'; l.style.top=e.clientY+'px'; } }
+document.addEventListener('pointermove',function(e){ lastPT=e.pointerType||'mouse'; if(e.pointerType==='pen') penSeen=true; moveLaser(e); showCtl(); });
+document.addEventListener('pointerdown',function(e){ lastPT=e.pointerType||'mouse'; if(e.pointerType==='pen') penSeen=true; moveLaser(e); showCtl(); },true);
+function palm(e){ return penSeen && e.pointerType==='touch'; } // 用過繪圖筆之後，手掌碰到螢幕不算
+$('#pen').addEventListener('pointerdown',function(e){ if(palm(e)) return; e.preventDefault(); drawing=true; last=stPt(e); this.setPointerCapture(e.pointerId); dot(last); });
 function seg(a,b){ pctx.globalCompositeOperation=eraser?'destination-out':'source-over'; pctx.strokeStyle=penC; pctx.lineWidth=eraser?penW*3:penW; pctx.beginPath(); pctx.moveTo(a[0],a[1]); pctx.lineTo(b[0],b[1]); pctx.stroke(); drew=true; }
 function dot(p){ seg(p,[p[0]+0.1,p[1]]); }
-$('#pen').addEventListener('pointermove',function(e){ if(!drawing) return; var p=stPt(e); seg(last,p); last=p; });
+$('#pen').addEventListener('pointermove',function(e){ if(!drawing||palm(e)) return; var p=stPt(e); seg(last,p); last=p; });
 window.addEventListener('pointerup',function(){ drawing=false; });
 // 打字：點一下畫面，就在那裡打字
 $('#tlayer').addEventListener('pointerdown',function(e){
-  if(!typeOn) return; if(e.target.classList.contains('tnote')) return;
+  if(!typeOn||palm(e)) return; if(e.target.classList.contains('tnote')) return;
   e.preventDefault(); var p=stPt(e), fs={6:40,14:64,30:96}[penW]||64;
   var n=document.createElement('div'); n.className='tnote'; n.contentEditable='true';
   n.style.left=Math.round(p[0])+'px'; n.style.top=Math.round(p[1]-fs*0.7)+'px'; n.style.fontSize=fs+'px'; n.style.color=penC;
@@ -292,15 +299,22 @@ $('#pbClear').onclick=clearPen;
 $('#pbClose').onclick=function(){ setPen(false); setType(false); };
 
 // ---------- 控制列 ----------
-var ctlT=null; function showCtl(){ if(mode!=='play') return; var c=$('#ctl'); c.classList.add('show'); clearTimeout(ctlT); ctlT=setTimeout(function(){ c.classList.remove('show'); },2600); }
+var ctlT=null; function showCtl(){ if(mode!=='play') return; var c=$('#ctl'); c.classList.add('show'); clearTimeout(ctlT); if(lastPT!=='mouse') return; /* 平板上控制列一直顯示 */ ctlT=setTimeout(function(){ c.classList.remove('show'); },2600); }
 $('#cPrev').onclick=prev; $('#cNext').onclick=next; $('#cOv').onclick=function(){ $('#ov').style.display==='block'?closeOv():openOv(); };
 $('#cLaser').onclick=function(){ setLaser(!laserOn); }; $('#cPen').onclick=function(){ eraser=false; setPen(!penOn); };
 $('#cType').onclick=function(){ setType(!typeOn); };
 $('#cFs').onclick=toggleFs; $('#cShelf').onclick=function(){ location.href='./'; }; $('#cEdit').onclick=askEdit;
 function toggleFs(){ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function(){}); }
-$('#viewport').addEventListener('click',function(e){ if(mode!=='play'||penOn||typeOn) return; if(e.clientX<innerWidth*0.25) prev(); else next(); });
-var tx=null; $('#viewport').addEventListener('touchstart',function(e){ tx=e.touches[0].clientX; },{passive:true});
-$('#viewport').addEventListener('touchend',function(e){ if(tx===null||mode!=='play') return; var dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50){ dx<0?next():prev(); } tx=null; });
+// 點一下翻頁、左右滑動翻頁（滑鼠、手指、繪圖筆都適用）；開著光筆、螢光筆、打字時不翻頁
+var tap=null;
+$('#viewport').addEventListener('pointerdown',function(e){ if(mode!=='play'||laserOn||penOn||typeOn||palm(e)) { tap=null; return; } tap={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId}; });
+$('#viewport').addEventListener('pointerup',function(e){
+  if(!tap||e.pointerId!==tap.id||mode!=='play'||laserOn||penOn||typeOn){ tap=null; return; }
+  var dx=e.clientX-tap.x, dy=e.clientY-tap.y, dt=Date.now()-tap.t; tap=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){ dx<0?next():prev(); return; }
+  if(Math.abs(dx)<12&&Math.abs(dy)<12&&dt<600){ if(e.clientX<innerWidth*0.25) prev(); else next(); }
+});
+$('#viewport').addEventListener('pointercancel',function(){ tap=null; });
 
 // ---------- 鍵盤 ----------
 var numBuf='', numT=null;
