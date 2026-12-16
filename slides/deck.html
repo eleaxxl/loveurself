@@ -237,7 +237,47 @@ function applyDeckStyle(){
   st.textContent=DECK.css||'';
   (DECK.faces||[]).forEach(function(f){ if(f.href && !document.querySelector('link[data-face="'+f.family+'"]')){ var l=document.createElement('link'); l.rel='stylesheet'; l.crossOrigin='anonymous'; l.href=f.href; l.setAttribute('data-face',f.family); document.head.appendChild(l); } });
   document.title=DECK.title||'簡報'; $('#ttl').textContent=DECK.title||'';
-  var sel=$('#fFam'); sel.innerHTML='<option value="">（字型）</option>'+(DECK.faces||[]).map(function(f){return '<option value="'+f.family+'">'+f.family+'</option>';}).join('')+'<option value="serif">襯線（系統）</option><option value="sans-serif">黑體（系統）</option>';
+  setupFonts();
+}
+
+// ===== 字型 =====
+var GF='https://fonts.googleapis.com/css2?family=';
+var FONTS=[
+  {g:'開源字型（任何裝置都看得到）'},
+  {label:'霞鶩文楷', stack:"'LXGW WenKai TC', serif", href:GF+'LXGW+WenKai+TC:wght@400;700&display=swap'},
+  {label:'思源黑體', stack:"'Noto Sans TC', sans-serif", href:GF+'Noto+Sans+TC:wght@400;500;700;900&display=swap'},
+  {label:'思源宋體', stack:"'Noto Serif TC', serif", href:GF+'Noto+Serif+TC:wght@400;600;900&display=swap'},
+  {label:'粉圓', stack:"'Huninn', sans-serif", href:GF+'Huninn&display=swap'},
+  {label:'芫荽', stack:"'Iansui', serif", href:GF+'Iansui&display=swap'},
+  {label:'滑油字', stack:"'WDXL Lubrifont TC', sans-serif", face:"@font-face{font-family:'WDXL Lubrifont TC';src:url('fonts/lubrifont.woff2') format('woff2');font-display:swap}"},
+  {g:'本機字型（只在已安裝的電腦上顯示，請用 Chrome）'},
+  {label:'娉婷 木蘭', stack:"'L-PingTing-Heavy', 'Noto Serif TC', serif", face:"@font-face{font-family:'L-PingTing-Heavy';src:local('ET Ping Ting-TC Heavy'),local('ETPingTing-TC-Heavy'),local('ET 娉婷-TC 木蘭')}"},
+  {label:'娉婷 飛燕', stack:"'L-PingTing-Light', 'Noto Serif TC', serif", face:"@font-face{font-family:'L-PingTing-Light';src:local('ET Ping Ting-TC Light'),local('ETPingTing-TC-Light'),local('ET 娉婷-TC 飛燕')}"},
+  {label:'兮宋', stack:"'L-OhSong', 'OhSong', '兮宋', 'Noto Serif TC', serif", face:"@font-face{font-family:'L-OhSong';src:local('OhSong 兮宋'),local('OhSong')}"},
+  {label:'豐宋體', stack:"'L-RichSong', '豐宋體', 'Noto Serif TC', serif", face:"@font-face{font-family:'L-RichSong';src:local('豐宋體'),local('RichSong')}"},
+  {label:'源雲明體', stack:"'L-GenWanMin', 'GenWanMin TW', '源雲明體 TW', 'Noto Serif TC', serif", face:"@font-face{font-family:'L-GenWanMin';font-weight:400;src:local('GenWanMin TW R'),local('GenWanMinTW-R'),local('源雲明體 TW R')}@font-face{font-family:'L-GenWanMin';font-weight:700;src:local('GenWanMin TW SB'),local('GenWanMinTW-SB'),local('源雲明體 TW SB')}"},
+  {label:'源泉圓體', stack:"'L-GenSenRounded', 'GenSenRounded TW', '源泉圓體 TW', 'Huninn', sans-serif", face:"@font-face{font-family:'L-GenSenRounded';font-weight:400;src:local('GenSenRounded TW R'),local('GenSenRoundedTW-R'),local('源泉圓體 TW R')}@font-face{font-family:'L-GenSenRounded';font-weight:700;src:local('GenSenRounded TW B'),local('GenSenRoundedTW-B'),local('源泉圓體 TW B')}"},
+  {g:'系統'},
+  {label:'襯線（系統）', stack:'serif'},
+  {label:'黑體（系統）', stack:'sans-serif'}
+];
+function setupFonts(){
+  var css='';
+  FONTS.forEach(function(f){
+    if(f.href && !document.querySelector('link[href="'+f.href+'"]')){ var l=document.createElement('link'); l.rel='stylesheet'; l.crossOrigin='anonymous'; l.href=f.href; document.head.appendChild(l); }
+    if(f.face) css+=f.face+'\n';
+  });
+  var st=$('#fontFaces'); if(!st){ st=document.createElement('style'); st.id='fontFaces'; document.head.appendChild(st); } st.textContent=css;
+  // 簡報自己帶的字型，若不在清單中也列出
+  var extra=(DECK.faces||[]).filter(function(df){ return !FONTS.some(function(f){ return f.stack && f.stack.indexOf("'"+df.family+"'")===0; }); });
+  var h='<option value="">（字型）</option>', grp=false;
+  FONTS.forEach(function(f,i){
+    if(f.g){ if(grp) h+='</optgroup>'; h+='<optgroup label="'+f.g+'">'; grp=true; }
+    else h+='<option value="'+i+'" style="font-family:'+f.stack.replace(/"/g,'&quot;')+'">'+f.label+'</option>';
+  });
+  if(grp) h+='</optgroup>';
+  if(extra.length) h+='<optgroup label="這份簡報的字型">'+extra.map(function(df){ return '<option value="x:'+df.family+'">'+df.family+'</option>'; }).join('')+'</optgroup>';
+  $('#fFam').innerHTML=h;
 }
 function fixSrc(root){ // 圖片相對路徑 → 加上簡報資料夾
   root.querySelectorAll('img[src]').forEach(function(im){ var s=im.getAttribute('src'); if(s && !/^(https?:|data:|blob:|\/)/.test(s)){ im.setAttribute('data-rel',s); im.src=(newFiles[s]&&newFiles[s].url)||(BASE+s); } });
@@ -687,7 +727,7 @@ $('#fDown').onclick=function(){ styleSel(function(el,cs){ el.style.fontSize=Math
 $('#fBold').onclick=function(){ styleSel(function(el,cs){ el.style.fontWeight=parseInt(cs.fontWeight,10)>=600?'400':'700'; }); syncBar(); };
 $('#fColor').addEventListener('input',function(){ if(!selEl) return; selEl.style.color=this.value; markDirty(); });
 $('#fColor').addEventListener('change',function(){ if(!selEl) return; snap(); selEl.style.color=this.value; commitDom(); renderSideSoon(); });
-$('#fFam').addEventListener('change',function(){ var v=this.value; if(!v) return; styleSel(function(el){ el.style.fontFamily=/serif$/.test(v)&&v.indexOf(' ')<0?v:"'"+v+"', serif"; }); this.value=''; });
+$('#fFam').addEventListener('change',function(){ var v=this.value; if(!v) return; var st=v.indexOf('x:')===0?"'"+v.slice(2)+"', serif":FONTS[+v].stack; styleSel(function(el){ el.style.fontFamily=st; }); this.value=''; });
 $('#aL').onclick=function(){ styleSel(function(el){ el.style.textAlign='left'; }); };
 $('#aC').onclick=function(){ styleSel(function(el){ el.style.textAlign='center'; }); };
 $('#aR').onclick=function(){ styleSel(function(el){ el.style.textAlign='right'; }); };
