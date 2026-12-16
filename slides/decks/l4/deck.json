@@ -1,0 +1,92 @@
+{
+ "title": "練習愛自己 4 外求",
+ "faces": [
+  {
+   "family": "LXGW WenKai TC",
+   "href": "https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap"
+  },
+  {
+   "family": "Noto Sans TC",
+   "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap"
+  }
+ ],
+ "css": ":root{\n  --bg:#EDF1EF; --paper:#FBFCFB; --ink:#22303A; --ink-soft:#5B6A72;\n  --teal:#2F6F73; --teal-deep:#22555A; --mid:#8DB8B6; --light:#D9A441; --line:#D3DDDA; --on-dark:#EDF1EF;\n}\nbody{ font-family:'Noto Sans TC', Arial, sans-serif; color:var(--ink); }\nsection h1, section h2, section h3, section p{ margin:0; }\n\nsection{\n  background:var(--bg); padding:128px;\n  display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;\n}\nsection.paper{ background:var(--paper); }\nsection.dark{ background:var(--teal-deep); }\nsection.mid{ background:var(--mid); }\n\n/* 字 */\n.eyebrow{ font-family:'Noto Sans TC', Arial, sans-serif; font-size:32px; font-weight:500; letter-spacing:16px; color:var(--teal); }\n.dark .eyebrow{ color:var(--light); }\n.word{ font-family:'LXGW WenKai TC', 'Noto Sans TC', serif; font-weight:700; color:var(--teal-deep); line-height:1.25; white-space:nowrap; }\n.dark .word{ color:var(--on-dark); }\n.xl{ font-size:360px; letter-spacing:24px; }\n.l{ font-size:240px; letter-spacing:12px; }\n.m{ font-size:150px; letter-spacing:6px; }\n.gold{ color:var(--light); }\n.sub{ font-size:32px; color:var(--ink-soft); letter-spacing:4px; }\n.dark .sub{ color:#BFD8D5; }\n\n/* 進場：慢慢浮現 */\n.rise{ animation:rise 1.1s ease-out both; }\n.rise2{ animation:rise 1.1s ease-out .5s both; }\n@keyframes rise{ from{ opacity:0; transform:translateY(24px); } to{ opacity:1; transform:translateY(0); } }\n\n/* 封面 */\n.cover-title{ font-family:'LXGW WenKai TC', 'Noto Sans TC', serif; font-size:160px; font-weight:700; color:var(--on-dark); letter-spacing:16px; white-space:nowrap; line-height:1.25; }\n.cover-no{ font-family:'LXGW WenKai TC', 'Noto Sans TC', serif; font-size:110px; font-weight:700; color:var(--light); letter-spacing:12px; white-space:nowrap; margin-top:24px; line-height:1.25; }\n.cover-rule{ width:120px; border-top:2px solid #BFD8D5; margin:48px 0 40px; }\n\n/* 溫度計 */\n.thermo-row{ display:flex; align-items:center; gap:120px; }\n.thermo-head{ font-family:'LXGW WenKai TC', 'Noto Sans TC', serif; font-size:120px; font-weight:700; color:var(--teal-deep); letter-spacing:10px; line-height:1.2; white-space:nowrap; }\n\n/* 工具：五步 */\n.tool-row{ display:flex; align-items:center; gap:90px; }\n.tool-left{ display:flex; flex-direction:column; align-items:flex-start; gap:28px; }\n.tool-head{ font-family:'LXGW WenKai TC', 'Noto Sans TC', serif; font-size:96px; font-weight:700; color:var(--on-dark); letter-spacing:8px; line-height:1.2; white-space:nowrap; }\n.tsteps{ display:flex; flex-direction:column; gap:26px; }\n.ts{ display:flex; align-items:center; gap:32px; }\n.ts .num{ box-sizing:border-box; width:72px; height:72px; border-radius:36px; background:#DCE4D6; display:flex; align-items:center; justify-content:center; font-family:'LXGW WenKai TC', 'Noto Sans TC', serif; font-size:36px; font-weight:700; color:var(--teal-deep); }\n.ts .say{ font-family:'LXGW WenKai TC', 'Noto Sans TC', serif; font-size:52px; color:var(--on-dark); letter-spacing:4px; line-height:1.3; white-space:nowrap; text-align:left; }\n.ts .say .add{ display:block; font-size:32px; color:var(--light); letter-spacing:3px; margin-top:6px; }\n.s1{ animation:rise .9s ease-out .1s both; }\n.s2{ animation:rise .9s ease-out .3s both; }\n.s3{ animation:rise .9s ease-out .5s both; }\n.s4{ animation:rise .9s ease-out .7s both; }\n.s5{ animation:rise .9s ease-out .9s both; }\n\n/* 歸屬與融合：對照 */\n.contrast{ display:flex; flex-direction:column; gap:22px; margin-top:72px; }\n.contrast p{ font-family:'LXGW WenKai TC', 'Noto Sans TC', serif; font-size:60px; letter-spacing:6px; line-height:1.3; white-space:nowrap; color:#BFD8D5; }\n.contrast .em{ color:var(--light); font-weight:700; }\n\n/* ===== 第三堂 ===== */\n.examples{ display:flex; gap:56px; margin-top:72px; }\n.examples p{ font-family:'LXGW WenKai TC', 'Noto Sans TC', serif; font-size:56px; letter-spacing:6px; color:var(--ink-soft); white-space:nowrap; }\n.examples .x1{ animation:rise .9s ease-out .6s both; } .examples .x2{ animation:rise .9s ease-out 1s both; } .examples .x3{ animation:rise .9s ease-out 1.4s both; }\nsection.photo{ padding:0; background:#0b0e14; position:relative; }\nsection.photo img.bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }\nsection.photo .shade{ position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(8,12,18,.78) 100%); }\nsection.photo .cap{ position:absolute; left:0; right:0; bottom:110px; text-align:center; font-family:'LXGW WenKai TC', 'Noto Sans TC', serif; font-weight:700; font-size:96px; letter-spacing:10px; color:#F4EFE2; white-space:nowrap; line-height:1.25; }\n.frame{ font-family:'LXGW WenKai TC', 'Noto Sans TC', serif; font-size:110px; font-weight:700; letter-spacing:6px; color:var(--teal-deep); white-space:nowrap; line-height:1.3; }\n.frame .blank{ display:inline-block; width:320px; border-bottom:6px solid var(--light); margin:0 18px; transform:translateY(-14px); }\n.chain{ display:flex; align-items:center; gap:56px; }\n.chain .w{ font-family:'LXGW WenKai TC', 'Noto Sans TC', serif; font-size:170px; font-weight:700; letter-spacing:8px; color:var(--on-dark); white-space:nowrap; line-height:1.2; }\n.chain .ar{ font-size:90px; color:#BFD8D5; }\n.chain .c1{ animation:rise .9s ease-out .2s both; } .chain .a1{ animation:rise .9s ease-out .9s both; } .chain .c2{ animation:rise .9s ease-out 1.3s both; } .chain .a2{ animation:rise .9s ease-out 2s both; } .chain .c3{ animation:rise .9s ease-out 2.4s both; color:var(--light); }\n.quote{ font-family:'LXGW WenKai TC', 'Noto Sans TC', serif; font-weight:700; font-size:92px; letter-spacing:6px; line-height:1.55; color:var(--on-dark); white-space:nowrap; }\n.paper .quote{ color:var(--teal-deep); }\n.quote .gold{ color:var(--light); }\n.tiny{ font-family:'LXGW WenKai TC', 'Noto Sans TC', serif; font-size:56px; letter-spacing:6px; color:var(--ink-soft); margin-top:64px; white-space:nowrap; }\n.ts .say{ font-size:46px; }\n.s6{ animation:rise .9s ease-out 1.1s both; }\n\n/* ===== 第四堂 ===== */\n.dark .tiny{ color:#BFD8D5; }\n.s6{ animation:rise .9s ease-out 1.1s both; }\n/* 小總結：相與性 */\n.xs{ display:flex; flex-direction:column; margin-top:56px; }\n.xs-row{ display:grid; grid-template-columns:200px 240px 110px 240px; align-items:center; padding:22px 0; border-top:2px solid var(--line); }\n.xs-row.head{ border-top:none; padding:0 0 14px; }\n.xs-row.head p{ font-family:'Noto Sans TC', Arial, sans-serif; font-size:28px; letter-spacing:8px; color:var(--ink-soft); }\n.xs-row .no{ font-family:'Noto Sans TC', Arial, sans-serif; font-size:30px; letter-spacing:6px; color:var(--ink-soft); text-align:left; }\n.xs-row .xiang{ font-family:'LXGW WenKai TC', 'Noto Sans TC', serif; font-size:72px; font-weight:700; letter-spacing:8px; color:var(--teal-deep); }\n.xs-row .ar{ font-size:52px; color:var(--mid); }\n.xs-row .xing{ font-family:'LXGW WenKai TC', 'Noto Sans TC', serif; font-size:72px; font-weight:700; letter-spacing:8px; color:var(--light); }\n.xs .r1{ animation:rise .9s ease-out .2s both; } .xs .r2{ animation:rise .9s ease-out .6s both; } .xs .r3{ animation:rise .9s ease-out 1s both; } .xs .r4{ animation:rise .9s ease-out 1.4s both; }\n/* 挫折 */\n.frus{ display:flex; flex-direction:column; gap:34px; margin-top:64px; }\n.frus p{ font-family:'LXGW WenKai TC', 'Noto Sans TC', serif; font-size:56px; letter-spacing:4px; color:var(--ink-soft); white-space:nowrap; text-align:left; line-height:1.3; }\n.frus .k{ display:inline-block; width:170px; font-weight:700; color:var(--teal-deep); }\n.frus .f1{ animation:rise .9s ease-out .3s both; } .frus .f2{ animation:rise .9s ease-out .8s both; } .frus .f3{ animation:rise .9s ease-out 1.3s both; }\n/* 三扇門 */\n.doors{ display:flex; gap:64px; margin-top:56px; }\n.door{ display:flex; flex-direction:column; align-items:center; gap:22px; }\n.door img{ width:480px; height:340px; object-fit:cover; border-radius:10px; }\n.door .dn{ font-family:'LXGW WenKai TC', 'Noto Sans TC', serif; font-size:44px; letter-spacing:4px; color:var(--ink-soft); white-space:nowrap; }\n.door .dh{ font-family:'LXGW WenKai TC', 'Noto Sans TC', serif; font-size:64px; font-weight:700; letter-spacing:8px; color:var(--light); }\n.doors .d1{ animation:rise .9s ease-out .2s both; } .doors .d2{ animation:rise .9s ease-out .7s both; } .doors .d3{ animation:rise .9s ease-out 1.2s both; }\n.h2t{ font-family:'LXGW WenKai TC', 'Noto Sans TC', serif; font-size:96px; font-weight:700; letter-spacing:10px; color:var(--teal-deep); white-space:nowrap; line-height:1.2; }\n",
+ "slides": [
+  {
+   "id": "cover",
+   "html": "<section id=\"cover\" class=\"dark\" data-transition=\"fade\">\n<h1 class=\"cover-title rise\">練習愛自己</h1>\n<p class=\"cover-no rise2\">4　外求</p>\n<hr class=\"cover-rule\">\n<p class=\"sub\">關於自我認同的 24 個練習</p>\n</section>"
+  },
+  {
+   "id": "hope",
+   "html": "<section id=\"hope\" class=\"paper\" data-transition=\"fade\">\n<h1 class=\"word m rise\">我希望……</h1>\n<p class=\"tiny rise2\">想要的，求不得。不要的，偏偏遇上。</p>\n<aside>回顧這一週的「期望」紀錄。你記下了幾次「我希望」？想要的多，還是不要的多？「希望他回我訊息」是求不得；「希望那個人別再出現」是怨憎會，也是一種向外求。</aside>\n</section>"
+  },
+  {
+   "id": "outward",
+   "html": "<section id=\"outward\" data-transition=\"fade\">\n<h1 class=\"word rise\" style=\"font-size:130px;letter-spacing:6px\">外面有什麼，能補足我嗎？</h1>\n<aside>第一堂：不是不好，只是不夠。第二堂：我們少的是無條件的接納。第三堂：我們怎麼知道自己不夠？因為手上有一把尺。這一堂往外看：既然不夠，外面有什麼，能把我補滿嗎？</aside>\n</section>"
+  },
+  {
+   "id": "p1",
+   "html": "<section id=\"p1\" class=\"mid\" data-transition=\"fade\">\n<h1 class=\"word l rise\">練習一</h1>\n<p class=\"word rise2\" style=\"font-size:72px;letter-spacing:8px;margin-top:32px\">DIY 表情符號</p>\n<aside>練習一「DIY 表情符號」：先設計一整組自己的表情，用它們回幾則訊息。再回頭看：這個禮拜，最常用的是哪三張臉？最想從那個人那裡收到的，又是哪一張？</aside>\n</section>"
+  },
+  {
+   "id": "face",
+   "html": "<section id=\"face\" class=\"paper\" data-transition=\"fade\">\n<p class=\"quote rise\">我等的那張臉，<br>是我自己<span class=\"gold\">畫</span>的。</p>\n</section>"
+  },
+  {
+   "id": "expect",
+   "html": "<section id=\"expect\" class=\"dark\" data-transition=\"fade\">\n<p class=\"quote rise\">凡<span class=\"gold\">期望</span>，必失望。</p>\n<aside>期望實現了，我們會立刻要一個更大的；沒實現，就再回去要更多。不管哪一種，最後都走到失望。我們把「我希望」看得很輕，其實它是一個惡性循環。</aside>\n</section>"
+  },
+  {
+   "id": "p2",
+   "html": "<section id=\"p2\" class=\"photo\" data-transition=\"fade\">\n<img class=\"bg\" src=\"img/vault.jpg\" width=\"1920\" height=\"1080\" alt=\"守箱人的寶庫，一排寶箱\">\n<div class=\"shade\"></div>\n<p class=\"cap rise\">練習二　十二個寶箱</p>\n<aside>練習二「十二個寶箱」：答題、選箱子、用金卡，規則一改再改。好運和壞運，都不由我們決定。最後拿到的寶藏，是魔法書、水晶球、黃金尺。</aside>\n</section>"
+  },
+  {
+   "id": "world",
+   "html": "<section id=\"world\" class=\"paper\" data-transition=\"fade\">\n<p class=\"quote rise\">這個世界，<br><span class=\"gold\">不會理你</span>。</p>\n<aside>規則不會因為你的期望而改變，箱子不會因為你的期望而打開。這不是冷酷，是事實。看清楚了，才能把力量拿回來。</aside>\n</section>"
+  },
+  {
+   "id": "p3",
+   "html": "<section id=\"p3\" class=\"photo\" data-transition=\"fade\">\n<img class=\"bg\" src=\"img/hall.jpg\" width=\"1920\" height=\"1080\" alt=\"寶庫深處的三扇門\">\n<div class=\"shade\"></div>\n<p class=\"cap rise\">練習三　見瓦薩那神</p>\n<aside>練習三「見瓦薩那神」：帶著三樣寶物，敲三扇門。每一扇門後，瓦薩那神都要一樣東西。</aside>\n</section>"
+  },
+  {
+   "id": "summary",
+   "html": "<section id=\"summary\" class=\"dark\" data-transition=\"fade\">\n<p class=\"eyebrow rise\">小 總 結</p>\n<h1 class=\"word m rise2\" style=\"margin-top:40px\">搞懂你的瓦薩那</h1>\n<aside>走完四堂，回頭看一眼。自我認同，其實是我跟瓦薩那的關係。不認識它的習慣，就沒辦法跟它相處。</aside>\n</section>"
+  },
+  {
+   "id": "57682a61",
+   "html": "<section id=\"57682a61\" data-flat style=\"background:#22555a\">\n  <h2 id=\"4311a50d\" style=\"position:absolute; top:calc(50% - 40px); left:50%; width:1500px; font-family:'LXGW WenKai TC', serif; font-size:96px; font-weight:700; line-height:1.2; letter-spacing:10px; text-align:center; color:#edf1ef; transform:translate(-50%, -50%)\">瓦薩那 習氣 就是「<span style=\"color:#d9a441\">自動化</span>」</h2>\n</section>"
+  },
+  {
+   "id": "habits",
+   "html": "<section id=\"habits\" class=\"paper\" data-transition=\"fade\">\n<h2 class=\"h2t rise\">每一堂，底下都是一個習氣</h2>\n<div class=\"xs\">\n<div class=\"xs-row head\"><p></p><p>表面</p><p></p><p>底下</p></div>\n<div class=\"xs-row r1\"><p class=\"no\">第一堂</p><p class=\"xiang\">匱乏</p><p class=\"ar\">→</p><p class=\"xing\">匱乏</p></div>\n<div class=\"xs-row r2\"><p class=\"no\">第二堂</p><p class=\"xiang\">羞愧</p><p class=\"ar\">→</p><p class=\"xing\">防衛</p></div>\n<div class=\"xs-row r3\"><p class=\"no\">第三堂</p><p class=\"xiang\">和解</p><p class=\"ar\">→</p><p class=\"xing\">比較</p></div>\n<div class=\"xs-row r4\"><p class=\"no\">第四堂</p><p class=\"xiang\">外求</p><p class=\"ar\">→</p><p class=\"xing\">期望</p></div>\n</div>\n<aside>每一堂表面上談一件事，底下都藏著瓦薩那的一個習慣。第一堂，表面和底下都是匱乏。第二堂表面是羞愧，底下是防衛：抗拒、迴避、推開。怕別人不接納我，其實是我自己不接納所有人，這是投射；處理防衛的，是無條件的接納。第三堂表面是和解，底下是比較。第四堂表面是外求，底下是期望。</aside>\n</section>"
+  },
+  {
+   "id": "frus",
+   "html": "<section id=\"frus\" class=\"paper\" data-transition=\"fade\">\n<h2 class=\"h2t rise\">每一個習氣，都走到挫折</h2>\n<div class=\"frus\">\n<p class=\"f1\"><span class=\"k\">匱乏 &nbsp;</span>怎樣都無法滿足。</p>\n<p class=\"f2\"><span class=\"k\">防衛 &nbsp;</span>活在別人的眼光裡，怎樣都不自在。</p>\n<p class=\"f3\"><span class=\"k\">比較 &nbsp;</span>我的「對」，總有人認為是「錯」。</p>\n</div>\n<aside>匱乏，怎樣都無法滿足。防衛，活在別人的眼光裡，怎樣都不自在。比較，我的「對」總有人認為是「錯」，我的「好、優秀」在別人眼裡一文不值，這就是權力鬥爭的來源。挫折久了，就是無力感。</aside>\n</section>"
+  },
+  {
+   "id": "cycle",
+   "html": "<section id=\"cycle\" class=\"dark\" data-transition=\"fade\">\n<div class=\"chain\">\n<p class=\"w c1\">無力</p><p class=\"ar a1\">→</p><p class=\"w c2\">期望</p><p class=\"ar a2\">→</p><p class=\"w c3\">失望</p>\n</div>\n<p class=\"tiny rise2\" style=\"margin-top:72px\">期望，像一劑腎上腺素。</p>\n<aside>無力的時候，我們用期望替自己打氣，像腎上腺素、像安非他命。這是假的力量：每一次，都有一半的機會失望。實現了，要一個更大的；沒實現，回去要更多。一圈又一圈，大部分的人都沒發現。</aside>\n</section>"
+  },
+  {
+   "id": "doors",
+   "html": "<section id=\"doors\" class=\"paper\" data-transition=\"fade\">\n<h2 class=\"h2t rise\">三扇門</h2>\n<div class=\"doors\">\n<div class=\"door d1\"><img src=\"img/lake.jpg\" width=\"480\" height=\"340\" alt=\"主角在淚之湖邊用木桶盛水\"><p class=\"dn\">漏水的桶子</p><p class=\"dh\">匱乏</p></div>\n<div class=\"door d2\"><img src=\"img/forest.jpg\" width=\"480\" height=\"340\" alt=\"主角在迷霧森林裡，霧中有人影在說話\"><p class=\"dn\">失去自我的面具</p><p class=\"dh\">防衛</p></div>\n<div class=\"door d3\"><img src=\"img/racecourse.jpg\" width=\"480\" height=\"340\" alt=\"賽馬場，騎士揮著皮鞭，主角看著垂頭的老馬\"><p class=\"dn\">永遠第一的馬</p><p class=\"dh\">比較</p></div>\n</div>\n<aside>三扇門，就是前三堂。桶子漏水，用第一堂的咒語：「你不是一個不好的桶子，你只是覺得自己不夠。」迷霧裡的聲音和面具，用第二堂的水晶球：「不論你是什麼，我都接納你。」永遠更快的馬，皮鞭、韁繩、刀子都試過了，最後黃金尺變成橋：瓦薩那要的不是馬，是一個擁抱。而瓦薩那神叫你去外面找，這就是第四個習慣：期望。</aside>\n</section>"
+  },
+  {
+   "id": "choice",
+   "html": "<section id=\"choice\" class=\"dark\" data-transition=\"fade\">\n<p class=\"quote rise\">真正給我們力量的，<br>不是<span class=\"gold\">期望</span>，是<span class=\"gold\">選擇</span>。</p>\n<aside>期望把力量交到別人手上，選擇把力量拿回來。「我希望他能主動關心我」，換成「我選擇今天先好好關心自己」。</aside>\n</section>"
+  },
+  {
+   "id": "treasure",
+   "html": "<section id=\"treasure\" class=\"photo\" data-transition=\"fade\">\n<img class=\"bg\" src=\"img/templedoor.jpg\" width=\"1920\" height=\"1080\" alt=\"主角推開神殿大門，門縫透出光\">\n<div class=\"shade\"></div>\n<p class=\"cap rise\">真正的寶藏，在你心裡。</p>\n<aside>門打開，裡面沒有神，只有一面鏡子。瓦薩那一直叫我們去外面找，可是外面沒有。</aside>\n</section>"
+  },
+  {
+   "id": "tool",
+   "html": "<section id=\"tool\" class=\"dark\" data-transition=\"fade\">\n<div class=\"tool-row\">\n<div class=\"tool-left rise\">\n<p class=\"eyebrow\">本週的工具</p>\n<h2 class=\"tool-head\">對瓦薩那微笑</h2>\n</div>\n<div class=\"tsteps\">\n<div class=\"ts s1\"><p class=\"num\">一</p><p class=\"say\">打開前鏡頭，或拿起一面鏡子</p></div>\n<div class=\"ts s2\"><p class=\"num\">二</p><p class=\"say\">看著自己的雙眼</p></div>\n<div class=\"ts s3\"><p class=\"num\">三</p><p class=\"say\">認出它：這就是我的瓦薩那</p></div>\n<div class=\"ts s4\"><p class=\"num\">四</p><p class=\"say\">給它一個微笑</p></div>\n<div class=\"ts s5\"><p class=\"num\">五</p><p class=\"say\">停三個呼吸，再放下</p></div>\n</div>\n</div>\n<aside>心裡又冒出「我希望……」、正在等誰的回覆、等某件事發生的時候，就拿出來用一次。</aside>\n</section>"
+  },
+  {
+   "id": "homework",
+   "html": "<section id=\"homework\" class=\"mid\" data-transition=\"fade\">\n<h1 class=\"word l rise\">本週的功課</h1>\n<p class=\"word rise2\" style=\"font-size:68px;letter-spacing:6px;margin-top:48px\">記錄「被踩線」</p>\n<p class=\"word rise2\" style=\"font-size:44px;letter-spacing:4px;margin-top:20px\">每一次，覺得被跨界、被侵犯的時刻</p>\n</section>"
+  }
+ ]
+}

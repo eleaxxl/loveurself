@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>簡報書架</title>
+<style>
+body{margin:0;background:#EDF1EF;font-family:'Noto Sans TC',-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;color:#22303A}
+.wrap{max-width:860px;margin:0 auto;padding:48px 22px}
+h1{font-size:28px;letter-spacing:6px;color:#22555A;margin:0 0 6px}
+.sub{color:#5B6A72;font-size:14px;margin-bottom:30px}
+h2{font-size:14px;letter-spacing:6px;color:#2F6F73;margin:28px 0 10px}
+a.card{display:flex;justify-content:space-between;align-items:center;background:#FBFCFB;border:1px solid #D3DDDA;border-radius:14px;padding:18px 20px;margin-bottom:10px;text-decoration:none;color:inherit}
+a.card:hover{border-color:#2F6F73}
+.t{font-size:18px;letter-spacing:2px}.go{color:#2F6F73;font-size:14px}
+.keys{margin-top:40px;font-size:13px;color:#5B6A72;line-height:2}
+kbd{background:#fff;border:1px solid #c9d3d0;border-radius:4px;padding:1px 6px;font-size:12px}
+</style></head><body><div class="wrap">
+<h1>簡報書架</h1><div class="sub">點一份簡報開始播放。播放時按 E（或右下角「編輯」）輸入密碼，就能修改。</div>
+<div id="list"></div>
+<div class="keys">
+播放快捷鍵：<kbd>→</kbd> <kbd>空白</kbd> <kbd>PageDown</kbd> 下一頁　<kbd>←</kbd> <kbd>PageUp</kbd> 上一頁　<kbd>Home</kbd> <kbd>End</kbd> 第一頁／最後一頁<br>
+數字＋<kbd>Enter</kbd> 跳到那一頁　<kbd>G</kbd> 目錄　<kbd>L</kbd> 光筆　<kbd>P</kbd> 螢光筆　<kbd>C</kbd> 清掉螢光筆　<kbd>B</kbd> 黑畫面　<kbd>F</kbd> 全螢幕　<kbd>E</kbd> 編輯<br>
+編輯：點一下選取，雙擊改字，拖藍色 ✥ 移動，雙擊圖片換圖，<kbd>Ctrl</kbd>+<kbd>Z</kbd> 復原，<kbd>Ctrl</kbd>+<kbd>S</kbd> 儲存
+</div>
+</div>
+<script>
+fetch('decks.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(L){
+  var g={}, order=[]; L.forEach(function(d){ var k=d.group||'其他'; if(!g[k]){ g[k]=[]; order.push(k); } g[k].push(d); });
+  document.getElementById('list').innerHTML=order.map(function(k){ return '<h2>'+k+'</h2>'+g[k].map(function(d){ return '<a class="card" href="deck.html?d='+encodeURIComponent(d.id)+'"><span class="t">'+d.title+'</span><span class="go">播放 →</span></a>'; }).join(''); }).join('');
+});
+</script></body></html>
