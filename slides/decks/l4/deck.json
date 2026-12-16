@@ -17,6 +17,10 @@
    "html": "<section id=\"cover\" class=\"dark\" data-transition=\"fade\">\n<h1 class=\"cover-title rise\">練習愛自己</h1>\n<p class=\"cover-no rise2\">4　外求</p>\n<hr class=\"cover-rule\">\n<p class=\"sub\">關於自我認同的 24 個練習</p>\n</section>"
   },
   {
+   "id": "s5o4ut1q",
+   "html": "<section id=\"s5o4ut1q\" class=\"mid\"><h1 class=\"word m\" autocomplete=\"off\">瓦薩那之路....</h1><p class=\"sub\" style=\"margin-top: 32px; font-weight: 400; color: rgb(119, 34, 64);\" autocomplete=\"off\">匱乏 ➜ 防衛 ➜ 比較 ➜ [&nbsp; &nbsp;]......</p></section>"
+  },
+  {
    "id": "hope",
    "html": "<section id=\"hope\" class=\"paper\" data-transition=\"fade\">\n<h1 class=\"word m rise\">我希望……</h1>\n<p class=\"tiny rise2\">想要的，求不得。不要的，偏偏遇上。</p>\n<aside>回顧這一週的「期望」紀錄。你記下了幾次「我希望」？想要的多，還是不要的多？「希望他回我訊息」是求不得；「希望那個人別再出現」是怨憎會，也是一種向外求。</aside>\n</section>"
   },
