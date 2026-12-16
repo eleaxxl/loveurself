@@ -37,8 +37,22 @@ section aside{display:none!important}
 /* 光筆 + 畫筆 */
 #laser{position:fixed;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:radial-gradient(circle,#ff4a3d 0 35%,rgba(255,74,61,.45) 55%,rgba(255,74,61,0) 72%);pointer-events:none;z-index:35;display:none;box-shadow:0 0 18px 6px rgba(255,60,50,.45)}
 body.laserOn,body.laserOn *{cursor:none!important}
-#pen{position:fixed;inset:0;z-index:34;pointer-events:none}
+#pen{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;z-index:5;opacity:.7}
 body.penOn #pen{pointer-events:auto;cursor:crosshair}
+body.penOn.eraser #pen{cursor:cell}
+#tlayer{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;z-index:6}
+body.typeOn #tlayer{pointer-events:auto;cursor:text}
+.tnote{position:absolute;font-family:'LXGW WenKai TC','Noto Sans TC',sans-serif;font-weight:700;line-height:1.35;padding:6px 12px;border-radius:10px;outline:none;white-space:pre-wrap;max-width:1700px;min-width:40px;text-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:auto}
+.tnote:focus{outline:3px dashed rgba(255,255,255,.7);background:rgba(0,0,0,.25)}
+body.editing #pen,body.editing #tlayer{display:none}
+#penBar{position:fixed;left:50%;top:14px;transform:translateX(-50%);display:none;gap:4px;align-items:center;background:rgba(20,26,30,.9);color:#e6edf0;border-radius:24px;padding:6px 10px;font-size:14px;z-index:31;user-select:none}
+body.penOn #penBar,body.typeOn #penBar{display:flex}
+#penBar button{background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:5px 9px;border-radius:8px;white-space:nowrap}
+#penBar button:hover{background:rgba(255,255,255,.12)}
+#penBar button.on{background:#d9a441;color:#1b2226}
+#penBar .sw{width:22px;height:22px;border-radius:50%;padding:0;border:2px solid rgba(255,255,255,.3)}
+#penBar .sw.on{border-color:#fff;box-shadow:0 0 0 2px #d9a441}
+.shp-arrow::after{content:'';position:absolute;right:-34px;top:50%;transform:translateY(-50%);border-left:44px solid currentColor;border-top:24px solid transparent;border-bottom:24px solid transparent}
 #black{position:fixed;inset:0;background:#000;z-index:33;display:none}
 #jump{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:rgba(20,26,30,.9);color:#fff;font-size:42px;padding:14px 26px;border-radius:14px;z-index:50;display:none;font-variant-numeric:tabular-nums}
 #toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#22555a;color:#fff;padding:10px 18px;border-radius:10px;font-size:15px;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none}
@@ -94,12 +108,16 @@ body.penOn #pen{pointer-events:auto;cursor:crosshair}
       <span class="sep"></span>
       <button id="addText">＋ 文字</button>
       <button id="addImg">＋ 圖片</button>
+      <select id="addShape" style="background:#0f1417;color:#dfe6e9;border:1px solid #2b353a;border-radius:6px;padding:4px;font-size:13px"><option value="">＋ 形狀</option><option value="rect">方形</option><option value="round">圓角方形</option><option value="ellipse">圓形</option><option value="line">直線</option><option value="arrow">箭頭</option></select>
       <span class="sep"></span>
       <label>字型 <select id="fFam"></select></label>
       <button id="fDown" title="縮小字">A−</button><button id="fUp" title="放大字">A＋</button>
       <button id="fBold"><b>B</b></button>
       <label>字色 <input type="color" id="fColor"></label>
       <button id="aL">靠左</button><button id="aC">置中</button><button id="aR">靠右</button>
+      <label>填色 <input type="color" id="fill"></label><button id="noFill" title="拿掉填色">無填色</button>
+      <label>框線 <input type="color" id="strokeC"></label><select id="strokeW" title="框線粗細"><option value="">粗細</option><option value="0">無</option><option value="3">細</option><option value="8">中</option><option value="16">粗</option></select>
+      <button id="rot" title="旋轉 15 度">⟳</button><button id="toFront" title="移到最上層">置頂</button><button id="toBack" title="移到最下層">置底</button>
       <button id="elDel" title="刪除選取的物件">刪除物件</button>
       <span class="sep"></span>
       <label>背景 <input type="color" id="bgColor"></label>
@@ -108,7 +126,7 @@ body.penOn #pen{pointer-events:auto;cursor:crosshair}
       <button id="saveBtn">儲存</button>
       <button id="playBtn">▶ 播放</button>
     </div>
-    <div id="viewport"><div id="stageWrap"><div id="stage"></div><div id="handles"><div class="mv">✥</div><div class="rs"></div></div></div></div>
+    <div id="viewport"><div id="stageWrap"><div id="stage"></div><canvas id="pen" width="1920" height="1080"></canvas><div id="tlayer"></div><div id="handles"><div class="mv">✥</div><div class="rs"></div></div></div></div>
     <div id="notesBox"><textarea id="notes" placeholder="講者備註（播放時不會顯示）"></textarea></div>
   </div>
 </div>
@@ -118,12 +136,19 @@ body.penOn #pen{pointer-events:auto;cursor:crosshair}
   <button id="cOv" title="目錄 G">目錄</button>
   <button id="cLaser" title="光筆 L">光筆</button>
   <button id="cPen" title="螢光筆 P">螢光筆</button>
+  <button id="cType" title="打字 T">打字</button>
   <button id="cFs" title="全螢幕 F">全螢幕</button>
   <button id="cEdit" title="編輯 E">編輯</button>
 </div>
+<div id="penBar">
+  <button data-w="6">細</button><button data-w="14" class="on">中</button><button data-w="30">粗</button>
+  <span style="width:6px"></span>
+  <button class="sw on" data-c="#FFD400" style="background:#FFD400" title="黃"></button><button class="sw" data-c="#FF4A3D" style="background:#FF4A3D" title="紅"></button><button class="sw" data-c="#3FA9F5" style="background:#3FA9F5" title="藍"></button><button class="sw" data-c="#7ED957" style="background:#7ED957" title="綠"></button><button class="sw" data-c="#FFFFFF" style="background:#FFFFFF" title="白"></button><button class="sw" data-c="#22303A" style="background:#22303A" title="黑"></button>
+  <span style="width:6px"></span>
+  <button id="pbPen">畫筆</button><button id="pbEraser">橡皮擦</button><button id="pbType">打字</button><button id="pbClear">全部清除</button><button id="pbClose">✕</button>
+</div>
 <div id="ov"><div class="grid" id="ovGrid"></div></div>
 <div id="laser"></div>
-<canvas id="pen"></canvas>
 <div id="black"></div>
 <div id="jump"></div>
 <div id="toast"></div>
@@ -207,7 +232,7 @@ function render(){
   var s=DECK.slides[cur]; var st=$('#stage'); st.innerHTML=''; if(!s) return;
   st.appendChild(frag(s.html));
   $('#pg').textContent=(cur+1)+' / '+DECK.slides.length;
-  clearPen();
+  saveAnno(); loadAnno(s.id);
   if(mode==='edit'){ prepEdit(); renderSide(); $('#notes').value=getNotes(); }
   try{ history.replaceState(null,'','?d='+DID+'#'+(cur+1)); }catch(e){}
 }
@@ -230,24 +255,49 @@ function openOv(){
 }
 function closeOv(){ $('#ov').style.display='none'; $('#cOv').classList.remove('on'); }
 
-// ---------- 光筆 / 螢光筆 ----------
-var laserOn=false, penOn=false, pctx=null, drawing=false, last=null;
-function setLaser(v){ laserOn=v; if(v) setPen(false); document.body.classList.toggle('laserOn',v); $('#laser').style.display=v?'block':'none'; $('#cLaser').classList.toggle('on',v); }
-function setPen(v){ penOn=v; if(v) setLaser(false); document.body.classList.toggle('penOn',v); $('#cPen').classList.toggle('on',v); }
-function sizePen(){ var c=$('#pen'), d=window.devicePixelRatio||1; c.width=innerWidth*d; c.height=innerHeight*d; c.style.width=innerWidth+'px'; c.style.height=innerHeight+'px'; pctx=c.getContext('2d'); pctx.setTransform(d,0,0,d,0,0); pctx.lineCap='round'; pctx.lineJoin='round'; }
-function clearPen(){ if(pctx) pctx.clearRect(0,0,innerWidth,innerHeight); }
+// ---------- 光筆 / 螢光筆 / 打字 ----------
+var laserOn=false, penOn=false, typeOn=false, eraser=false, penW=14, penC='#FFD400', pctx=$('#pen').getContext('2d'), drawing=false, last=null, annos={}, shownId=null, drew=false;
+pctx.lineCap='round'; pctx.lineJoin='round';
+function setLaser(v){ laserOn=v; if(v){ setPen(false); setType(false); } document.body.classList.toggle('laserOn',v); $('#laser').style.display=v?'block':'none'; $('#cLaser').classList.toggle('on',v); }
+function setPen(v){ penOn=v; if(v){ setLaser(false); setType(false); } document.body.classList.toggle('penOn',v); $('#cPen').classList.toggle('on',v); $('#pbPen').classList.toggle('on',v&&!eraser); $('#pbEraser').classList.toggle('on',v&&eraser); document.body.classList.toggle('eraser',v&&eraser); }
+function setType(v){ typeOn=v; if(v){ penOn=false; document.body.classList.remove('penOn'); $('#cPen').classList.remove('on'); setLaser(false); } document.body.classList.toggle('typeOn',v); $('#cType').classList.toggle('on',v); $('#pbType').classList.toggle('on',v); if(!v&&document.activeElement&&document.activeElement.classList.contains('tnote')) document.activeElement.blur(); }
+function sizePen(){}
+function stPt(e){ var r=$('#stage').getBoundingClientRect(); return [(e.clientX-r.left)/scale,(e.clientY-r.top)/scale]; }
+function clearPen(){ pctx.clearRect(0,0,1920,1080); $('#tlayer').innerHTML=''; drew=false; if(shownId) delete annos[shownId]; }
+function saveAnno(){ if(!shownId) return; var t=$('#tlayer').innerHTML; if(drew||t){ annos[shownId]={img:drew?$('#pen').toDataURL():null,txt:t}; } else delete annos[shownId]; }
+function loadAnno(id){ pctx.clearRect(0,0,1920,1080); $('#tlayer').innerHTML=''; drew=false; shownId=id; var a=annos[id]; if(!a) return; $('#tlayer').innerHTML=a.txt||''; if(a.img){ var im=new Image(); im.onload=function(){ pctx.drawImage(im,0,0); }; im.src=a.img; drew=true; } }
 document.addEventListener('mousemove',function(e){ if(laserOn){ var l=$('#laser'); l.style.left=e.clientX+'px'; l.style.top=e.clientY+'px'; } showCtl(); });
-$('#pen').addEventListener('pointerdown',function(e){ drawing=true; last=[e.clientX,e.clientY]; });
-$('#pen').addEventListener('pointermove',function(e){ if(!drawing) return; pctx.strokeStyle='rgba(255,214,0,.55)'; pctx.lineWidth=14; pctx.beginPath(); pctx.moveTo(last[0],last[1]); pctx.lineTo(e.clientX,e.clientY); pctx.stroke(); last=[e.clientX,e.clientY]; });
+$('#pen').addEventListener('pointerdown',function(e){ drawing=true; last=stPt(e); this.setPointerCapture(e.pointerId); dot(last); });
+function seg(a,b){ pctx.globalCompositeOperation=eraser?'destination-out':'source-over'; pctx.strokeStyle=penC; pctx.lineWidth=eraser?penW*3:penW; pctx.beginPath(); pctx.moveTo(a[0],a[1]); pctx.lineTo(b[0],b[1]); pctx.stroke(); drew=true; }
+function dot(p){ seg(p,[p[0]+0.1,p[1]]); }
+$('#pen').addEventListener('pointermove',function(e){ if(!drawing) return; var p=stPt(e); seg(last,p); last=p; });
 window.addEventListener('pointerup',function(){ drawing=false; });
+// 打字：點一下畫面，就在那裡打字
+$('#tlayer').addEventListener('pointerdown',function(e){
+  if(!typeOn) return; if(e.target.classList.contains('tnote')) return;
+  e.preventDefault(); var p=stPt(e), fs={6:40,14:64,30:96}[penW]||64;
+  var n=document.createElement('div'); n.className='tnote'; n.contentEditable='true';
+  n.style.left=Math.round(p[0])+'px'; n.style.top=Math.round(p[1]-fs*0.7)+'px'; n.style.fontSize=fs+'px'; n.style.color=penC;
+  $('#tlayer').appendChild(n); n.focus(); setTimeout(function(){ if(document.activeElement!==n) n.focus(); },0);
+});
+$('#tlayer').addEventListener('focusout',function(e){ var n=e.target; if(n.classList&&n.classList.contains('tnote')&&!n.textContent.trim()) n.remove(); });
+// 調色盤
+$$('#penBar [data-w]').forEach(function(b){ b.onclick=function(){ penW=+b.getAttribute('data-w'); $$('#penBar [data-w]').forEach(function(x){ x.classList.toggle('on',x===b); }); var n=document.activeElement; if(n&&n.classList.contains('tnote')) n.style.fontSize=({6:40,14:64,30:96}[penW])+'px'; }; });
+$$('#penBar [data-c]').forEach(function(b){ b.onclick=function(){ penC=b.getAttribute('data-c'); $$('#penBar [data-c]').forEach(function(x){ x.classList.toggle('on',x===b); }); if(eraser){ eraser=false; setPen(true); } var n=document.activeElement; if(n&&n.classList.contains('tnote')) n.style.color=penC; }; });
+$('#pbPen').onclick=function(){ eraser=false; setPen(true); };
+$('#pbEraser').onclick=function(){ eraser=true; setPen(true); };
+$('#pbType').onclick=function(){ setType(!typeOn); };
+$('#pbClear').onclick=clearPen;
+$('#pbClose').onclick=function(){ setPen(false); setType(false); };
 
 // ---------- 控制列 ----------
 var ctlT=null; function showCtl(){ if(mode!=='play') return; var c=$('#ctl'); c.classList.add('show'); clearTimeout(ctlT); ctlT=setTimeout(function(){ c.classList.remove('show'); },2600); }
 $('#cPrev').onclick=prev; $('#cNext').onclick=next; $('#cOv').onclick=function(){ $('#ov').style.display==='block'?closeOv():openOv(); };
-$('#cLaser').onclick=function(){ setLaser(!laserOn); }; $('#cPen').onclick=function(){ setPen(!penOn); };
+$('#cLaser').onclick=function(){ setLaser(!laserOn); }; $('#cPen').onclick=function(){ eraser=false; setPen(!penOn); };
+$('#cType').onclick=function(){ setType(!typeOn); };
 $('#cFs').onclick=toggleFs; $('#cEdit').onclick=askEdit;
 function toggleFs(){ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function(){}); }
-$('#viewport').addEventListener('click',function(e){ if(mode!=='play'||penOn) return; if(e.clientX<innerWidth*0.25) prev(); else next(); });
+$('#viewport').addEventListener('click',function(e){ if(mode!=='play'||penOn||typeOn) return; if(e.clientX<innerWidth*0.25) prev(); else next(); });
 var tx=null; $('#viewport').addEventListener('touchstart',function(e){ tx=e.touches[0].clientX; },{passive:true});
 $('#viewport').addEventListener('touchend',function(e){ if(tx===null||mode!=='play') return; var dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50){ dx<0?next():prev(); } tx=null; });
 
@@ -265,7 +315,7 @@ document.addEventListener('keydown',function(e){
     if(e.key==='PageUp'||e.key==='ArrowUp'&&e.altKey){ go(cur-1); return; }
     return;
   }
-  if(typing) return;
+  if(typing){ if(e.key==='Escape') ae.blur(); return; }
   var k=e.key;
   if(/^[0-9]$/.test(k)){ numBuf+=k; var j=$('#jump'); j.textContent='跳到第 '+numBuf+' 頁'; j.style.display='block'; clearTimeout(numT); numT=setTimeout(function(){ numBuf=''; j.style.display='none'; },2500); return; }
   if(k==='Enter'&&numBuf){ go(parseInt(numBuf,10)-1); numBuf=''; $('#jump').style.display='none'; return; }
@@ -274,12 +324,14 @@ document.addEventListener('keydown',function(e){
   else if(k==='Home'){ go(0); } else if(k==='End'){ go(DECK.slides.length-1); }
   else if(k==='g'||k==='G'||k==='o'||k==='O'){ $('#ov').style.display==='block'?closeOv():openOv(); }
   else if(k==='l'||k==='L'){ setLaser(!laserOn); }
-  else if(k==='p'||k==='P'){ setPen(!penOn); }
+  else if(k==='p'||k==='P'){ eraser=false; setPen(!penOn); }
+  else if(k==='t'||k==='T'){ setType(!typeOn); }
+  else if(k==='x'||k==='X'){ eraser=!eraser; setPen(true); }
   else if(k==='c'||k==='C'){ clearPen(); }
   else if(k==='f'||k==='F'){ toggleFs(); }
   else if(k==='b'||k==='B'||k==='.'){ var bl=$('#black'); bl.style.display=bl.style.display==='block'?'none':'block'; }
   else if(k==='e'||k==='E'){ askEdit(); }
-  else if(k==='Escape'){ if($('#ov').style.display==='block') closeOv(); else if(penOn) setPen(false); else if(laserOn) setLaser(false); $('#black').style.display='none'; }
+  else if(k==='Escape'){ if($('#ov').style.display==='block') closeOv(); else if(penOn||typeOn){ setPen(false); setType(false); } else if(laserOn) setLaser(false); $('#black').style.display='none'; }
 });
 
 // ================= 編輯 =================
@@ -321,7 +373,7 @@ $('#setOk').onclick=function(){
 
 function enterEdit(){
   mode='edit'; document.body.classList.add('editing');
-  setLaser(false); setPen(false); closeOv(); $('#ctl').classList.remove('show');
+  setLaser(false); setPen(false); setType(false); closeOv(); $('#ctl').classList.remove('show');
   $('#side').style.display='flex'; $('#bar').style.display='flex'; $('#notesBox').style.display='block'; $('#ctl').style.display='none';
   // 從 GitHub 讀最新版，避免網站還沒更新
   if(!dirty){ loadDeck(true).then(function(d){ DECK=d; applyDeckStyle(); fit(); render(); }).catch(function(){ fit(); render(); }); }
@@ -403,7 +455,7 @@ function placeHandles(){
   var h=$('#handles'); if(!selEl||mode!=='edit'){ h.style.display='none'; return; }
   var sr=$('#stage').getBoundingClientRect(), r=selEl.getBoundingClientRect();
   h.style.display='block'; h.style.left=((r.left-sr.left)/scale)+'px'; h.style.top=((r.top-sr.top)/scale)+'px'; h.style.width=(r.width/scale)+'px'; h.style.height=(r.height/scale)+'px';
-  h.querySelector('.rs').style.display=selEl.tagName==='IMG'?'block':'none';
+  h.querySelector('.rs').style.display='block';
   var inv=1/scale*0.9; h.querySelector('.mv').style.transform='scale('+inv+')'; h.querySelector('.rs').style.transform='scale('+inv+')';
 }
 $('#stage').addEventListener('mousedown',function(e){
@@ -425,17 +477,35 @@ function getTr(el){ var t=el.style.translate||''; var m=t.match(/(-?[\d.]+)px\s+
   $('#handles .rs').addEventListener('pointerdown',function(e){ if(!selEl) return; e.preventDefault(); snap(); var r=selEl.getBoundingClientRect(); drag={k:'rs',x:e.clientX,y:e.clientY,w:r.width/scale,h:r.height/scale}; this.setPointerCapture(e.pointerId); });
   function mv(e){ if(!drag) return; var dx=(e.clientX-drag.x)/scale, dy=(e.clientY-drag.y)/scale;
     if(drag.k==='mv'){ selEl.style.translate=Math.round(drag.t[0]+dx)+'px '+Math.round(drag.t[1]+dy)+'px'; }
-    else { var w=Math.max(40,drag.w+dx), ratio=drag.h/drag.w; selEl.style.width=Math.round(w)+'px'; selEl.style.height=Math.round(w*ratio)+'px'; selEl.setAttribute('width',Math.round(w)); selEl.setAttribute('height',Math.round(w*ratio)); }
+    else { var w=Math.max(20,drag.w+dx);
+      if(selEl.tagName==='IMG'){ var ratio=drag.h/drag.w; selEl.style.width=Math.round(w)+'px'; selEl.style.height=Math.round(w*ratio)+'px'; selEl.setAttribute('width',Math.round(w)); selEl.setAttribute('height',Math.round(w*ratio)); }
+      else if(selEl.classList.contains('shp')){ selEl.style.width=Math.round(w)+'px'; if(!/shp-(line|arrow)/.test(selEl.className)) selEl.style.height=Math.round(Math.max(20,drag.h+dy))+'px'; }
+      else { selEl.style.width=Math.round(w)+'px'; selEl.style.whiteSpace='normal'; } }
     placeHandles(); }
   function up(){ if(drag){ drag=null; commitDom(); renderSideSoon(); } }
   $('#handles .mv').addEventListener('pointermove',mv); $('#handles .rs').addEventListener('pointermove',mv);
   $('#handles .mv').addEventListener('pointerup',up); $('#handles .rs').addEventListener('pointerup',up);
 })();
+// --- 形狀 ---
+var SHP={rect:'width:420px;height:280px;background:#D9A441',round:'width:420px;height:280px;background:#D9A441;border-radius:40px',ellipse:'width:320px;height:320px;background:#D9A441;border-radius:50%',
+  line:'width:560px;height:8px;background:#22303A;border-radius:4px',arrow:'width:520px;height:10px;background:#22303A;color:#22303A;border-radius:5px'};
+$('#addShape').addEventListener('change',function(){ var t=this.value; this.value=''; if(!t) return; snap(); var sec=$('#stage>section'); var d=document.createElement('div');
+  d.className='shp'+(t==='line'?' shp-line':t==='arrow'?' shp-arrow':''); d.setAttribute('style','position:absolute;left:760px;top:400px;'+SHP[t]);
+  sec.appendChild(d); selectEl(d); commitDom(); renderSideSoon(); });
+$('#fill').addEventListener('input',function(){ if(!selEl) return; selEl.style.background=this.value; if(selEl.classList.contains('shp-arrow')) selEl.style.color=this.value; markDirty(); placeHandles(); });
+$('#fill').addEventListener('change',function(){ if(!selEl) return; snap(); selEl.style.background=this.value; if(selEl.classList.contains('shp-arrow')) selEl.style.color=this.value; commitDom(); renderSideSoon(); });
+$('#noFill').onclick=function(){ styleSel(function(el){ el.style.background='transparent'; }); };
+function applyStroke(){ var w=$('#strokeW').value, c=$('#strokeC').value; styleSel(function(el){ if(w==='0'){ el.style.border='none'; } else { el.style.border=(w||4)+'px solid '+c; } }); }
+$('#strokeC').addEventListener('change',applyStroke);
+$('#strokeW').addEventListener('change',function(){ if(this.value!=='') applyStroke(); this.value=''; });
+$('#rot').onclick=function(){ styleSel(function(el){ var r=parseFloat(el.style.rotate)||0; r=(r+15)%360; el.style.rotate=r?r+'deg':''; }); };
+$('#toFront').onclick=function(){ styleSel(function(el){ el.parentElement.appendChild(el); }); };
+$('#toBack').onclick=function(){ styleSel(function(el){ var p=el.parentElement; p.insertBefore(el,p.firstElementChild); }); };
 var sideT=null; function renderSideSoon(){ clearTimeout(sideT); sideT=setTimeout(function(){ if(mode==='edit') renderSide(); },400); }
 
 // --- 工具列 ---
 function toHex(c){ var m=(c||'').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/); if(!m||m[4]==='0') return ''; return '#'+[m[1],m[2],m[3]].map(function(x){ return ('0'+(+x).toString(16)).slice(-2); }).join(''); }
-function syncBar(){ if(!selEl) return; var cs=getComputedStyle(selEl); var h=toHex(cs.color); if(h) $('#fColor').value=h; $('#fBold').classList.toggle('on',parseInt(cs.fontWeight,10)>=600); }
+function syncBar(){ if(!selEl) return; var cs=getComputedStyle(selEl); var h=toHex(cs.color); if(h) $('#fColor').value=h; var f=toHex(cs.backgroundColor); if(f) $('#fill').value=f; $('#fBold').classList.toggle('on',parseInt(cs.fontWeight,10)>=600); }
 function needSel(){ if(!selEl){ toast('先點一下畫面上的文字或圖片'); return false; } return true; }
 function styleSel(fn){ if(!needSel()) return; snap(); fn(selEl, getComputedStyle(selEl)); commitDom(); placeHandles(); renderSideSoon(); }
 $('#fUp').onclick=function(){ styleSel(function(el,cs){ el.style.fontSize=Math.round(parseFloat(cs.fontSize)*1.1)+'px'; }); };
