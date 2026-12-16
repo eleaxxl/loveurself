@@ -46,7 +46,9 @@ body.penOn.eraser #pen{cursor:cell}
 #tlayer{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;z-index:6}
 body.typeOn #tlayer{pointer-events:auto;cursor:text}
 .tnote{position:absolute;font-family:'LXGW WenKai TC','Noto Sans TC',sans-serif;font-weight:700;line-height:1.35;padding:6px 12px;border-radius:10px;outline:none;white-space:pre-wrap;max-width:1700px;min-width:40px;text-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:auto}
-.tnote:focus{outline:3px dashed rgba(255,255,255,.7);background:rgba(0,0,0,.25)}
+.tnote{cursor:move;touch-action:none}
+.tnote:focus{outline:3px dashed rgba(255,255,255,.7);background:rgba(0,0,0,.25);cursor:text}
+.tnote.dragging{outline:3px solid rgba(217,164,65,.9)}
 body.editing #pen,body.editing #tlayer{display:none}
 #penBar{position:fixed;left:50%;top:14px;transform:translateX(-50%);display:none;gap:4px;align-items:center;background:rgba(20,26,30,.9);color:#e6edf0;border-radius:24px;padding:6px 10px;font-size:14px;z-index:31;user-select:none}
 body.penOn #penBar,body.typeOn #penBar{display:flex}
@@ -288,6 +290,26 @@ $('#tlayer').addEventListener('pointerdown',function(e){
   n.style.left=Math.round(p[0])+'px'; n.style.top=Math.round(p[1]-fs*0.7)+'px'; n.style.fontSize=fs+'px'; n.style.color=penC;
   $('#tlayer').appendChild(n); n.focus(); setTimeout(function(){ if(document.activeElement!==n) n.focus(); },0);
 });
+// 拖曳移動打好的字；輕點一下才是編輯
+(function(){
+  var dn=null;
+  $('#tlayer').addEventListener('pointerdown',function(e){
+    var n=e.target.closest&&e.target.closest('.tnote'); if(!n||palm(e)) return;
+    if(document.activeElement===n) return; // 正在打字時，就照常點文字
+    e.preventDefault(); e.stopPropagation();
+    dn={n:n,x:e.clientX,y:e.clientY,l:parseFloat(n.style.left)||0,t:parseFloat(n.style.top)||0,moved:false,id:e.pointerId};
+    n.setPointerCapture(e.pointerId);
+  },true);
+  document.addEventListener('pointermove',function(e){
+    if(!dn||e.pointerId!==dn.id) return; var dx=(e.clientX-dn.x)/scale, dy=(e.clientY-dn.y)/scale;
+    if(!dn.moved&&Math.abs(dx)+Math.abs(dy)<6/scale) return; dn.moved=true; dn.n.classList.add('dragging');
+    dn.n.style.left=Math.round(dn.l+dx)+'px'; dn.n.style.top=Math.round(dn.t+dy)+'px';
+  });
+  document.addEventListener('pointerup',function(e){
+    if(!dn||e.pointerId!==dn.id) return; var n=dn.n, moved=dn.moved; dn=null; n.classList.remove('dragging');
+    if(!moved){ n.focus(); var r=document.createRange(); r.selectNodeContents(n); r.collapse(false); var sl=getSelection(); sl.removeAllRanges(); sl.addRange(r); }
+  });
+})();
 $('#tlayer').addEventListener('focusout',function(e){ var n=e.target; if(n.classList&&n.classList.contains('tnote')&&!n.textContent.trim()) n.remove(); });
 // 調色盤
 $$('#penBar [data-w]').forEach(function(b){ b.onclick=function(){ penW=+b.getAttribute('data-w'); $$('#penBar [data-w]').forEach(function(x){ x.classList.toggle('on',x===b); }); var n=document.activeElement; if(n&&n.classList.contains('tnote')) n.style.fontSize=({6:40,14:64,30:96}[penW])+'px'; }; });
@@ -307,7 +329,7 @@ $('#cFs').onclick=toggleFs; $('#cShelf').onclick=function(){ location.href='./';
 function toggleFs(){ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function(){}); }
 // 點一下翻頁、左右滑動翻頁（滑鼠、手指、繪圖筆都適用）；開著光筆、螢光筆、打字時不翻頁
 var tap=null;
-$('#viewport').addEventListener('pointerdown',function(e){ if(mode!=='play'||laserOn||penOn||typeOn||palm(e)) { tap=null; return; } tap={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId}; });
+$('#viewport').addEventListener('pointerdown',function(e){ if(mode!=='play'||laserOn||penOn||typeOn||palm(e)||(e.target.closest&&e.target.closest('.tnote'))) { tap=null; return; } tap={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId}; });
 $('#viewport').addEventListener('pointerup',function(e){
   if(!tap||e.pointerId!==tap.id||mode!=='play'||laserOn||penOn||typeOn){ tap=null; return; }
   var dx=e.clientX-tap.x, dy=e.clientY-tap.y, dt=Date.now()-tap.t; tap=null;
