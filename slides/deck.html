@@ -136,6 +136,7 @@ body.penOn #penBar,body.typeOn #penBar{display:flex}
       <label>背景 <input type="color" id="bgColor"></label>
       <button id="bgImg">背景圖</button>
       <span class="sep"></span>
+      <button id="expBtn">匯出</button>
       <button id="saveBtn">儲存</button>
       <button id="playBtn">▶ 播放</button>
     </div>
@@ -192,6 +193,14 @@ body.penOn #penBar,body.typeOn #penBar{display:flex}
   <div class="row"><button id="setCancel">取消</button><button class="pri" id="setOk">完成設定</button></div>
 </div></div>
 
+<div class="dlg" id="dExp"><div class="box">
+  <h3>匯出這份簡報</h3>
+  <div class="hint">每一頁會照畫面原樣轉成圖片，再組成檔案。PowerPoint 會附上講者備註；頁面上的字是圖片，不能在 PowerPoint 裡改字。</div>
+  <div class="row" style="justify-content:flex-start;flex-wrap:wrap;margin-top:14px"><button class="pri" id="expPdf">PDF</button><button class="pri" id="expPpt">PowerPoint（.pptx）</button></div>
+  <div class="err" id="expMsg" style="color:#2f6f73"></div>
+  <div class="row"><button id="expCancel">關閉</button></div>
+</div></div>
+<div id="expHost" style="position:fixed;left:-4000px;top:0;width:1920px;height:1080px;overflow:hidden"></div>
 <div class="dlg" id="dTpl"><div class="box">
   <h3>新增一頁</h3>
   <div id="tplRow">
@@ -226,7 +235,7 @@ function loadDeck(fresh){
 function applyDeckStyle(){
   var st=$('#deckCss'); if(!st){ st=document.createElement('style'); st.id='deckCss'; document.head.appendChild(st); }
   st.textContent=DECK.css||'';
-  (DECK.faces||[]).forEach(function(f){ if(f.href && !document.querySelector('link[data-face="'+f.family+'"]')){ var l=document.createElement('link'); l.rel='stylesheet'; l.href=f.href; l.setAttribute('data-face',f.family); document.head.appendChild(l); } });
+  (DECK.faces||[]).forEach(function(f){ if(f.href && !document.querySelector('link[data-face="'+f.family+'"]')){ var l=document.createElement('link'); l.rel='stylesheet'; l.crossOrigin='anonymous'; l.href=f.href; l.setAttribute('data-face',f.family); document.head.appendChild(l); } });
   document.title=DECK.title||'簡報'; $('#ttl').textContent=DECK.title||'';
   var sel=$('#fFam'); sel.innerHTML='<option value="">（字型）</option>'+(DECK.faces||[]).map(function(f){return '<option value="'+f.family+'">'+f.family+'</option>';}).join('')+'<option value="serif">襯線（系統）</option><option value="sans-serif">黑體（系統）</option>';
 }
@@ -746,6 +755,54 @@ function save(){
   .then(function(){ saving=false; });
 }
 $('#saveBtn').onclick=save;
+
+// ================= 匯出 PDF / PowerPoint =================
+function loadLib(src,test){ return new Promise(function(res,rej){ if(test()) return res(); var sc=document.createElement('script'); sc.src=src; sc.onload=function(){ test()?res():rej(new Error('載入失敗')); }; sc.onerror=function(){ rej(new Error('元件載入失敗，請確認網路')); }; document.head.appendChild(sc); }); }
+var exporting=false;
+$('#expBtn').onclick=function(){ commitDom(); $('#expMsg').textContent=''; $('#dExp').style.display='flex'; };
+$('#expCancel').onclick=function(){ if(!exporting) $('#dExp').style.display='none'; };
+function shots(onEach){
+  var host=$('#expHost'), out=[], fontCss=null;
+  return loadLib('lib/html-to-image.js',function(){ return !!window.htmlToImage; })
+  .then(function(){ return document.fonts?document.fonts.ready:null; })
+  .then(function(){
+    var chain=Promise.resolve();
+    DECK.slides.forEach(function(sl,i){
+      chain=chain.then(function(){
+        host.innerHTML=''; var wrap=document.createElement('div'); wrap.className='thumb'; wrap.style.transform='none'; wrap.appendChild(frag(sl.html)); host.appendChild(wrap);
+        var sec=wrap.querySelector('section');
+        var imgs=Array.prototype.slice.call(sec.querySelectorAll('img'));
+        return Promise.all(imgs.map(function(im){ return im.complete?0:new Promise(function(r){ im.onload=im.onerror=r; }); }))
+        .then(function(){ return fontCss!==null?fontCss:htmlToImage.getFontEmbedCSS(sec).then(function(c){ fontCss=c; return c; },function(){ fontCss=''; return ''; }); })
+        .then(function(css){ return htmlToImage.toJpeg(sec,{width:1920,height:1080,pixelRatio:1,quality:0.9,fontEmbedCSS:css,cacheBust:false}); })
+        .then(function(url){ var a=sec.querySelector(':scope>aside'); out.push({img:url,notes:a?a.textContent.trim():''}); onEach(i+1,DECK.slides.length); });
+      });
+    });
+    return chain.then(function(){ host.innerHTML=''; return out; });
+  });
+}
+function fname(ext){ return (DECK.title||'簡報').replace(/[\\/:*?"<>|]/g,'_')+'.'+ext; }
+function runExport(kind){
+  if(exporting) return; exporting=true; var msg=$('#expMsg'); msg.textContent='準備中……（第一次會比較久，要先下載字型）';
+  var lib=kind==='pdf'?loadLib('lib/jspdf.umd.min.js',function(){ return !!(window.jspdf&&window.jspdf.jsPDF); }):loadLib('lib/pptxgen.bundle.js',function(){ return !!window.PptxGenJS; });
+  lib.then(function(){ return shots(function(i,n){ msg.textContent='轉換中……第 '+i+' / '+n+' 頁'; }); })
+  .then(function(pages){
+    msg.textContent='組成檔案中……';
+    if(kind==='pdf'){
+      var doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'pt',format:[960,540],compress:true});
+      pages.forEach(function(p,i){ if(i) doc.addPage([960,540],'landscape'); doc.addImage(p.img,'JPEG',0,0,960,540); });
+      doc.save(fname('pdf')); return;
+    }
+    var pp=new PptxGenJS(); pp.layout='LAYOUT_16x9'; pp.title=DECK.title||'';
+    pages.forEach(function(p){ var s=pp.addSlide(); s.addImage({data:p.img,x:0,y:0,w:10,h:5.625}); if(p.notes) s.addNotes(p.notes); });
+    return pp.writeFile({fileName:fname('pptx')});
+  })
+  .then(function(){ msg.textContent='完成！檔案已下載。'; })
+  .catch(function(e){ msg.style.color='#b4524a'; msg.textContent='匯出沒有成功：'+((e&&e.message)||''); })
+  .then(function(){ exporting=false; setTimeout(function(){ msg.style.color='#2f6f73'; },4000); });
+}
+$('#expPdf').onclick=function(){ runExport('pdf'); };
+$('#expPpt').onclick=function(){ runExport('ppt'); };
 
 // ================= 開始 =================
 loadDeck(false).then(function(d){
