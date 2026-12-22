@@ -68,12 +68,13 @@ input::placeholder{color:#8a6266}
 .light.still{animation:none;transform:scale(.8)}
 .sit header{opacity:.25}
 .alt[aria-pressed=true]{background:var(--ink);color:#35121f;border-color:var(--ink)}
-#own{font:inherit;font-size:17px;width:130px;min-height:50px;text-align:center;color:var(--ink);background:#1b102088;border:1.5px solid #e6cdd0aa;border-radius:99px}#own::placeholder{color:var(--soft)}
+.set{display:flex;align-items:center;justify-content:center;gap:16px}.set .alt{width:52px;height:52px;padding:0;font-size:24px;line-height:1}
+#own{font:inherit;font-size:46px;line-height:1.2;width:2.6em;text-align:center;color:var(--ink);background:none;border:0;border-bottom:2px solid var(--pink);border-radius:0;padding:0}
 #warn{min-height:1.8em;color:var(--pink)}
 .scale{width:min(100%,560px);height:auto;max-height:46vh;overflow:visible}
 .w{gap:6px!important;padding-top:1vh!important;padding-bottom:20px}.w .say{min-height:0}.w .scale{max-height:44vh;margin-top:10px}@media(min-width:700px){.w .say br{display:none}}@media(max-width:699px){.w .say{min-height:3em}}
 #house{transition:opacity 2s}
-.weigh{width:min(100%,440px)}.weigh b{font-size:32px;line-height:1.3;display:inline-block;min-width:2em}
+.weigh{width:min(100%,440px)}
 #kg{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(90deg,var(--pink) var(--v,0%),#e6cdd055 0) center/100% 8px no-repeat;cursor:grab;opacity:1}
 #kg::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#fff3ea;border:0;box-shadow:0 3px 10px #0008}
 #kg::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:#fff3ea;border:0}
@@ -126,7 +127,7 @@ const esc=t=>t.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const steps=['閉關','盤點','秤重','斷捨離','空手','一陽生'];
 const asks=['哪一句話，你到現在還在心裡回嘴？','哪一個身分，你撐得很累？','哪一件事，你還在等一個道歉，或等自己道歉？','有什麼好東西，你怕失去而不敢鬆手？'];
 const bites=['先看著熱氣，不急。','燙嗎？','甜，是在哪裡嚐到的？','是誰在嚐？','天會亮，不是因為誰推了它。'];
-const S0=30;let S={s:0,i:0,n:['','','',''],w:[0,0,0,0],p:-1,ph:'',e:0,med:false,sec:S0},tick=0;
+const S0=30;let S={s:0,i:0,n:['','','',''],p:-1,ph:'',e:0,med:false,sec:S0},tick=0;
 const name=i=>esc(S.n[i].trim()||'說不出名字的');
 
 /* 磬聲：Elea 提供的音檔 */
@@ -156,21 +157,21 @@ const views=[
 ()=>go(2,0,true),
 ()=>{const i=S.i;m.innerHTML=`<p>第 ${i+1} 張，共四張</p><h2>${asks[i]}</h2><input class="slip" id="note" maxlength="20" autocomplete="off" aria-label="${asks[i]}" placeholder="只寫名字，不寫故事" value="${esc(S.n[i])}"><div class="row">${i?btn('b','上一張','alt'):''}${btn('a',i<3?'下一張':'寫好了')}</div><p>寫不出來就留白，它也算一張。</p>`;
  const f=$('#note'),nx=()=>i<3?go(2,i+1):go(3);f.oninput=()=>S.n[i]=f.value;f.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)nx()};click('a',nx);click('b',()=>go(2,i-1))},
-()=>{const i=S.i,goal=80+Math.floor(Math.random()*21),done=S.w[i]>0;
- m.innerHTML=`<p>第 ${i+1} 張，共四張</p><h2 class="say">為了不讓它往下掉，<br>你用了多少力氣？</h2>${scale(S.n[i].trim()||'說不出名字的')}<div class="weigh"><label for="kg">力氣 <b id="num">0</b></label><input type="range" id="kg" min="0" max="100" value="0"></div><div id="z"><p>慢慢往右拖，直到兩邊平衡。</p></div>`;
- const k=$('#kg');let locked=false;
- const set=v=>{$('#num').textContent=v;k.style.setProperty('--v',v+'%');want=-17*(1-v/T);load=v};
- let T=goal;const lock=()=>{locked=true;k.value=T;set(T);k.disabled=true;S.w[i]=T;say('平衡了。');$('#z').innerHTML=`<p>手、肩膀、喉嚨、肚子，現在怎麼樣？</p>${btn('a',i<3?'秤下一張':'秤好了')}`;click('a',()=>i<3?go(3,i+1):go(4))};
- if(done){T=S.w[i];lock();ang=0;vel=0}else{ang=-17;vel=0;set(0)}
- k.oninput=()=>{if(locked)return;const v=+k.value;if(v>=T){lock();bowl(.55)}else set(v)};
+()=>{const i=S.i;
+ m.innerHTML=`<p>第 ${i+1} 張，共四張</p><h2 class="say">為了不讓它往下掉，<br>你用了多少力氣？</h2>${scale(S.n[i].trim()||'說不出名字的')}<div class="weigh"><label for="kg">你的力氣</label><input type="range" id="kg" min="0" max="100" step="any" value="0"></div><div id="z"><p id="tip">慢慢往右拖，拖到你覺得就是這樣。</p>${btn('a','就是這麼重')}</div>`;
+ /* even＝這張紙條的平衡點，每次不同，不顯示；滑軌過了 75% 才能按下 */
+ const k=$('#kg'),ok=$('#a'),even=80+Math.random()*10;
+ const set=v=>{k.style.setProperty('--v',v+'%');want=-17*(1-v/even);load=v;ok.style.visibility=v>=75?'visible':'hidden';k.setAttribute('aria-valuetext',v<75?'還在往下墜':want<-.6?'快要平衡':want<.6?'平衡':'微微向右')};
+ k.oninput=()=>set(+k.value);ang=-17;vel=0;set(0);
+ ok.onclick=()=>{k.disabled=true;bowl(.55);say('就是這麼重。');$('#z').innerHTML=`<p>手、肩膀、喉嚨、肚子，現在怎麼樣？</p>${btn('a',i<3?'秤下一張':'秤好了')}`;click('a',()=>i<3?go(3,i+1):go(4))};
  pose()},
-()=>{if(S.p<0){m.innerHTML=`<h2>四張裡，只選一張。</h2><div class="four">${S.n.map((x,i)=>`<button class="slip" id="p${i}">${name(i)}<small>${S.w[i]?'力氣 '+S.w[i]:''}</small></button>`).join('')}</div><p>選你願意碰的那一張。最痛的，今晚不必碰。</p>`;S.n.forEach((x,i)=>click('p'+i,()=>{S.p=i;draw()}));return}
+()=>{if(S.p<0){m.innerHTML=`<h2>四張裡，只選一張。</h2><div class="four">${S.n.map((x,i)=>`<button class="slip" id="p${i}">${name(i)}</button>`).join('')}</div><p>選你願意碰的那一張。最痛的，今晚不必碰。</p>`;S.n.forEach((x,i)=>click('p'+i,()=>{S.p=i;draw()}));return}
  if(S.ph==='tear'||S.ph==='keep'){const t=S.ph==='tear';m.innerHTML=`${t?`<div class="bits">${Array.from({length:16},(x,k)=>`<i style="left:${k%4*56}px;top:${(k>>2)*34}px;--x:${(k*37%90)-45}px;--r:${k*83%400-200}deg;animation-delay:${k%5*.25}s"></i>`).join('')}</div>`:`<div class="hold far"><span class="slip">${name(S.p)}</span></div>`}<h2>${t?'碎了。':'收好了。'}</h2><p>${t?'看著它落下去。':'還不肯放，也看見了。盤點已經完成。'}</p>${btn('a','往下走','alt')}`;click('a',()=>go(5));return}
  if(S.ph==='away'){m.innerHTML=`<h2>它在那裡。<br>那你在哪裡？</h2>${hold(S.p,'far')}<div class="row">${btn('a','撕碎它')}${btn('b','原樣收好','alt')}${btn('c','再握一次','alt')}</div>`;click('a',()=>{S.ph='tear';draw()});click('b',()=>{S.ph='keep';draw()});click('c',()=>{S.ph='';draw()});return}
  m.innerHTML=`<h2 class="say">按住它，用力握緊。</h2>${hold(S.p)}<p>另一隻手一起握。想握多久，就握多久。</p>`;
  holder(t=>say(t<8?'斷：這一刻，先不再往裡面加任何一句話。':t<17?'捨：感覺一下，握著它要用多少力氣。':'手想開的時候，讓它開。'),d=>{if(d<8){say('不急。再按住一次，慢慢感覺。');return}S.ph='away';draw()})},
 ()=>{m.innerHTML=`<p>掌心向上，放在腿上。</p><h2>握緊的時候，鬆開的時候，<br>有什麼一直沒有變？</h2><p>不用回答。</p>${btn('a','點燈','alt')}`;click('a',()=>go(6))},
-()=>{m.innerHTML=`<h2>${S.e?bites[S.e]:'夜走到最長，就自己回頭了。'}</h2><p>${S.e?(S.e<4?'':'從今晚起，白天一天比一天長。'):bites[0]}</p>${S.e<4?btn('a',S.e?'再嚐一口':'嚐一口'):btn('b','再走一次','alt')}`;click('a',eat);click('b',()=>{S={s:0,i:0,n:['','','',''],w:[0,0,0,0],p:-1,ph:'',e:0,med:false,sec:S.sec};draw()})}
+()=>{m.innerHTML=`<h2>${S.e?bites[S.e]:'夜走到最長，就自己回頭了。'}</h2><p>${S.e?(S.e<4?'':'從今晚起，白天一天比一天長。'):bites[0]}</p>${S.e<4?btn('a',S.e?'再嚐一口':'嚐一口'):btn('b','再走一次','alt')}`;click('a',eat);click('b',()=>{S={s:0,i:0,n:['','','',''],p:-1,ph:'',e:0,med:false,sec:S.sec};draw()})}
 ];
 const eat=()=>{if(S.s!==6||S.e>3)return;S.e++;draw()};
 
@@ -191,13 +192,15 @@ const sway=()=>{if(still){ang=want}else{vel=(vel+(want-ang)*.012)*.93;ang+=vel}p
 const secs=[30,45,60,90];
 function sit(){const s=S.s;
  m.innerHTML=`<div class="light still"></div><h2>${s===1?'你不需要讓夜快一點亮。':'先讓心，靜下來一會兒。'}</h2><p>${s===1?'把房間的燈也關掉，坐著。':''}閉上眼，讓呼吸慢下來。聽見磬聲，再張開眼。</p>
- <div class="row" id="opts">${secs.map(x=>`<button class="alt" data-s="${x}" aria-pressed="${S.sec===x}">${x} 秒</button>`).join('')}<input id="own" type="text" inputmode="numeric" autocomplete="off" aria-label="自訂秒數" placeholder="自訂秒數" value="${secs.includes(S.sec)||S.sec<30?'':S.sec}"></div><p id="warn" role="status"></p>${btn('a','靜心開始')}`;
- const own=$('#own'),mark=()=>document.querySelectorAll('#opts button').forEach(b=>b.setAttribute('aria-pressed',!own.value&&+b.dataset.s===S.sec));
- document.querySelectorAll('#opts button').forEach(b=>b.onclick=()=>{S.sec=+b.dataset.s;own.value='';$('#warn').textContent='';mark()});
- own.oninput=mark;
+ <div class="set"><button id="less" class="alt" aria-label="減 5 秒">−</button><label><input id="own" type="text" inputmode="numeric" autocomplete="off" aria-label="靜心秒數，可以直接輸入" value="${S.sec}"> 秒</label><button id="more" class="alt" aria-label="加 5 秒">＋</button></div><div class="row" id="opts">${secs.map(x=>`<button class="alt" data-s="${x}">${x} 秒</button>`).join('')}</div><p id="warn" role="status">點數字可以直接輸入，最少 30 秒</p>${btn('a','靜心開始')}`;
+ const own=$('#own'),hint='點數字可以直接輸入，最少 30 秒',mark=()=>{document.querySelectorAll('#opts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===own.value.trim()));$('#warn').textContent=hint};
+ const put=v=>{S.sec=Math.max(30,v);own.value=S.sec;mark()};
+ document.querySelectorAll('#opts button').forEach(b=>b.onclick=()=>put(+b.dataset.s));
+ $('#less').onclick=()=>put((parseInt(own.value,10)||S.sec)-5);$('#more').onclick=()=>put((parseInt(own.value,10)||S.sec)+5);
+ own.onfocus=()=>own.select();own.oninput=mark;mark();
  const over=()=>{S.med=false;draw();scrollTo(0,0)};
  const begin=()=>{const v=own.value.trim();if(v==='-99'){over();return}
-  if(v){if(!/^\d+$/.test(v)||+v<30){own.value='';mark();$('#warn').textContent='不得低於 30 秒喔！';own.focus();return}S.sec=+v}
+  {if(!/^\d+$/.test(v)||+v<30){put(30);$('#warn').textContent='不得低於 30 秒喔！';own.focus();return}S.sec=+v}
   audio();let lock=null;try{navigator.wakeLock?.request('screen').then(l=>lock=l,()=>{})}catch(e){}
   m.innerHTML='<div class="light"></div><h2 class="say">閉上眼……</h2>';document.body.classList.add('sit');
   const end=Date.now()+S.sec*1000;let rung=false;
@@ -228,7 +231,7 @@ function steam(now){const t=now/1000;cx.clearRect(0,0,W,H);for(const p of P){con
 const loop=n=>{if(S.s===6&&!S.med&&!still)steam(n);if(S.s===3)sway();requestAnimationFrame(loop)};requestAnimationFrame(loop);
 
 const hot=window.claude?.hot;hot?.snapshot(()=>S);
-const start=d=>{if(d&&Array.isArray(d.n)&&Array.isArray(d.w))S={...S,...d};draw()};
+const start=d=>{if(d&&Array.isArray(d.n))S={...S,...d};draw()};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
