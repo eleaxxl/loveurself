@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;min-he
 
 <style>
 header{position:relative;z-index:4;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 8px 0}
-nav{display:flex}
+nav{display:flex;flex-wrap:wrap;justify-content:center}
 nav button{font-size:15px;padding:0 clamp(6px,1.6vw,14px);color:var(--soft);opacity:.75;white-space:nowrap}
 nav button[aria-current]{opacity:1;color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:8px}
 main{position:relative;z-index:3;min-height:calc(100svh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:16px 20px 48px;max-width:760px;margin:auto}
@@ -81,6 +81,13 @@ input::placeholder{color:#8a6266}
 .hold:has(.cue):not(.on) .slip{animation:ring 2.4s infinite}@keyframes ring{0%{box-shadow:0 0 0 0 #f6a9b0cc}70%,100%{box-shadow:0 0 0 26px #f6a9b000}}
 main #how{color:var(--ink);font-size:21px;font-weight:700}
 .hold.on~#how{visibility:hidden}
+.long{padding-bottom:60px!important;gap:16px!important}
+.let{width:min(100%,560px);padding:18px 20px;text-align:left}.let label{display:block;font-weight:700;font-size:20px;line-height:1.5;overflow-wrap:anywhere}.let small{display:block;font-weight:400;font-size:15px;color:#8c3850}
+.let textarea{display:block;width:100%;margin-top:8px;font:inherit;font-size:17px;line-height:1.7;color:#3a1a26;background:#fff9;border:0;border-bottom:2px solid #c4566d;border-radius:3px;padding:8px 10px;resize:vertical}.let textarea::placeholder{color:#8a6266}
+main .keep{width:min(100%,560px);background:linear-gradient(100deg,#fff8ec,var(--paper) 60%,#f3dfcb);color:#3a1a26;border-radius:4px;box-shadow:0 18px 40px #0005;padding:34px 28px;overflow-wrap:anywhere}
+main .keep p{color:#6d3a48;max-width:none}.keep section{border-top:1px solid #d9b8a6;padding:16px 0;margin-top:16px}.keep h3{margin:0;font-size:21px}main .keep .q{color:#3a1a26;font-size:19px;white-space:pre-line}main .keep .last{font-size:22px;font-weight:700;color:#a83a56;border-top:1px solid #d9b8a6;padding-top:22px}
+main.long>p{color:var(--ink)}.long .alt{background:#3a1a2ecc}
+#need{min-height:1.8em;color:var(--pink)}
 #bar{width:min(100%,400px);height:14px;border-radius:99px;background:#fff3ea26;overflow:hidden;transition:box-shadow 1s}
 #fill{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#a8506a,var(--pink) 45%,#ffd7a0)}
 #bar.run{box-shadow:0 0 18px #f6a9b088}#bar.full{box-shadow:0 0 34px #ffd7a0}
@@ -137,10 +144,10 @@ main #how{color:var(--ink);font-size:21px;font-weight:700}
 const $=q=>document.querySelector(q),m=$('#m');
 const esc=t=>t.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const parts=['頭','喉嚨','肩膀','胸口','手','肚子','說不上來'];
-const steps=['閉關','盤點','秤重','斷捨離','空手','一陽生'];
+const steps=['閉關','盤點','秤重','斷捨離','空手','一陽生','放下'];
 const asks=['哪一句話，你到現在還在心裡回嘴？','哪一個身分，你撐得很累？','哪一件事，你還在等一個道歉，或等自己道歉？','有什麼好東西，你怕失去而不敢鬆手？'];
 const bites=['先看著熱氣，不急。','燙嗎？','甜，是在哪裡嚐到的？','是誰在嚐？','天會亮，不是因為誰推了它。'];
-const S0=30;let S={s:0,i:0,n:['','','',''],b:['','','',''],p:-1,ph:'',e:0,med:false,sec:S0},tick=0;
+const S0=30;let S={s:0,i:0,n:['','','',''],b:['','','',''],g:['','','',''],p:-1,ph:'',e:0,med:false,sec:S0,nick:'',fate:'',feel:'',sent:false},tick=0;
 const name=i=>esc(S.n[i].trim()||'說不出名字的');
 
 /* 磬聲：Elea 提供的音檔 */
@@ -152,7 +159,8 @@ document.addEventListener('click',audio,true);
 const bowl=v=>{if(!AC||!BUF)return;const o=AC.createBufferSource(),g=AC.createGain();o.buffer=BUF;g.gain.value=v;o.connect(g).connect(AC.destination);o.start()};
 
 /* sat＝這一步的靜心已經做過 */
-const go=(s,i=0,sat=false)=>{if(s!==S.s)S.med=s>0&&!sat&&!(S.set&&S.fast&&s!==1);S.s=s;S.i=i;S.ph='';if(s===4)S.p=-1;if(s===6)S.e=0;draw();scrollTo(0,0)};
+const go=(s,i=0,sat=false)=>{if(s>0&&!S.nick.trim()){S.s=0;S.med=false;draw();$('#nick').focus();$('#need').textContent='先寫下你的名字或暱稱，再走進夜裡。';return}
+ if(s!==S.s)S.med=s>0&&s!==8&&!sat&&!(S.set&&S.fast&&s!==1);S.s=s;S.i=i;S.ph='';if(s===4){S.p=-1;S.fate=''}if(s===6)S.e=0;draw();scrollTo(0,0)};
 const btn=(id,t,c='go')=>`<button class="${c}" id="${id}">${t}</button>`;
 const click=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
 
@@ -170,8 +178,25 @@ const cue=`<svg class="cue" viewBox="0 0 80 100" aria-hidden="true">${touch?'<ci
 const hold=(i,c='')=>`<button class="hold ${c}" aria-label="按住，握緊：${name(i)}"><span class="slip">${name(i)}</span></button>`;
 const say=t=>{const e=$('.say');if(e&&e.textContent!==t)e.textContent=t};
 
+/* 紀錄與送出：和課程其他練習用同一個後台 */
+const ENDPOINT='https://script.google.com/macros/s/AKfycbwR3tw7oG54pWdmZtWVjt24iAmYC-E6ShBuEp4q0KA-5me3intGUYJ9mjCEJHhzJXsq/exec';
+const preview=!!window.claude||/claude/.test(location.hostname);
+const oldNick=()=>{for(const k of ['aixue_solstice_v1','aixue_cross_v1','aixue_expect_v1','aixue_collect_v1'])try{const v=JSON.parse(localStorage.getItem(k)||'{}').nick;if(v)return v}catch(e){}return ''};
+const today=()=>{const d=new Date(),z=x=>String(x).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
+const fates={tear:'撕碎了它。',keep:'原樣收好，還沒有要放。'};
+const heavy=i=>S.b[i].trim(),raw=i=>S.n[i].trim()||'（留白，說不出名字的）';
+const rows=()=>{const R=[];asks.forEach((q,i)=>{R.push([`紙條 ${i+1}：${q}`,raw(i)]);R.push([`紙條 ${i+1}：身體哪裡感到沉重`,heavy(i)||'（沒有寫）']);R.push([`紙條 ${i+1}：放下它的一句話`,S.g[i].trim()||'（沒有寫）'])});
+ R.push(['握緊又鬆開的那一張',S.p>=0&&S.fate?raw(S.p)+'｜'+fates[S.fate]:'（沒有做這一步）']);R.push(['感想',S.feel.trim()||'（沒有寫）']);return R};
+const md=()=>{const L=['# 練習愛自己 · 額外練習 · 長夜空手','','> '+S.nick.trim(),'> 日期：'+today(),''];
+ asks.forEach((q,i)=>L.push(`## 紙條 ${i+1}：${raw(i)}`,'',q,'','- 身體哪裡感到沉重：'+(heavy(i)||'（沒有寫）'),'- 放下它的一句話：'+(S.g[i].trim().replace(/\n+/g,' ')||'（沒有寫）'),''));
+ if(S.p>=0&&S.fate)L.push('## 握緊又鬆開的那一張','',raw(S.p),'',fates[S.fate],'');
+ if(S.feel.trim())L.push('## 感想','',S.feel.trim(),'');L.push('## 帶走一句','','天會亮，不是因為誰推了它。','');return L.join('\n')};
+
 const views=[
-()=>{m.innerHTML=`<h1 class="title">長夜空手</h1><p>冬至，一年裡最長的夜。<br>四張紙條，看一看手裡還握著什麼。</p>${btn('a','走進夜裡')}<p style="font-size:15px">你寫的字只留在這個畫面，不會儲存，也不會傳給任何人。</p>`;click('a',()=>go(1))},
+()=>{if(!S.nick)S.nick=oldNick();
+ m.innerHTML=`<h1 class="title">長夜空手</h1><p>冬至，一年裡最長的夜。<br>四張紙條，看一看手裡還握著什麼。</p><input class="slip" id="nick" maxlength="30" autocomplete="off" aria-label="你的名字或暱稱" placeholder="你的名字或暱稱" value="${esc(S.nick)}"><p id="need" role="status"></p>${btn('a','走進夜裡')}<p style="font-size:15px">做完按下送出，你寫的內容會連同名字交給引導人。</p>`;
+ const f=$('#nick'),nx=()=>{S.nick=f.value.trim();try{if(S.nick)localStorage.setItem('aixue_solstice_v1',JSON.stringify({nick:S.nick}))}catch(e){}go(1)};
+ f.oninput=()=>{S.nick=f.value;$('#need').textContent=''};f.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)nx()};click('a',nx)},
 ()=>go(2,0,true),
 ()=>{const i=S.i;m.innerHTML=`<p>第 ${i+1} 張，共四張</p><h2>${asks[i]}</h2><input class="slip" id="note" maxlength="20" autocomplete="off" aria-label="${asks[i]}" placeholder="只寫名字，不寫故事" value="${esc(S.n[i])}"><div class="row">${i?btn('b','上一張','alt'):''}${btn('a',i<3?'下一張':'寫好了')}</div><p>寫不出來就留白，它也算一張。</p>`;
  const f=$('#note'),nx=()=>i<3?go(2,i+1):go(3);f.oninput=()=>S.n[i]=f.value;f.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)nx()};click('a',nx);click('b',()=>go(2,i-1))},
@@ -189,12 +214,24 @@ const views=[
  pose()},
 ()=>{if(S.p<0){m.innerHTML=`<h2>四張裡，只選一張。</h2><div class="four">${S.n.map((x,i)=>`<button class="slip" id="p${i}">${name(i)}${S.b[i]&&S.b[i]!=='說不上來'?`<small>沉重：${esc(S.b[i])}</small>`:''}</button>`).join('')}</div><p>選你願意碰的那一張。最痛的，今晚不必碰。</p>`;S.n.forEach((x,i)=>click('p'+i,()=>{S.p=i;draw()}));return}
  if(S.ph==='tear'||S.ph==='keep'){const t=S.ph==='tear';m.innerHTML=`${t?`<div class="bits">${Array.from({length:16},(x,k)=>`<i style="left:${k%4*56}px;top:${(k>>2)*34}px;--x:${(k*37%90)-45}px;--r:${k*83%400-200}deg;animation-delay:${k%5*.25}s"></i>`).join('')}</div>`:`<div class="hold far"><span class="slip">${name(S.p)}</span></div>`}<h2>${t?'碎了。':'收好了。'}</h2><p>${t?'看著它落下去。':'還不肯放，也看見了。盤點已經完成。'}</p>${btn('a','往下走','alt')}`;click('a',()=>go(5));return}
- if(S.ph==='away'){m.innerHTML=`<h2>它在那裡。<br>那你在哪裡？</h2>${hold(S.p,'far')}<div class="row">${btn('a','撕碎它')}${btn('b','原樣收好','alt')}${btn('c','再握一次','alt')}</div>`;click('a',()=>{S.ph='tear';draw()});click('b',()=>{S.ph='keep';draw()});click('c',()=>{S.ph='';draw()});return}
+ if(S.ph==='away'){m.innerHTML=`<h2>它在那裡。<br>那你在哪裡？</h2>${hold(S.p,'far')}<div class="row">${btn('a','撕碎它')}${btn('b','原樣收好','alt')}${btn('c','再握一次','alt')}</div>`;click('a',()=>{S.ph=S.fate='tear';draw()});click('b',()=>{S.ph=S.fate='keep';draw()});click('c',()=>{S.ph='';draw()});return}
  m.innerHTML=`<h2 class="say">按住紙條，握緊它。</h2>${hold(S.p).replace('</button>',cue+'</button>')}<p id="how">${press}</p><div id="bar" role="progressbar" aria-label="握緊的時間" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fill"></i></div><p id="tip">另一隻手也一起握拳。光條會慢慢走滿，走滿再放開。</p>`;
  holder(S.fast?3:Math.min(60,S.sec*1.5),q=>{say(q<.4?'斷：這一刻，先不再往裡面加任何一句話。':q<1?'捨：感覺一下，握著它要用多少力氣。':'手想開的時候，讓它開。');$('#tip').textContent=q<1?'不要放開，等光走滿。':'光滿了。想鬆手的時候，就放開。'},
   full=>{if(full){S.ph='away';draw();return}say('鬆開了，也沒關係。');$('#tip').textContent='再按住紙條，光會從剛才的地方接著走。'})},
 ()=>{m.innerHTML=`<p>掌心向上，放在腿上。</p><h2>握緊的時候，鬆開的時候，<br>有什麼一直沒有變？</h2><p>不用回答。</p>${btn('a','點燈','alt')}`;click('a',()=>go(6))},
-()=>{m.innerHTML=`<h2>${S.e?bites[S.e]:'夜走到最長，就自己回頭了。'}</h2><p>${S.e?(S.e<4?'':'從今晚起，白天一天比一天長。'):bites[0]}</p>${S.e<4?btn('a',S.e?'再嚐一口':'嚐一口'):btn('b','再走一次','alt')}`;click('a',eat);click('b',()=>{S={s:0,i:0,n:['','','',''],b:['','','',''],p:-1,ph:'',e:0,med:false,sec:S.sec};draw()})}
+()=>{m.innerHTML=`<h2>${S.e?bites[S.e]:'夜走到最長，就自己回頭了。'}</h2><p>${S.e?(S.e<4?'':'從今晚起，白天一天比一天長。'):bites[0]}</p>${S.e<4?btn('a',S.e?'再嚐一口':'嚐一口'):btn('b','回頭看看四張紙條')}`;click('a',eat);click('b',()=>go(7))},
+()=>{m.innerHTML=`<h2>四張紙條，各給它一句話，放下它。</h2><p>還放不下的，就寫「還沒」。</p>${S.n.map((x,i)=>`<div class="let slip"><label for="g${i}">${name(i)}${heavy(i)?`<small>沉重：${esc(heavy(i))}</small>`:''}</label><textarea id="g${i}" rows="2" maxlength="200" placeholder="我想對它說……">${esc(S.g[i])}</textarea></div>`).join('')}
+ <div class="let slip"><label for="feel">做完這個練習，你的感想是——</label><textarea id="feel" rows="3" maxlength="1000" placeholder="寫下來……">${esc(S.feel)}</textarea></div>
+ <div class="row" id="sendrow">${btn('a','送出，繼續')}</div><p id="msg" role="status"></p>`;
+ S.n.forEach((x,i)=>$('#g'+i).oninput=e=>{S.g[i]=e.target.value;S.sent=false});$('#feel').oninput=e=>{S.feel=e.target.value;S.sent=false};
+ click('a',async()=>{if(S.sent||preview){go(8);return}const b=$('#a'),g=$('#msg');b.disabled=true;g.textContent='送出中……';
+  try{const res=await(await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:S.nick.trim(),lesson:'額外練習 長夜空手',answers:rows().map(([q,a])=>({q,a}))})})).json();if(!res||!res.ok)throw 0;S.sent=true;if(S.s===7)go(8)}
+  catch(e){if(S.s!==7||!b.isConnected)return;b.disabled=false;b.textContent='再送一次';g.textContent='送出沒成功，請再按一次。也可以先看留念頁，把紀錄下載下來。';if(!$('#skip')){$('#sendrow').insertAdjacentHTML('beforeend',btn('skip','先看留念頁','alt'));click('skip',()=>go(8))}}})},
+()=>{m.innerHTML=`<div class="keep"><p>${esc(S.nick)}　${today()}</p><h2>長夜空手</h2>${S.n.map((x,i)=>`<section><h3>${name(i)}</h3>${heavy(i)?`<p>沉重：${esc(heavy(i))}</p>`:''}<p class="q">${S.g[i].trim()?esc(S.g[i].trim()):'（這一次，沒有寫）'}</p></section>`).join('')}${S.p>=0&&S.fate?`<section><p>今晚握緊又鬆開的：${name(S.p)}<br>${fates[S.fate]}</p></section>`:''}${S.feel.trim()?`<section><p>感想</p><p class="q">${esc(S.feel.trim())}</p></section>`:''}<p class="last">天會亮，<br>不是因為誰推了它。</p></div>
+ <div class="row">${btn('a',preview?'複製這次的紀錄（.md）':'下載這次的紀錄（.md）')}${btn('b','再做一次','alt')}</div><p id="msg" role="status">${preview?'這裡是預覽，不會送出，也不能下載。':S.sent?'已送出，謝謝你。引導人收到了。':'這份紀錄還沒有送出。'}</p>`;
+ click('a',()=>{const t=md();if(preview){navigator.clipboard.writeText(t).then(()=>$('#msg').textContent='已複製。',()=>$('#msg').textContent='這個瀏覽器不讓網頁複製。');return}
+  const u=URL.createObjectURL(new Blob([t],{type:'text/markdown;charset=utf-8'})),l=document.createElement('a');l.href=u;l.download='練習愛自己_長夜空手_'+today().replace(/-/g,'')+'.md';document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)});
+ click('b',()=>{S={...S,s:0,i:0,n:['','','',''],b:['','','',''],g:['','','',''],p:-1,ph:'',e:0,med:false,set:false,fast:false,fate:'',feel:'',sent:false};draw();scrollTo(0,0)})}
 ];
 const eat=()=>{if(S.s!==6||S.e>3)return;S.e++;draw()};
 
@@ -239,9 +276,9 @@ $('#stars').innerHTML=Array.from({length:70},(x,k)=>`<circle cx="${k*347%1200}" 
 function draw(){clearInterval(tick);const s=S.s;
  $('#nav').innerHTML=steps.map((x,i)=>`<button ${s===i+1?'aria-current="step"':''}>${x}</button>`).join('');
  [...$('#nav').children].forEach((b,i)=>b.onclick=()=>go(i+1));
- document.body.classList.remove('sit');const M=S.med;m.className=M?'':s===6?'top':s===3?'top w':'';$('#house').style.opacity=s===3&&!M?0:1;document.body.classList.toggle('eat',s===6&&!M);if(M)sit();else if(s===1){go(2,0,true);return}else views[s]();
- const dawn=M?.03:s===6?.55+S.e*.11:[.22,0,.08,.14,.2,.05][s];
- $('#dawn').style.opacity=dawn;$('#stars').style.opacity=1-dawn;$('#dim').style.opacity=M?.6:[0,.72,.35,.35,.35,.72,0][s];
+ document.body.classList.remove('sit');const M=S.med;m.className=M?'':s>6?'top long':s===6?'top':s===3?'top w':'';$('#house').style.opacity=s===3&&!M?0:1;document.body.classList.toggle('eat',s===6&&!M);if(M)sit();else if(s===1){go(2,0,true);return}else views[s]();
+ const dawn=s>6?(M?.75:.95):M?.03:s===6?.55+S.e*.11:[.22,0,.08,.14,.2,.05][s];
+ $('#dawn').style.opacity=dawn;$('#stars').style.opacity=1-dawn;$('#dim').style.opacity=s>6?.12:M?.6:[0,.72,.35,.35,.35,.72,0][s];
  const order=[3,2,1,0];balls.forEach((b,i)=>b.classList.toggle('gone',order.indexOf(i)<S.e));
 }
 
