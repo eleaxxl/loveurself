@@ -73,6 +73,14 @@ input::placeholder{color:#8a6266}
 #warn{min-height:1.8em;color:var(--pink)}
 .scale{width:min(100%,560px);height:auto;max-height:46vh;overflow:visible}
 .w{gap:6px!important;padding-top:1vh!important;padding-bottom:20px}.w .say{min-height:0}.w .scale{max-height:44vh;margin-top:10px}@media(min-width:700px){.w .say br{display:none}}@media(max-width:699px){.w .say{min-height:3em}}
+.hold{position:relative;cursor:pointer}
+.cue{position:absolute;right:14px;bottom:-8px;width:62px;height:78px;animation:press 2.4s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 4px 6px #0007);transition:opacity .4s}
+.hold.on .cue{opacity:0;animation:none}
+@keyframes press{0%,100%{transform:translateY(12px)}35%,75%{transform:translateY(-4px) scale(.94)}}
+.rip{fill:none;stroke:#e8607a;stroke-width:4}.lb{animation:lb 2.4s infinite}@keyframes lb{0%,25%,85%,100%{fill:#fff3ea}35%,75%{fill:#e8607a}}
+.hold:has(.cue):not(.on) .slip{animation:ring 2.4s infinite}@keyframes ring{0%{box-shadow:0 0 0 0 #f6a9b0cc}70%,100%{box-shadow:0 0 0 26px #f6a9b000}}
+main #how{color:var(--ink);font-size:21px;font-weight:700}
+.hold.on~#how{visibility:hidden}
 #bar{width:min(100%,400px);height:14px;border-radius:99px;background:#fff3ea26;overflow:hidden;transition:box-shadow 1s}
 #fill{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#a8506a,var(--pink) 45%,#ffd7a0)}
 #bar.run{box-shadow:0 0 18px #f6a9b088}#bar.full{box-shadow:0 0 34px #ffd7a0}
@@ -155,6 +163,10 @@ const holder=(total,during,after)=>{const h=$('.hold'),bar=$('#bar');let sum=0,l
  const up=()=>{if(!last)return;step();last=0;clearInterval(tick);h.classList.remove('on');bar.classList.remove('run');after(full)};
  h.onpointerdown=e=>{try{h.setPointerCapture(e.pointerId)}catch(x){}down()};h.onpointerup=h.onpointercancel=up;h.oncontextmenu=e=>e.preventDefault();
  h.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();down()}};h.onkeyup=up;h.onblur=up};
+/* 按住的提示：手機畫手指，電腦畫滑鼠 */
+const touch=matchMedia('(pointer:coarse)').matches;
+const press=touch?'用手指按住紙條，不要放開':'把滑鼠移到紙條上，按住左鍵不要放開';
+const cue=`<svg class="cue" viewBox="0 0 80 100" aria-hidden="true">${touch?'<circle class="rip" cx="40" cy="26" r="22"/><path d="M24 100V28a16 16 0 0 1 32 0V100Z" fill="#f3b69c" stroke="#5b2a33" stroke-width="3"/><path d="M31 32V26a9 9 0 0 1 18 0V32Q40 38 31 32Z" fill="#ffe6da"/><path d="M31 62Q40 66 49 62" stroke="#c97f6c" stroke-width="2.5" fill="none"/>':'<rect x="14" y="8" width="52" height="82" rx="26" fill="#fff3ea" stroke="#5b2a33" stroke-width="3"/><path class="lb" d="M40 8V42H14V34A26 26 0 0 1 40 8Z" fill="#e8607a" stroke="#5b2a33" stroke-width="3"/><path d="M14 42H66" stroke="#5b2a33" stroke-width="3"/><rect x="36" y="18" width="8" height="16" rx="4" fill="#5b2a33"/>'}</svg>`;
 const hold=(i,c='')=>`<button class="hold ${c}" aria-label="按住，握緊：${name(i)}"><span class="slip">${name(i)}</span></button>`;
 const say=t=>{const e=$('.say');if(e&&e.textContent!==t)e.textContent=t};
 
@@ -178,8 +190,8 @@ const views=[
 ()=>{if(S.p<0){m.innerHTML=`<h2>四張裡，只選一張。</h2><div class="four">${S.n.map((x,i)=>`<button class="slip" id="p${i}">${name(i)}${S.b[i]&&S.b[i]!=='說不上來'?`<small>沉重：${esc(S.b[i])}</small>`:''}</button>`).join('')}</div><p>選你願意碰的那一張。最痛的，今晚不必碰。</p>`;S.n.forEach((x,i)=>click('p'+i,()=>{S.p=i;draw()}));return}
  if(S.ph==='tear'||S.ph==='keep'){const t=S.ph==='tear';m.innerHTML=`${t?`<div class="bits">${Array.from({length:16},(x,k)=>`<i style="left:${k%4*56}px;top:${(k>>2)*34}px;--x:${(k*37%90)-45}px;--r:${k*83%400-200}deg;animation-delay:${k%5*.25}s"></i>`).join('')}</div>`:`<div class="hold far"><span class="slip">${name(S.p)}</span></div>`}<h2>${t?'碎了。':'收好了。'}</h2><p>${t?'看著它落下去。':'還不肯放，也看見了。盤點已經完成。'}</p>${btn('a','往下走','alt')}`;click('a',()=>go(5));return}
  if(S.ph==='away'){m.innerHTML=`<h2>它在那裡。<br>那你在哪裡？</h2>${hold(S.p,'far')}<div class="row">${btn('a','撕碎它')}${btn('b','原樣收好','alt')}${btn('c','再握一次','alt')}</div>`;click('a',()=>{S.ph='tear';draw()});click('b',()=>{S.ph='keep';draw()});click('c',()=>{S.ph='';draw()});return}
- m.innerHTML=`<h2 class="say">按住它，用力握緊。</h2>${hold(S.p)}<div id="bar" role="progressbar" aria-label="握緊的時間" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fill"></i></div><p id="tip">一直按著，另一隻手也一起握拳，直到光走滿。</p>`;
- holder(S.fast?3:Math.min(60,S.sec*1.5),q=>{say(q<.4?'斷：這一刻，先不再往裡面加任何一句話。':q<1?'捨：感覺一下，握著它要用多少力氣。':'手想開的時候，讓它開。');$('#tip').textContent=q<1?'光走滿之前，繼續握著。':'光滿了，想鬆手就鬆手。'},
+ m.innerHTML=`<h2 class="say">按住紙條，握緊它。</h2>${hold(S.p).replace('</button>',cue+'</button>')}<p id="how">${press}</p><div id="bar" role="progressbar" aria-label="握緊的時間" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fill"></i></div><p id="tip">另一隻手也一起握拳。光條會慢慢走滿，走滿再放開。</p>`;
+ holder(S.fast?3:Math.min(60,S.sec*1.5),q=>{say(q<.4?'斷：這一刻，先不再往裡面加任何一句話。':q<1?'捨：感覺一下，握著它要用多少力氣。':'手想開的時候，讓它開。');$('#tip').textContent=q<1?'不要放開，等光走滿。':'光滿了。想鬆手的時候，就放開。'},
   full=>{if(full){S.ph='away';draw();return}say('鬆開了，也沒關係。');$('#tip').textContent='再按住紙條，光會從剛才的地方接著走。'})},
 ()=>{m.innerHTML=`<p>掌心向上，放在腿上。</p><h2>握緊的時候，鬆開的時候，<br>有什麼一直沒有變？</h2><p>不用回答。</p>${btn('a','點燈','alt')}`;click('a',()=>go(6))},
 ()=>{m.innerHTML=`<h2>${S.e?bites[S.e]:'夜走到最長，就自己回頭了。'}</h2><p>${S.e?(S.e<4?'':'從今晚起，白天一天比一天長。'):bites[0]}</p>${S.e<4?btn('a',S.e?'再嚐一口':'嚐一口'):btn('b','再走一次','alt')}`;click('a',eat);click('b',()=>{S={s:0,i:0,n:['','','',''],b:['','','',''],p:-1,ph:'',e:0,med:false,sec:S.sec};draw()})}
