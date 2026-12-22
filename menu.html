@@ -125,6 +125,18 @@ function runHandbook(){
   if(sb)sb.addEventListener('click',function(){var nm=nameInput?nameInput.value.trim():'';if(!nm){msg.className='msg err';msg.textContent='送出前，請先填上你的名字。';if(nameInput)nameInput.focus();return;}msg.className='msg';msg.textContent='送出中……';sb.disabled=true;fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:nm,lesson:LESSON,answers:collect()})}).then(function(r){return r.json();}).then(function(res){if(res&&res.ok){msg.className='msg ok';msg.textContent='已送出，謝謝你。引導人收到了。';}else{throw new Error((res&&res.error)||'err');}}).catch(function(){msg.className='msg err';msg.textContent='送出沒成功，請稍後再試一次（或先下載保存）。';sb.disabled=false;});});
 })();
  }
+// 額外練習：不在加密內容裡，解鎖後接在選單最底下。要新增，就在 EXTRA 加一筆。
+var EXTRA=[
+  {n:'冬 至',t:'長夜空手',d:'四張紙條，看一看手裡還握著什麼。',go:'進入練習 →',href:'extra-solstice.html'}
+];
+function addExtra(){
+  var app=document.getElementById('app'), w=app.querySelector('.wrap')||app, f=w.querySelector('footer');
+  var box=document.createElement('div');
+  box.innerHTML='<div class="sec">額外練習</div><div class="menu">'+EXTRA.map(function(x){
+    return '<a class="card" href="'+x.href+'"><div class="n">'+x.n+'</div><div class="t">'+x.t+'</div><div class="d">'+x.d+'</div><div class="go">'+x.go+'</div></a>';
+  }).join('')+'</div>';
+  if(f) f.parentNode.insertBefore(box,f); else w.appendChild(box);
+}
 async function tryOpen(){
   var pw=document.getElementById('gpw').value;
   var gm=document.getElementById('gm');
@@ -132,6 +144,7 @@ async function tryOpen(){
   try{
     var html=await decryptWith(pw);
     document.getElementById('app').innerHTML=html;
+    addExtra();
     document.getElementById('gate').style.display='none';
     try{ localStorage.setItem('aixue_pw', pw); }catch(e){}
     runHandbook();
