@@ -152,7 +152,7 @@ document.addEventListener('click',audio,true);
 const bowl=v=>{if(!AC||!BUF)return;const o=AC.createBufferSource(),g=AC.createGain();o.buffer=BUF;g.gain.value=v;o.connect(g).connect(AC.destination);o.start()};
 
 /* sat＝這一步的靜心已經做過 */
-const go=(s,i=0,sat=false)=>{if(s!==S.s)S.med=s>0&&!sat;S.s=s;S.i=i;S.ph='';if(s===4)S.p=-1;if(s===6)S.e=0;draw();scrollTo(0,0)};
+const go=(s,i=0,sat=false)=>{if(s!==S.s)S.med=s>0&&!sat&&!(S.set&&S.fast&&s!==1);S.s=s;S.i=i;S.ph='';if(s===4)S.p=-1;if(s===6)S.e=0;draw();scrollTo(0,0)};
 const btn=(id,t,c='go')=>`<button class="${c}" id="${id}">${t}</button>`;
 const click=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
 
@@ -211,23 +211,24 @@ function pose(){const b=$('#beam');if(!b)return;const a=ang*Math.PI/180,c=205*Ma
  b.setAttribute('transform',`translate(320 90) rotate(${ang})`);$('#pl').setAttribute('transform',`translate(${320-c} ${90-d})`);$('#pr').setAttribute('transform',`translate(${320+c} ${90+d})`);$('#wt').setAttribute('transform',`translate(0 131) scale(${k})`)}
 const sway=()=>{if(still){ang=want}else{vel=(vel+(want-ang)*.012)*.93;ang+=vel}pose()};
 
-/* 靜心：每一步之前 */
+/* 靜心：每一步之前。秒數只在第一次設定（S.set），之後自動開始；回「閉關」可以重設 */
 const secs=[30,45,60,90];
 function sit(){const s=S.s;
+ const over=()=>{S.med=false;draw();scrollTo(0,0)};
+ const run=()=>{audio();let lock=null;try{navigator.wakeLock?.request('screen').then(l=>lock=l,()=>{})}catch(e){}
+  m.innerHTML=`<div class="light"></div><h2 class="say">${s===1?'閉上眼……':'先讓心，靜下來一會兒。'}</h2><p id="ear">${s===1?'':'閉上眼，'}聽見磬聲，再張開眼。</p>`;document.body.classList.add('sit');
+  clearInterval(tick);const end=Date.now()+S.sec*1000;let rung=false;
+  tick=setInterval(()=>{const now=Date.now();if(!rung&&now>=end){rung=true;bowl(1);say('慢慢張開眼。');$('#ear').textContent=''}if(rung&&now>=end+2600){clearInterval(tick);lock?.release?.();over()}},200)};
+ if(S.set&&s!==1){run();return}
  m.innerHTML=`<div class="light still"></div><h2>${s===1?'你不需要讓夜快一點亮。':'先讓心，靜下來一會兒。'}</h2><p>${s===1?'把房間的燈也關掉，坐著。':''}閉上眼，讓呼吸慢下來。聽見磬聲，再張開眼。</p>
- <div class="set"><button id="less" class="alt" aria-label="減 5 秒">−</button><label><input id="own" type="text" inputmode="numeric" autocomplete="off" aria-label="靜心秒數，可以直接輸入" value="${S.sec}"> 秒</label><button id="more" class="alt" aria-label="加 5 秒">＋</button></div><div class="row" id="opts">${secs.map(x=>`<button class="alt" data-s="${x}">${x} 秒</button>`).join('')}</div><p id="warn" role="status">點數字可以直接輸入，最少 30 秒</p>${btn('a','靜心開始')}`;
- const own=$('#own'),hint='點數字可以直接輸入，最少 30 秒',mark=()=>{document.querySelectorAll('#opts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===own.value.trim()));$('#warn').textContent=hint};
+ <div class="set"><button id="less" class="alt" aria-label="減 5 秒">−</button><label><input id="own" type="text" inputmode="numeric" autocomplete="off" aria-label="靜心秒數，可以直接輸入" value="${S.sec}"> 秒</label><button id="more" class="alt" aria-label="加 5 秒">＋</button></div><div class="row" id="opts">${secs.map(x=>`<button class="alt" data-s="${x}">${x} 秒</button>`).join('')}</div><p id="warn" role="status">設定一次就好，每一步都用這個時間。最少 30 秒</p>${btn('a','靜心開始')}`;
+ const own=$('#own'),hint='設定一次就好，每一步都用這個時間。最少 30 秒',mark=()=>{document.querySelectorAll('#opts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===own.value.trim()));$('#warn').textContent=hint};
  const put=v=>{S.sec=Math.max(30,v);own.value=S.sec;mark()};
  document.querySelectorAll('#opts button').forEach(b=>b.onclick=()=>put(+b.dataset.s));
  $('#less').onclick=()=>put((parseInt(own.value,10)||S.sec)-5);$('#more').onclick=()=>put((parseInt(own.value,10)||S.sec)+5);
  own.onfocus=()=>own.select();own.oninput=mark;mark();
- const over=()=>{S.med=false;draw();scrollTo(0,0)};
- const begin=()=>{const v=own.value.trim();S.fast=v==='-99';if(S.fast){over();return}
-  {if(!/^\d+$/.test(v)||+v<30){put(30);$('#warn').textContent='不得低於 30 秒喔！';own.focus();return}S.sec=+v}
-  audio();let lock=null;try{navigator.wakeLock?.request('screen').then(l=>lock=l,()=>{})}catch(e){}
-  m.innerHTML='<div class="light"></div><h2 class="say">閉上眼……</h2>';document.body.classList.add('sit');
-  const end=Date.now()+S.sec*1000;let rung=false;
-  tick=setInterval(()=>{const now=Date.now();if(!rung&&now>=end){rung=true;bowl(1);say('慢慢張開眼。')}if(rung&&now>=end+2600){clearInterval(tick);lock?.release?.();over()}},200)};
+ const begin=()=>{const v=own.value.trim();S.set=v==='-99'||+v>=30;S.fast=v==='-99';if(S.fast){over();return}
+  {if(!/^\d+$/.test(v)||+v<30){put(30);$('#warn').textContent='不得低於 30 秒喔！';own.focus();return}S.sec=+v}run()};
  click('a',begin);own.onkeydown=e=>{if(e.key==='Enter')begin()}}
 
 /* 湯圓與星星 */
