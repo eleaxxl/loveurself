@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>練習愛自己｜第五堂 練習三｜爬牆</title>
+<title>練習愛自己｜第五堂 練習三｜天竺鼠圈圈</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -197,29 +197,71 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .stimg.dim{opacity:.18;filter:blur(1px)}
 .mirror{max-width:320px;margin:0 auto 18px;border-radius:50%;overflow:hidden;aspect-ratio:1/1;background:#1b2428;box-shadow:0 0 0 8px var(--paper),0 0 0 9px var(--line),0 10px 30px rgba(0,0,0,.18)}
 .mirror video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
-/* ===== 第五堂 練習三：爬牆 ===== */
-.ab{display:flex;flex-direction:column;gap:14px;margin-top:10px}
-.abcol{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 16px 4px}
-.abt{font-family:var(--sans);font-size:13px;letter-spacing:4px;color:var(--teal);margin-bottom:2px}
-.scene{position:relative;max-width:340px;margin:0 auto}
-.scene svg{display:block;width:100%;height:auto}
-.scene svg.shake{animation:wshake .3s linear 3}
-@keyframes wshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.rail{stroke:#8B5E34;stroke-width:5;stroke-linecap:round}
-.rung{stroke:#A8743F;stroke-width:4;stroke-linecap:round}
-.rung.new{animation:rungin .7s ease-out}
-@keyframes rungin{from{stroke:#F2C94C;stroke-width:7}}
-.abl{font-family:var(--sans);font-size:12px;fill:var(--ink-soft)}
-.cmark{font-family:var(--hand);font-size:30px;font-weight:700;fill:#B9862A;text-anchor:middle}
-.fear{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.9);background:rgba(40,36,30,.88);color:#F6E7C1;font-size:16px;line-height:1.6;padding:10px 16px;border-radius:12px;max-width:80%;text-align:center;opacity:0;transition:opacity .4s,transform .4s;pointer-events:none}
-.fear.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-#wallInfo .sm{font-size:14px;color:var(--ink-soft)}
-.rungcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px 8px;margin-top:8px}
-.rungcard .kk{font-family:var(--sans);font-size:12px;letter-spacing:4px;color:var(--teal);margin-bottom:4px}
-.hintchip{display:inline-block;font-size:13px;color:#8A6420;background:rgba(217,164,65,.14);border-radius:20px;padding:3px 12px;margin:0 0 8px}
-.howknow{text-align:center;font-family:var(--hand);font-size:20px;color:#B9862A;line-height:1.6;margin:14px 0 4px;animation:psin .9s ease-out both}
-@keyframes psin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-#climber{transition:transform .45s ease-in-out}
+/* ===== 第五堂 練習二：撐破框框 ===== */
+.reveal2{opacity:0;transform:translateY(8px);transition:opacity 1.6s,transform 1.6s}
+.reveal2.on{opacity:1;transform:none}
+.whos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.whos .wc{padding:7px 16px;font-size:15px}
+.whos .wc.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.defline{margin-top:6px}
+.defline .pre{display:block;font-size:18px;color:var(--teal-deep);margin:0 0 6px 4px}
+.boxzone{position:relative;display:flex;justify-content:center;align-items:center;min-height:180px;margin-top:4px}
+.kuang{position:relative;border:4px solid var(--ink-soft);border-radius:4px;padding:14px 16px;max-width:96%;background:var(--paper);transition:padding .8s,border-width .8s,border-color .8s,background 1s}
+.kuang .ftxt{font-size:17px;line-height:1.7;color:var(--ink);text-align:center;transition:all 1.2s}
+.kuang.c3,.kuang.c4,.kuang.c5{border-style:dashed}
+.kuang.bump{animation:kbump .5s}
+@keyframes kbump{30%{transform:scale(1.05)}}
+.kuang.crack{animation:kshake .35s linear 3;border-style:dotted;border-color:#B9862A}
+@keyframes kshake{25%{transform:translateX(-5px) rotate(-1.5deg)}75%{transform:translateX(5px) rotate(1.5deg)}}
+.kuang.broken{border-color:transparent;background:transparent}
+.kuang.broken .ftxt{opacity:.45;font-size:14px}
+.shards{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.shards i{position:absolute;left:-9px;top:-2px;width:18px;height:3px;background:#B9862A;border-radius:2px;opacity:.9;transition:transform 1.3s cubic-bezier(.2,.7,.3,1),opacity 1.8s}
+.shards.fly i{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}
+.cardbox{perspective:900px;display:flex;justify-content:center;margin:8px 0 6px}
+.qcard{position:relative;width:min(360px,92%);height:150px;transform-style:preserve-3d;transition:transform .9s}
+.qcard.flip{transform:rotateY(180deg)}
+.cf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:16px 20px;text-align:center}
+.cf.front{background:var(--teal);color:#fff;font-size:40px}
+.cf.back{background:var(--paper);border:1.5px solid #D9A441;transform:rotateY(180deg);font-size:17px;line-height:1.8;color:var(--ink)}
+#moreLine .sm{display:block;font-size:15px;color:var(--ink-soft);font-weight:400;margin-top:6px;letter-spacing:1px}
+.olddef{text-align:center;font-size:15px;color:var(--ink-soft);text-decoration:line-through;opacity:.75;margin:10px 0 18px}
+.poss{display:flex;flex-direction:column;gap:8px}
+.ps{text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;font-family:var(--hand);font-size:16px;line-height:1.7;color:var(--ink);cursor:pointer;animation:psin .8s ease-out both}
+@keyframes psin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.whos .wc.used{opacity:.4;text-decoration:line-through}
+.ps.on{border-color:#D9A441;background:rgba(217,164,65,.12)}
+.skipb{background:none;border:none;color:var(--ink-soft);font-family:var(--sans);font-size:14px;letter-spacing:1px;padding:6px 10px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+/* ===== 第五堂 練習三：天竺鼠圈圈 ===== */
+.wheel{width:min(380px,92vw);margin:6px auto 0}
+.wheel svg{display:block;width:100%;height:auto;overflow:visible}
+.wheel .spokes{transform-origin:140px 118px;animation:wspin 2.6s linear infinite reverse}
+.wheel.fast .spokes{animation-duration:1.2s}
+.wheel.stop .spokes{animation-play-state:paused}
+@keyframes wspin{to{transform:rotate(360deg)}}
+.wheel .man{transition:transform 2.4s ease-in-out}
+.wheel.enter .man{transform:translate(-175px,31px)}
+.wheel.out .man{transform:translate(185px,31px)}
+.wheel .leg{transform-box:fill-box;transform-origin:50% 0;animation:wstep .45s ease-in-out infinite alternate}
+.wheel .leg.b{animation-direction:alternate-reverse}
+.wheel.stop .leg,.wheel.idle .leg{animation:none}
+@keyframes wstep{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}
+.wheel .wname{font-family:var(--sans);font-size:14px;letter-spacing:3px;fill:var(--ink-soft)}
+.wheel.out .rim{opacity:.45;transition:opacity 2s}
+.wcap{max-width:460px;margin:14px auto 0;text-align:center}
+.wcap p{font-size:17px;line-height:2;color:var(--ink);margin:0 0 6px;opacity:0;transform:translateY(6px);transition:opacity 1.4s,transform 1.4s}
+.wcap p.on{opacity:1;transform:none}
+.ab{display:flex;gap:12px;margin:14px 0 4px;flex-wrap:wrap}
+.ab .op{flex:1;min-width:220px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.ab .op .k{font-family:var(--sans);font-size:13px;letter-spacing:2px;color:var(--teal)}
+.ab .op .v{font-size:17px;line-height:1.7}
+.said{background:var(--paper);border:1px solid var(--line);border-left:4px solid #B0743A;border-radius:12px;padding:10px 16px;margin:8px 0;text-align:left}
+.said .k{font-family:var(--sans);font-size:12.5px;letter-spacing:1.5px;color:var(--ink-soft)}
+.said .v{font-size:17px;line-height:1.8;color:#6b5a48}
+.bigt{font-size:30px;font-weight:700;letter-spacing:6px;color:var(--teal-deep);text-align:center;margin:10px 0}
+.endtx{max-width:560px;margin:0 auto}
+.endtx p{font-size:17px;line-height:2;margin:0 0 12px;text-align:justify}
+
 </style>
 </head>
 <body>
@@ -229,7 +271,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <section class="stage on" id="s0">
     <header class="top">
       <div class="kicker">練 習 愛 自 己　·　第 五 堂</div>
-      <h1>爬牆</h1>
+      <h1>天竺鼠圈圈</h1>
       <div class="sub">一個小練習</div>
     </header>
     <hr class="rule">
@@ -258,79 +300,9 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     </div>
   </section>
 
-  <!-- 2 兩難 -->
-  <section class="stage" id="s2">
-    <p class="lead center">想一件，<br>讓你卡住、選不下去的事。</p>
-    <p class="hint center" style="margin-top:-4px">選 A，就沒有 B；選 B，就沒有 A。兩邊，你都不想失去。</p>
-    <div class="ab">
-      <div class="abcol">
-        <div class="abt">A</div>
-        <div class="fld"><div class="ask">一條路是——</div><textarea id="aIn" placeholder="例如：離職去創業" style="min-height:64px"></textarea></div>
-        <div class="fld"><div class="ask">選了它，我會失去——</div><textarea id="aLose" placeholder="例如：穩定的收入" style="min-height:64px"></textarea></div>
-      </div>
-      <div class="abcol">
-        <div class="abt">B</div>
-        <div class="fld"><div class="ask">另一條路是——</div><textarea id="bIn" placeholder="例如：留在原來的公司" style="min-height:64px"></textarea></div>
-        <div class="fld"><div class="ask">選了它，我會失去——</div><textarea id="bLose" placeholder="例如：自由，和發揮所長的機會" style="min-height:64px"></textarea></div>
-      </div>
-    </div>
-    <div class="center mt"><button class="b go" id="ok1" style="display:none">就是這個</button></div>
-  </section>
-
-  <!-- 3 牆 + 梯子 + 爬 -->
-  <section class="stage" id="s3">
-    <div class="scene"><svg id="scene" viewBox="0 0 340 430" aria-label="一道牆，和一把木梯">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E7C1"/><stop offset="1" stop-color="#F6E7C1" stop-opacity="0"/></linearGradient>
-        <pattern id="stone" width="40" height="22" patternUnits="userSpaceOnUse"><rect width="40" height="22" fill="#9A9488"/><path d="M0 21.5H40M20 0V11M0 11H40M0 11V22M40 11V22" stroke="#857F73" stroke-width="1.2"/></pattern>
-      </defs>
-      <rect id="glow" x="0" y="0" width="340" height="120" fill="url(#sky)" opacity="0"/>
-      <text id="cTxt" x="292" y="46" class="cmark" opacity="0">C</text><path id="cPath" d="M248 58 Q270 50 284 52" stroke="#B9862A" stroke-width="2" stroke-dasharray="4 4" fill="none" opacity="0"/>
-      <rect x="96" y="60" width="148" height="342" fill="url(#stone)" rx="2"/>
-      <rect x="92" y="54" width="156" height="10" fill="#857F73" rx="2"/>
-      <line x1="0" y1="402" x2="340" y2="402" stroke="#7A6A55" stroke-width="2"/>
-      <text x="10" y="424" class="abl" id="lblA"></text>
-      <text x="330" y="424" class="abl" text-anchor="end" id="lblB"></text>
-      <g id="ladder"></g>
-      <g id="climber"><circle cx="0" cy="-30" r="7" fill="#2F6F73"/><path d="M0 -23 L0 -6 M0 -18 L-8 -11 M0 -18 L8 -11 M0 -6 L-6 4 M0 -6 L6 4" stroke="#2F6F73" stroke-width="3" stroke-linecap="round" fill="none"/></g>
-    </svg>
-    <div class="fear" id="fear"></div></div>
-
-    <p class="hint center" id="wallInfo"></p>
-
-    <!-- 做梯子 -->
-    <div id="buildWrap" style="display:none">
-      <div class="rungcard">
-        <div class="kk" id="rungNo"></div>
-        <div class="fld"><div class="ask">心裡有一個「一定」——</div>
-          <div class="hintchip" id="rungHint"></div>
-          <textarea id="belief" placeholder="例如：創業，一定賺不到錢。" style="min-height:64px"></textarea></div>
-        <div id="askWrap" style="display:none">
-          <p class="howknow">你怎麼知道，<br>一定是這樣？</p>
-          <div class="fld"><div class="ask">也可能——</div><textarea id="maybe" placeholder="例如：創業也可能賺得到錢，如果我先……" style="min-height:64px"></textarea></div>
-        </div>
-        <div class="center mt"><button class="b go" id="okRung" style="display:none">做好這一階</button></div>
-      </div>
-    </div>
-
-    <!-- 爬 -->
-    <div id="climbWrap" style="display:none">
-      <p class="lead center" id="climbLead">梯子做好了。</p>
-      <div class="center mt"><button class="b go" id="climbBtn">往上爬</button></div>
-    </div>
-
-    <!-- 牆頂 -->
-    <div id="topWrap" style="display:none">
-      <p class="lead center">你爬上來了。<br>從牆頂往下看——</p>
-      <p class="hint center" style="margin-top:-4px">牆的另一邊，還有一條路。至少寫一個。</p>
-      <div class="fld"><div class="ask">既不是 A，也不是 B，可以是——</div><textarea id="c1" placeholder="寫下來……" style="min-height:70px"></textarea></div>
-      <div class="fld"><div class="ask">A 和 B 都要，可以是——</div><textarea id="c2" placeholder="例如：先兼職接案，收入穩定了再離職。" style="min-height:70px"></textarea></div>
-      <div class="center mt"><button class="b go" id="okTop" style="display:none">繼續</button></div>
-    </div>
-  </section>
-
-  <!-- 4 感想 + 送出 -->
-  <section class="stage" id="s4">
+  <div id="dyn"></div>
+  <!-- 6 感想 + 送出 -->
+  <section class="stage" id="s6">
     <div class="fld"><div class="ask">做完這個練習，你的感想是——</div><textarea id="feel" placeholder="寫下來……" style="min-height:120px"></textarea></div>
     <div style="max-width:420px;margin:22px auto 0;text-align:left">
       <div class="hint" style="margin-bottom:6px">你的暱稱（送出給引導人需要）</div>
@@ -340,11 +312,11 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     <div class="hint center" id="sendMsg" style="margin-top:12px;min-height:1.4em"></div>
   </section>
 
-  <!-- 5 留念 -->
-  <section class="stage" id="s5">
+  <!-- 7 留念 -->
+  <section class="stage" id="s7">
     <div class="keep">
       <div class="kk">帶 走 一 句</div>
-      <div class="ans" id="keepLine">爬上牆，<br>才看得見路。</div>
+      <div class="ans" id="keepLine">走出圈圈，<br>只需要一個選擇。</div>
     </div>
     <div class="center mt" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <button class="b ghost" id="dlBtn">下載這次的紀錄（.md）</button>
@@ -386,152 +358,192 @@ function fuse(sel,sec,done){ var line=$(sel); line.style.transition='none'; line
 function need(inp,btn){ var f=function(){ $(btn).disabled=!$(inp).value.trim(); }; $(inp).addEventListener('input',f); f(); }
 
 // ---- 靜心 ----
-var medSec=30, D={rungs:[]};
-function esc(s){ return (s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+// ================= 第五堂 練習三：天竺鼠圈圈 =================
+var medSec=30, medNext=null;
 $('#toMed').addEventListener('click',function(){ show('s1'); });
 $('#medOpts').addEventListener('click',function(e){ var o=e.target.closest('.opt'); if(!o)return; $$('#medOpts .opt').forEach(function(x){x.classList.remove('sel');}); o.classList.add('sel'); medSec=parseInt(o.getAttribute('data-sec'),10); $('#medCustom').value=''; });
 $('#medCustom').addEventListener('input',function(){ $$('#medOpts .opt').forEach(function(x){x.classList.remove('sel');}); var v=parseInt(this.value,10); if(!isNaN(v)) medSec=v; });
 document.querySelector('#medOpts .opt').classList.add('sel');
-function afterMed(){
-  ['aixue_cross_v1','aixue_expect_v1','aixue_collect_v1'].forEach(function(k){ try{ var cc=JSON.parse(localStorage.getItem(k)||'{}'); if(cc.nick&&!$('#nick').value) $('#nick').value=cc.nick; }catch(e){} });
-  show('s2'); setTimeout(function(){ $('#aIn').focus(); },400);
-}
 $('#medStart').addEventListener('click',function(){
-  if(medSec<=0){ afterMed(); return; }
+  var go=medNext||function(){ show('st0'); playLine(); };
+  if(medSec<=0){ go(); return; }
   $('#medSetup').style.display='none'; $('#medRun').style.display='block'; $('#medIntro').textContent='';
-  setTimeout(function(){ bowl(); $('#medSit').textContent='慢慢張開眼。'; setTimeout(afterMed,2200); }, medSec*1000);
+  setTimeout(function(){ bowl(); $('#medSit').textContent='慢慢張開眼。'; setTimeout(go,2200); }, medSec*1000);
 });
+['aixue_cross_v1','aixue_expect_v1','aixue_collect_v1'].forEach(function(k){ try{ var cc=JSON.parse(localStorage.getItem(k)||'{}'); if(cc.nick&&!$('#nick').value) $('#nick').value=cc.nick; }catch(e){} });
 
-// ================= 兩難 =================
-function chkAB(){ var ok=['#aIn','#aLose','#bIn','#bLose'].every(function(s){ return $(s).value.trim(); }); $('#ok1').style.display=ok?'inline-block':'none'; }
-['#aIn','#aLose','#bIn','#bLose'].forEach(function(s){ $(s).addEventListener('input',chkAB); });
-function cut(t,n){ return t.length>n ? t.slice(0,n)+'…' : t; }
+var S=[
+ { who:'范蠡', he:'他', title:'一、工作｜范蠡',
+   story:['春秋末年，越王勾踐被吳國打敗。大臣范蠡陪著他忍辱負重二十多年，臥薪嘗膽，終於滅了吳國。',
+          '范蠡成了上將軍，和另一位大臣文種，都是越國最大的功臣。',
+          '可是范蠡看得出來：勾踐這個人，可以一起吃苦，卻不能一起享福。功勞越大的人，越讓君王睡不著。',
+          '范蠡心裡在打架，文種也是。'],
+   A:'留下來，繼續當大官', B:'辭官回鄉',
+   wheel:['走，捨不得；留，不安心。','范蠡和文種天天上朝，','臉上是功臣的笑，心裡沒有一天快樂。','一天，又一天……'],
+   pre:['文種捨不得走。','幾年後，勾踐派人送給他一把劍，說：「你教我七個方法，我只用了三個就滅了吳國。剩下四個，你帶去地下，替先王試試吧。」','文種拿起劍，自盡了。','范蠡呢？'],
+   end:['范蠡帶著家人，坐上一艘小船，從海上離開了越國。',
+        '他改名換姓，到齊國種田、做生意，後來在「陶」這個地方成了大富翁，人稱「陶朱公」。',
+        '他三次賺到萬貫家財，又三次把錢散給窮朋友和鄉親。'] },
+ { who:'瑪麗', he:'她', title:'二、感情｜瑪麗・居禮',
+   story:['瑪麗是波蘭人。那時的波蘭被俄國統治，學校連波蘭語都不准教。',
+          '她省吃儉用，到巴黎讀書，心裡只有一個念頭：學成之後回去，為祖國做點事。',
+          '在巴黎，她遇見了物理學家皮耶・居禮。他們一起談科學、一起做實驗，皮耶懂她，她也懂皮耶。',
+          '皮耶向她求婚了。'],
+   A:'回波蘭，守住對祖國的承諾', B:'留在法國，嫁給皮耶',
+   wheel:['她回到華沙，想在祖國找一份教職，','卻因為是女人，被大學拒絕了。','皮耶寫信說：「我可以搬去波蘭。」','她夾在兩個國家、兩種人生之間，一個月，又一個月……'],
+   pre:['1895 年，瑪麗做了決定。'],
+   end:['她嫁給了皮耶，但沒有放下波蘭。',
+        '夫妻倆在一間漏雨的棚屋裡做研究。1898 年，她發現了一種新元素，取名為「釙」（Polonium），來自波蘭的名字。那時的世界地圖上已經找不到波蘭，她讓全世界記住了它。',
+        '後來她成為第一位獲得諾貝爾獎的女性，也是唯一在兩個不同科學領域都得獎的人。'] },
+ { who:'南丁格爾', he:'她', title:'三、家庭｜南丁格爾',
+   story:['佛羅倫斯・南丁格爾出生在英國一個富裕的上流家庭。',
+          '十六歲那年，她覺得自己聽見了一個召喚：去照顧受苦的人。她想當護士。',
+          '可是在當時，護士被看成又髒又低賤的工作。母親和姊姊極力反對，覺得全家都會因此蒙羞。家人期待她嫁個好人家，當一位體面的淑女。',
+          '一位她也欣賞的紳士，追求了她好多年。'],
+   A:'順從家人，嫁給那位紳士', B:'跟家裡決裂，離家去當護士',
+   wheel:['白天，她陪著家人應酬、參加舞會；','晚上，她在日記裡寫滿自責和絕望。','姊姊為了她的事崩潰，她更加內疚。','一年，又一年，將近十年……'],
+   pre:['1849 年，她終於給了那位紳士答案。'],
+   end:['她拒絕了求婚，但沒有離家出走。',
+        '她先到德國一所醫護機構受訓，一步一步讓家人看見她是認真的。1853 年，父親終於點頭，每年給她一筆生活費，讓她到倫敦主持一間療養院。',
+        '她走上了自己的路，也沒有失去這個家。一年後，她帶著護士們去了克里米亞戰場，夜裡提著燈巡視傷兵，成了「提燈天使」。'] }
+];
+var ANS={ st:[{},{},{}], me:{} };
 
-// ================= 牆、梯子 =================
-var N=8, GROUND=402, TOP=60, RH=0, pos=-1, FALLS=[], fallen={};
-var HINTS=['關於錢','關於別人怎麼看我','關於我的能力','關於家人','關於年紀','關於時間','關於失敗','關於後悔','關於安全感','關於我配不配','關於「應該」','關於未來'];
-function rungY(i){ return GROUND-(i+1)*RH; }
-function drawLadder(k){
-  var top=k>0 ? rungY(k-1)-8 : GROUND, h='';
-  h+='<line x1="152" y1="'+GROUND+'" x2="152" y2="'+top+'" class="rail"/><line x1="188" y1="'+GROUND+'" x2="188" y2="'+top+'" class="rail"/>';
-  for(var i=0;i<k;i++){ h+='<line x1="152" y1="'+rungY(i)+'" x2="188" y2="'+rungY(i)+'" class="rung'+(i===k-1?' new':'')+'"/>'; }
-  $('#ladder').innerHTML=h;
+function wheelSvg(name){
+  return '<svg viewBox="0 0 400 284" aria-hidden="true">'+
+   '<line x1="0" y1="246" x2="400" y2="246" stroke="var(--line)" stroke-width="2"/>'+
+   '<path d="M140 118 L92 246 M140 118 L188 246" stroke="var(--ink-soft)" stroke-width="5" stroke-linecap="round" opacity=".55"/>'+
+   '<g class="rim"><circle cx="140" cy="118" r="102" fill="none" stroke="var(--teal)" stroke-width="5"/>'+
+   '<g class="spokes">'+[0,30,60,90,120,150].map(function(a){ var r=a*Math.PI/180,x=Math.cos(r)*100,y=Math.sin(r)*100; return '<line x1="'+(140-x).toFixed(1)+'" y1="'+(118-y).toFixed(1)+'" x2="'+(140+x).toFixed(1)+'" y2="'+(118+y).toFixed(1)+'" stroke="var(--teal)" stroke-width="1.6" opacity=".55"/>'; }).join('')+
+   '<circle cx="140" cy="118" r="102" fill="none" stroke="var(--teal)" stroke-width="2" stroke-dasharray="3 13" opacity=".8"/></g>'+
+   '<circle cx="140" cy="118" r="7" fill="var(--teal)"/></g>'+
+   '<g class="man"><circle cx="140" cy="158" r="11" fill="var(--ink)"/>'+
+   '<path d="M140 170 L140 196 M140 176 L128 190 M140 176 L152 188" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" fill="none"/>'+
+   '<path class="leg" d="M140 195 L140 214" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>'+
+   '<path class="leg b" d="M140 195 L140 214" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>'+
+   '<text class="wname" x="140" y="236" text-anchor="middle">'+esc(name)+'</text></g></svg>';
 }
-function placeClimber(p,anim){
-  pos=p; var y=p<0?GROUND:rungY(p);
-  var c=$('#climber'); c.style.transition=anim?'transform .45s ease-in-out':'none';
-  c.setAttribute('transform','translate(170,'+y+')'); c.style.transform='translate(170px,'+y+'px)';
-}
-$('#ok1').addEventListener('click',function(){
-  D.a=$('#aIn').value.trim(); D.aLose=$('#aLose').value.trim(); D.b=$('#bIn').value.trim(); D.bLose=$('#bLose').value.trim();
-  N=8+Math.floor(Math.random()*3); RH=(GROUND-TOP)/N; D.rungs=[];
-  $('#lblA').textContent='← A：'+cut(D.a,8); $('#lblB').textContent=cut(D.b,8)+'：B →';
-  drawLadder(0); placeClimber(-1,false);
-  $('#wallInfo').innerHTML='你站在牆下。左邊是 A，右邊是 B。<br>這道牆，有 <b>'+N+'</b> 階高。';
-  $('#buildWrap').style.display='none'; $('#climbWrap').style.display='none'; $('#topWrap').style.display='none';
-  show('s3');
-  setTimeout(function(){ $('#wallInfo').innerHTML+='<br><span class="sm">做一把梯子吧。每一階，都要拿一個「一定」來換。</span>'; $('#buildWrap').style.display='block'; nextRung(); },1800);
-});
-var hintPool=[];
-function nextRung(){
-  var k=D.rungs.length;
-  if(!hintPool.length) hintPool=HINTS.slice().sort(function(){ return Math.random()-.5; });
-  $('#rungNo').textContent='第 '+(k+1)+' 階，共 '+N+' 階';
-  $('#rungHint').textContent='想不到的話，可以從這裡想：'+hintPool.shift()+'……';
-  $('#belief').value=''; $('#maybe').value=''; $('#askWrap').style.display='none'; $('#okRung').style.display='none';
-  setTimeout(function(){ $('#belief').focus(); },200);
-}
-var askT=null;
-$('#belief').addEventListener('input',function(){
-  clearTimeout(askT);
-  if(this.value.trim() && $('#askWrap').style.display==='none'){ askT=setTimeout(function(){ $('#askWrap').style.display='block'; },900); }
-  chkRung();
-});
-$('#maybe').addEventListener('input',chkRung);
-function chkRung(){ $('#okRung').style.display=($('#belief').value.trim()&&$('#maybe').value.trim())?'inline-block':'none'; }
-$('#okRung').addEventListener('click',function(){
-  D.rungs.push({belief:$('#belief').value.trim(),maybe:$('#maybe').value.trim()});
-  var k=D.rungs.length; drawLadder(k);
-  if(k<N){ nextRung(); window.scrollTo({top:0,behavior:'smooth'}); return; }
-  $('#buildWrap').style.display='none';
-  $('#wallInfo').innerHTML='梯子做好了，<b>'+N+'</b> 階，每一階都是你自己換來的。';
-  var a=Math.max(1,Math.round(N*0.3)), b=Math.round(N*0.6), c=N-2;
-  FALLS=[a,b,c]; fallen={};
-  $('#climbWrap').style.display='block'; $('#climbLead').textContent='爬上去。'; $('#climbBtn').textContent='往上爬';
-  window.scrollTo({top:0,behavior:'smooth'});
-});
+function runWheel(el,fast){ el.className='wheel enter'; void el.offsetWidth; setTimeout(function(){ el.className='wheel'; },60); setTimeout(function(){ if(fast) el.classList.add('fast'); },2600); }
+function exitWheel(el){ el.className='wheel'; setTimeout(function(){ el.classList.add('out'); },900); setTimeout(function(){ el.classList.add('stop'); },3300); }
+function idleWheel(el){ el.className='wheel stop idle'; }
+function caption(box,lines,done){ box.innerHTML=lines.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join(''); var ps=box.querySelectorAll('p'), i=0;
+  (function nx(){ if(i>=ps.length){ if(done) setTimeout(done,600); return; } ps[i].classList.add('on'); i++; setTimeout(nx,1900); })(); }
+function sec(id,inner){ return '<section class="stage" id="'+id+'">'+inner+'</section>'; }
+function ta(id,ph,h){ return '<textarea id="'+id+'" placeholder="'+(ph||'寫下來……')+'" style="min-height:'+(h||80)+'px"></textarea>'; }
 
-// ================= 爬 =================
-var climbing=false, fearIdx=0;
-function fearLines(){ return [
-  '下來吧，太危險了。',
-  '萬一真的失去「'+cut(D.aLose,14)+'」呢？',
-  '萬一真的失去「'+cut(D.bLose,14)+'」呢？',
-  '你憑什麼？',
-  '原來的地方，比較安全。'
-]; }
-$('#climbBtn').addEventListener('click',function(){
-  if(climbing) return; climbing=true; this.style.visibility='hidden'; $('#fear').classList.remove('on');
-  step();
+// ---- 產生各階段 ----
+var H='';
+S.forEach(function(s,k){
+  H+=sec('st'+k,'<div class="sth">'+s.title+'</div><div class="story">'+s.story.map(function(t){return '<p>'+t+'</p>';}).join('')+'</div>'+
+    '<div class="ab"><div class="op"><div class="k">A</div><div class="v">'+s.A+'</div></div><div class="op"><div class="k">B</div><div class="v">'+s.B+'</div></div></div>'+
+    '<div class="fld" style="margin-top:14px"><div class="ask">如果'+s.who+'想選 A，'+s.he+'心裡的瓦薩那會說什麼？</div>'+ta('st'+k+'a','「可是……」')+'</div>'+
+    '<div class="fld"><div class="ask">如果'+s.who+'想選 B，'+s.he+'的瓦薩那又會說什麼？</div>'+ta('st'+k+'b','「可是……」')+'</div>'+
+    '<div class="center mt"><button class="b go" id="st'+k+'ok" disabled>寫好了</button></div>');
+  H+=sec('wh'+k,'<div class="wheel" id="wh'+k+'w">'+wheelSvg(s.who)+'</div><div class="wcap" id="wh'+k+'c"></div>'+
+    '<div class="center mt"><button class="b go" id="wh'+k+'ok" style="visibility:hidden;opacity:0;transition:opacity 1s">繼續</button></div>');
 });
-function step(){
-  var nx=pos+1;
-  if(nx>=N){ placeClimber(N-1,true); setTimeout(atTop,700); return; }
-  placeClimber(nx,true);
-  if(FALLS.indexOf(nx)>=0 && !fallen[nx]){
-    fallen[nx]=1;
-    setTimeout(function(){
-      var L=fearLines(), f=$('#fear'); f.textContent=L[fearIdx%L.length]; fearIdx++; f.classList.add('on');
-      $('#scene').classList.add('shake');
-      setTimeout(function(){
-        $('#scene').classList.remove('shake');
-        var c=$('#climber'); c.style.transition='transform .7s cubic-bezier(.6,0,.9,.6)';
-        var back=Math.max(-1,pos-2); pos=back; var y=back<0?GROUND:rungY(back);
-        c.style.transform='translate(170px,'+y+'px)';
-        setTimeout(function(){ climbing=false; $('#climbLead').textContent='你滑下來了。'; var bt=$('#climbBtn'); bt.textContent='再爬'; bt.style.visibility='visible'; },800);
-      },1300);
-    },500);
-    return;
-  }
-  setTimeout(step,520);
-}
-function atTop(){
-  $('#fear').classList.remove('on'); $('#climbWrap').style.display='none';
-  $('#glow').style.transition='opacity 2s'; $('#glow').setAttribute('opacity','1'); $('#glow').style.opacity='1';
-  $('#cTxt').style.transition='opacity 2s 1s'; $('#cTxt').style.opacity='1'; $('#cPath').style.transition='opacity 2s 1.4s'; $('#cPath').style.opacity='1';
-  $('#wallInfo').innerHTML='';
-  setTimeout(function(){ $('#topWrap').style.display='block'; $('#c1').focus(); },1600);
-}
-function chkTop(){ $('#okTop').style.display=($('#c1').value.trim()||$('#c2').value.trim())?'inline-block':'none'; }
-$('#c1').addEventListener('input',chkTop); $('#c2').addEventListener('input',chkTop);
-$('#okTop').addEventListener('click',function(){ D.c1=$('#c1').value.trim(); D.c2=$('#c2').value.trim(); show('s4'); chkSend(); setTimeout(function(){$('#feel').focus();},400); });
+H+=sec('own','<p class="lead center">輪到你了。<br>你現在，有沒有一件卡住的事？</p>'+
+  '<div class="fld"><div class="ask">這件事是——</div>'+ta('meWhat','簡單寫下來……',70)+'</div>'+
+  '<div class="ab" style="margin-top:6px"><div class="op"><div class="k">A</div><input class="line" id="meA" type="text" placeholder="一種選擇" autocomplete="off" style="margin-top:4px"></div>'+
+  '<div class="op"><div class="k">B</div><input class="line" id="meB" type="text" placeholder="另一種選擇" autocomplete="off" style="margin-top:4px"></div></div>'+
+  '<div class="fld" style="margin-top:14px"><div class="ask">想選 A 的時候，你的瓦薩那會說——</div>'+ta('meSa','「可是……」')+'</div>'+
+  '<div class="fld"><div class="ask">想選 B 的時候，你的瓦薩那會說——</div>'+ta('meSb','「可是……」')+'</div>'+
+  '<div class="center mt"><button class="b go" id="ownOk" disabled>寫好了</button></div>');
+H+=sec('jump','<div class="bigt">跳出天竺鼠圈圈</div><hr class="rule"><p class="lead center">那三個人，後來怎麼了？</p><div class="center mt"><button class="b go" id="jumpOk">看下去</button></div>');
+S.forEach(function(s,k){
+  H+=sec('rv'+k,'<div class="sth">'+s.title+'</div><div class="endtx">'+s.pre.map(function(t){return '<p>'+t+'</p>';}).join('')+'</div>'+
+    '<p class="lead" style="margin:16px 0 4px">'+s.who+'的瓦薩那曾經說——</p>'+
+    '<div class="said"><div class="k">A｜'+s.A+'</div><div class="v" id="rv'+k+'sa"></div></div>'+
+    '<div class="said"><div class="k">B｜'+s.B+'</div><div class="v" id="rv'+k+'sb"></div></div>'+
+    '<div class="fld" style="margin-top:16px"><div class="ask">但'+s.who+'沒有選擇 A，也沒有選擇 B。<br>你猜，'+s.who+'選了什麼？</div>'+ta('rv'+k+'g')+'</div>'+
+    '<div class="center mt"><button class="b go" id="rv'+k+'ok" disabled>揭曉</button></div>'+
+    '<div id="rv'+k+'end" style="display:none"><div class="wheel" id="rv'+k+'w">'+wheelSvg(s.who)+'</div><div class="endtx" style="margin-top:12px">'+s.end.map(function(t){return '<p>'+t+'</p>';}).join('')+'</div>'+
+    '<div class="fld" style="margin-top:16px"><div class="ask">那麼，'+s.who+'的瓦薩那在哪裡？</div>'+ta('rv'+k+'w2')+'</div>'+
+    '<div class="center mt"><button class="b go" id="rv'+k+'next" disabled>繼續</button></div></div>');
+});
+H+=sec('fin','<div class="wheel" id="finW">'+wheelSvg('你')+'</div>'+
+  '<div class="ab" style="margin-top:14px"><div class="op"><div class="k">A</div><div class="v" id="finA"></div><div class="said" style="margin-top:8px"><div class="k">瓦薩那說</div><div class="v" id="finSa"></div></div></div>'+
+  '<div class="op"><div class="k">B</div><div class="v" id="finB"></div><div class="said" style="margin-top:8px"><div class="k">瓦薩那說</div><div class="v" id="finSb"></div></div></div></div>'+
+  '<p class="qq" style="margin-top:22px">矛盾，是自己給自己的一道牆。</p>'+
+  '<div class="fld"><div class="ask">現在輪到你了，你會怎麼選，才能走出天竺鼠圈圈？</div>'+ta('meChoice','',100)+'</div>'+
+  '<div class="center mt"><button class="b go" id="finOk" disabled>就這樣選</button></div>');
+H+=sec('where','<div class="wheel" id="whereW">'+wheelSvg('你')+'</div>'+
+  '<p class="qq reveal2" id="whereQ" style="margin-top:18px">現在，你的瓦薩那又在哪裡呢？</p>'+
+  '<div class="fld">'+ta('meWhere','',100)+'</div>'+
+  '<div class="center mt"><button class="b go" id="whereOk" disabled>寫好了</button></div>');
+$('#dyn').outerHTML=H;
 
-// ---- 送出 ----
+function needAll(ids,btn){ var f=function(){ $(btn).disabled=!ids.every(function(i){ return $(i).value.trim(); }); }; ids.forEach(function(i){ $(i).addEventListener('input',f); }); f(); }
+function playLine(){}
+S.forEach(function(s,k){
+  needAll(['#st'+k+'a','#st'+k+'b'],'#st'+k+'ok');
+  $('#st'+k+'ok').addEventListener('click',function(){
+    ANS.st[k].sa=$('#st'+k+'a').value.trim(); ANS.st[k].sb=$('#st'+k+'b').value.trim();
+    show('wh'+k); var w=$('#wh'+k+'w'); runWheel(w,k===2);
+    $('#wh'+k+'c').innerHTML=''; var b=$('#wh'+k+'ok'); b.style.visibility='hidden'; b.style.opacity='0';
+    setTimeout(function(){ caption($('#wh'+k+'c'),s.wheel,function(){ b.style.visibility='visible'; b.style.opacity='1'; }); },2700);
+  });
+  $('#wh'+k+'ok').addEventListener('click',function(){ show(k<2?'st'+(k+1):'own'); });
+  needAll(['#rv'+k+'g'],'#rv'+k+'ok');
+  $('#rv'+k+'ok').addEventListener('click',function(){
+    ANS.st[k].guess=$('#rv'+k+'g').value.trim(); this.style.display='none'; $('#rv'+k+'g').readOnly=true;
+    var e=$('#rv'+k+'end'); e.style.display='block'; var w=$('#rv'+k+'w'); w.className='wheel'; exitWheel(w);
+    setTimeout(function(){ e.scrollIntoView({behavior:'smooth',block:'start'}); },150);
+  });
+  needAll(['#rv'+k+'w2'],'#rv'+k+'next');
+  $('#rv'+k+'next').addEventListener('click',function(){ ANS.st[k].where=$('#rv'+k+'w2').value.trim(); if(k<2) goRv(k+1); else goFin(); });
+});
+needAll(['#meWhat','#meA','#meB','#meSa','#meSb'],'#ownOk');
+$('#ownOk').addEventListener('click',function(){
+  ['What','A','B','Sa','Sb'].forEach(function(f){ ANS.me[f]=$('#me'+f).value.trim(); });
+  show('jump');
+});
+function goRv(k){ $('#rv'+k+'sa').textContent=ANS.st[k].sa; $('#rv'+k+'sb').textContent=ANS.st[k].sb; idleWheel($('#rv'+k+'w')); show('rv'+k); }
+$('#jumpOk').addEventListener('click',function(){ goRv(0); });
+function goFin(){
+  $('#finA').textContent=ANS.me.A; $('#finB').textContent=ANS.me.B; $('#finSa').textContent=ANS.me.Sa; $('#finSb').textContent=ANS.me.Sb;
+  show('fin'); runWheel($('#finW'),true);
+}
+needAll(['#meChoice'],'#finOk');
+$('#finOk').addEventListener('click',function(){
+  ANS.me.choice=$('#meChoice').value.trim(); show('where');
+  var w=$('#whereW'); w.className='wheel fast'; exitWheel(w);
+  $('#whereQ').classList.remove('on'); setTimeout(function(){ $('#whereQ').classList.add('on'); },3400);
+});
+needAll(['#meWhere'],'#whereOk');
+$('#whereOk').addEventListener('click',function(){ ANS.me.where=$('#meWhere').value.trim(); show('s6'); });
+
+// ---- 送出、留念 ----
 function chkSend(){ var ok=$('#feel').value.trim()&&$('#nick').value.trim(); $('#send').style.display=ok?'inline-block':'none'; }
 $('#feel').addEventListener('input',chkSend); $('#nick').addEventListener('input',chkSend);
-function rows(){ return [
-  ['A',D.a+'（會失去：'+D.aLose+'）'],['B',D.b+'（會失去：'+D.bLose+'）'],
-  ['梯子（'+D.rungs.length+' 階）',D.rungs.map(function(r,i){ return (i+1)+'. 一定：'+r.belief+'\n   也可能：'+r.maybe; }).join('\n')],
-  ['C：既不是 A，也不是 B',D.c1||'（沒寫）'],['C：A 和 B 都要',D.c2||'（沒寫）'],['感想',$('#feel').value.trim()]]; }
+function rows(){
+  var R=[];
+  S.forEach(function(s,k){ var a=ANS.st[k], h=s.who;
+    R.push([h+'｜A（'+s.A+'）瓦薩那會說',a.sa||'']); R.push([h+'｜B（'+s.B+'）瓦薩那會說',a.sb||'']);
+    R.push([h+'｜我猜他選了',a.guess||'']); R.push([h+'｜他的瓦薩那在哪裡',a.where||'']); });
+  var m=ANS.me;
+  R.push(['我的兩難',m.What||'']); R.push(['A｜'+(m.A||''),'瓦薩那說：'+(m.Sa||'')]); R.push(['B｜'+(m.B||''),'瓦薩那說：'+(m.Sb||'')]);
+  R.push(['我會怎麼選，走出天竺鼠圈圈',m.choice||'']); R.push(['現在，我的瓦薩那在哪裡',m.where||'']);
+  R.push(['感想',$('#feel').value.trim()]); return R;
+}
 $('#send').addEventListener('click',function(){
   var btn=this,msg=$('#sendMsg'); msg.style.color=''; msg.textContent='送出中……'; btn.disabled=true;
   fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
     body:JSON.stringify({name:$('#nick').value.trim(),lesson:'第五堂 練習三',answers:rows().map(function(r){return {q:r[0],a:r[1]};})})})
     .then(function(r){return r.json();})
-    .then(function(res){ if(!res||!res.ok) throw new Error(); show('s5'); })
+    .then(function(res){ if(!res||!res.ok) throw new Error(); show('s7'); })
     .catch(function(){ msg.style.color='#b4524a'; msg.textContent='送出沒成功，請再按一次。'; btn.disabled=false; });
 });
-// ---- 留念 ----
 $('#againBtn').addEventListener('click',function(){ location.reload(); });
 $('#dlBtn').addEventListener('click',function(){
   function pad(n){return String(n).padStart(2,'0');}
   var d=new Date(),st=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-  var L=['# 練習愛自己 · 第五堂 · 爬牆','','> 日期：'+st,''];
+  var L=['# 練習愛自己 · 第五堂 · 天竺鼠圈圈','','> 日期：'+st,''];
   rows().forEach(function(r){ L.push('## '+r[0],'',r[1],''); });
   L.push('## 帶走一句','',$('#keepLine').textContent,'');
   var blob=new Blob([L.join('\n')],{type:'text/markdown;charset=utf-8'});
   var u=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=u; a.download='練習愛自己_爬牆_'+st.replace(/-/g,'')+'.md';
+  a.href=u; a.download='練習愛自己_天竺鼠圈圈_'+st.replace(/-/g,'')+'.md';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(function(){URL.revokeObjectURL(u);},1500);
 });
