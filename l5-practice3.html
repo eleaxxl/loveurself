@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>練習愛自己｜第五堂 練習三｜天竺鼠圈圈</title>
+<title>練習愛自己｜第五堂 練習三｜爬牆</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -271,7 +271,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <section class="stage on" id="s0">
     <header class="top">
       <div class="kicker">練 習 愛 自 己　·　第 五 堂</div>
-      <h1>天竺鼠圈圈</h1>
+      <h1>爬牆</h1>
       <div class="sub">一個小練習</div>
     </header>
     <hr class="rule">
@@ -316,7 +316,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <section class="stage" id="s7">
     <div class="keep">
       <div class="kk">帶 走 一 句</div>
-      <div class="ans" id="keepLine">走出圈圈，<br>只需要一個選擇。</div>
+      <div class="ans" id="keepLine">矛盾，<br>是自己給自己的一道牆。</div>
     </div>
     <div class="center mt" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <button class="b ghost" id="dlBtn">下載這次的紀錄（.md）</button>
@@ -538,12 +538,12 @@ $('#againBtn').addEventListener('click',function(){ location.reload(); });
 $('#dlBtn').addEventListener('click',function(){
   function pad(n){return String(n).padStart(2,'0');}
   var d=new Date(),st=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-  var L=['# 練習愛自己 · 第五堂 · 天竺鼠圈圈','','> 日期：'+st,''];
+  var L=['# 練習愛自己 · 第五堂 · 爬牆','','> 日期：'+st,''];
   rows().forEach(function(r){ L.push('## '+r[0],'',r[1],''); });
   L.push('## 帶走一句','',$('#keepLine').textContent,'');
   var blob=new Blob([L.join('\n')],{type:'text/markdown;charset=utf-8'});
   var u=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=u; a.download='練習愛自己_天竺鼠圈圈_'+st.replace(/-/g,'')+'.md';
+  a.href=u; a.download='練習愛自己_爬牆_'+st.replace(/-/g,'')+'.md';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(function(){URL.revokeObjectURL(u);},1500);
 });

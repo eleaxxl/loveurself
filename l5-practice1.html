@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>練習愛自己｜第五堂 練習一｜兩個圓</title>
+<title>練習愛自己｜第五堂 練習一｜劃線</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -197,7 +197,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .stimg.dim{opacity:.18;filter:blur(1px)}
 .mirror{max-width:320px;margin:0 auto 18px;border-radius:50%;overflow:hidden;aspect-ratio:1/1;background:#1b2428;box-shadow:0 0 0 8px var(--paper),0 0 0 9px var(--line),0 10px 30px rgba(0,0,0,.18)}
 .mirror video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
-/* ===== 第五堂 練習一：兩個圓 ===== */
+/* ===== 第五堂 練習一：劃線 ===== */
 .reveal2{opacity:0;transform:translateY(8px);transition:opacity 1.6s,transform 1.6s}
 .reveal2.on{opacity:1;transform:none}
 .whos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
@@ -240,7 +240,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <section class="stage on" id="s0">
     <header class="top">
       <div class="kicker">練 習 愛 自 己　·　第 五 堂</div>
-      <h1>兩個圓</h1>
+      <h1>劃線</h1>
       <div class="sub">一個小練習</div>
     </header>
     <hr class="rule">
@@ -279,7 +279,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 
   <!-- 3 辨認 + 劃線 -->
   <section class="stage" id="s3">
-    <div class="pair"><svg id="pair" viewBox="0 -24 340 248" aria-label="你和他，兩個圓">
+    <div class="pair"><svg id="pair" viewBox="0 -24 340 248" aria-label="你和他，劃線">
       <g id="cHim"><circle cx="0" cy="100" r="72" class="chim"/><text x="0" y="106" class="ct cWhoT"></text></g>
       <g id="cMe"><circle cx="0" cy="100" r="72" class="cme"/><text x="0" y="106" class="ct">我</text><g id="arcs"></g></g>
     </svg><canvas id="pen"></canvas></div>
@@ -327,7 +327,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 
   <!-- 5 留念 -->
   <section class="stage" id="s5">
-    <div class="pair small"><svg viewBox="0 -24 340 248" aria-label="分開的兩個圓，「我」的外圍有幾道弧線">
+    <div class="pair small"><svg viewBox="0 -24 340 248" aria-label="分開的劃線，「我」的外圍有幾道弧線">
       <circle cx="96" cy="100" r="72" class="cme"/><text x="96" y="106" class="ct">我</text>
       <g id="keepArcs"></g>
       <circle cx="268" cy="100" r="62" class="chim"/><text x="268" y="106" class="ct cWhoT"></text>
@@ -410,7 +410,7 @@ function chkWho(){ $('#ok1').disabled=!$('#whoIn').value.trim(); }
 $('#whos').addEventListener('click',function(e){ var b=e.target.closest('.wc'); if(!b||b.disabled) return; $('#whoIn').value=b.getAttribute('data-w'); $$('#whos .wc').forEach(function(x){x.classList.toggle('on',x===b);}); chkWho(); });
 $('#whoIn').addEventListener('input',function(){ $$('#whos .wc').forEach(function(x){x.classList.remove('on');}); chkWho(); });
 
-// ================= 兩個圓 =================
+// ================= 劃線 =================
 var SIGNS=[['矛盾的心態','跟他相處，常常不知道怎麼做才好。'],['抗拒親密','有時候，很想離他遠一點。'],['競爭與偏愛','我們常拌嘴，計較彼此。'],['強烈的對比反應','一下子很愛他，一下子又很討厭他。'],['背負對方的情緒','他難過，我也跟著難過；他開心，我也跟著開心。'],['失去自我','在這段關係裡，常常覺得被困住。']];
 var FAR=92, NEAR=26, SEP=84, LIMIT=5.5;
 var DONE=[], P=null, cur=0, dNow=FAR;
