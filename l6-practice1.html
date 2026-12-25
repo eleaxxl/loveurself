@@ -480,9 +480,7 @@ H+=sec('rev','<p class="lead center">你剛剛的判斷——</p><div class="rvl
   '<div id="rmore" class="reveal2"><p class="lead center" style="margin:6px 0">因為每一句，都是從剛剛開的竅裡生出來的：</p>'+
   '<div class="four"><div><b>口</b>說得出來的</div><div><b>耳</b>聽得見的</div><div><b>眼</b>分辨得了的</div><div><b>鼻</b>起了慾望的</div></div>'+
   '<p class="lead center" style="margin:6px 0">都不是渾沌。<br>渾沌，沒有七竅。</p>'+
-  '<p class="qq" style="margin-top:22px">那麼，剛剛跳出來，<br>看著這一切的——是誰？</p>'+
-  '<div class="fld">'+ta('whoA','',90)+'</div>'+
-  '<div class="center mt"><button class="b go" id="rok" disabled>寫好了</button></div></div>');
+  '<div class="center mt"><button class="b go" id="rok">繼續</button></div></div>');
 $('#dyn').outerHTML=H;
 
 function needAll(ids,btn){ var f=function(){ $(btn).disabled=!ids.every(function(i){ return $(i).value.trim(); }); }; ids.forEach(function(i){ $(i).addEventListener('input',f); }); f(); }
@@ -528,8 +526,7 @@ $$('#dis .pick button').forEach(function(b){ b.addEventListener('click',function
   setTimeout(function(){ $('#rq').classList.add('on'); },1400);
   setTimeout(function(){ $('#rmore').classList.add('on'); },3200);
 }); });
-needAll(['#whoA'],'#rok');
-$('#rok').addEventListener('click',function(){ ANS.who=$('#whoA').value.trim(); show('s6'); });
+$('#rok').addEventListener('click',function(){ show('s6'); });
 
 // ---- 送出、留念 ----
 function chkSend(){ var ok=$('#feel').value.trim()&&$('#nick').value.trim(); $('#send').style.display=ok?'inline-block':'none'; }
@@ -539,7 +536,6 @@ function rows(){
   O.forEach(function(o,k){ R.push(['開'+o.name+'：從'+o.from+'到'+o.to+'的感覺',ANS.o[k]||'']); });
   R.push(['跳出來看，它在做什麼',ANS.jump||'']);
   R.push(['瓦薩那還是渾沌？',L.map(function(t,i){ return t+'　→ 我選：'+(picks[i]||''); }).join('\n')]);
-  R.push(['剛剛跳出來看著這一切的，是誰',ANS.who||'']);
   R.push(['感想',$('#feel').value.trim()]); return R;
 }
 $('#send').addEventListener('click',function(){
