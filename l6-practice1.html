@@ -375,7 +375,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 
   <!-- 6 感想 + 送出 -->
   <section class="stage" id="s6">
-    <div class="fld"><div class="ask">做完這個練習，你的感想是——</div><textarea id="feel" placeholder="寫下來……" style="min-height:120px"></textarea></div>
+    <div class="fld"><div class="ask">如果渾沌沒有死，它就在你的裡面，<br>那麼，它此刻在做什麼？</div><textarea id="feel" placeholder="寫下來……" style="min-height:120px"></textarea></div>
     <div style="max-width:420px;margin:22px auto 0;text-align:left">
       <div class="hint" style="margin-bottom:6px">你的暱稱（送出給引導人需要）</div>
       <input class="line" id="nick" type="text" placeholder="你的名字或暱稱" autocomplete="off">
@@ -388,7 +388,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <section class="stage" id="s7">
     <div class="keep">
       <div class="kk">帶 走 一 句</div>
-      <div class="ans" id="keepLine">凡是有字的，<br>都是瓦薩那。</div>
+      <div class="ans" id="keepLine" style="font-size:16.5px;line-height:2.1">是故空中無色，無受想行識，<br>無眼耳鼻舌身意，無色聲香味觸法，<br>無眼界，乃至無意識界。<br>無無明，亦無無明盡，<br>乃至無老死，亦無老死盡。<br>無苦集滅道，無智亦無得。</div>
     </div>
     <div class="center mt" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <button class="b ghost" id="dlBtn">下載這次的紀錄（.md）</button>
@@ -606,7 +606,7 @@ function rows(){
   var R=[['我是怎麼看見瓦薩那的',ANS.ask||''],['渾沌的故事讓我想到',ANS.story||'']];
   O.forEach(function(o,k){ R.push(['開'+o.name+'：從'+o.from+'到'+o.to+'的感覺',ANS.o[k]||'']); });
   R.push(['瓦薩那還是渾沌？',L.map(function(t,i){ return t+'　→ 我選：'+(picks[i]||''); }).join('\n')]);
-  R.push(['感想',$('#feel').value.trim()]); return R;
+  R.push(['如果渾沌沒有死，它就在你的裡面，它此刻在做什麼',$('#feel').value.trim()]); return R;
 }
 $('#send').addEventListener('click',function(){
   var btn=this,msg=$('#sendMsg'); msg.style.color=''; msg.textContent='送出中……'; btn.disabled=true;
