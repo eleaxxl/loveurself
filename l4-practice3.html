@@ -471,19 +471,41 @@ function bowl(soft){
   [[587.33,.22],[880,.1]].forEach(function(f){ var t=a.currentTime,o=a.createOscillator(),g=a.createGain(); o.frequency.value=f[0]; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(soft?f[1]*.55:f[1],t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+4.2); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+4.3); });
 }
 
-var HIST=[];
+var HIST=[], SHOW_BACK=false;
 function show(id,back){
   var cur=document.querySelector('.stage.on');
   if(!back && cur && cur.id!==id){ HIST.push(cur.id); try{ history.pushState({st:id},''); }catch(e){} }
   $$('.stage').forEach(function(s){s.classList.remove('on');}); $('#'+id).classList.add('on'); window.scrollTo({top:0,behavior:'smooth'});
-  var bb=document.getElementById('backBtn'); if(bb) bb.style.display=HIST.length?'block':'none';
+  var bb=document.getElementById('backBtn'); if(bb) bb.style.display=(SHOW_BACK&&HIST.length)?'block':'none';
 }
 (function(){
+  /* 上一頁按鈕：程式保留，畫面上不顯示（SHOW_BACK=false） */
   var bb=document.createElement('button'); bb.id='backBtn'; bb.type='button'; bb.textContent='‹ 上一頁';
   bb.style.cssText='position:fixed;left:12px;top:12px;z-index:90;display:none;font-family:"Noto Sans TC",sans-serif;font-size:13px;letter-spacing:1px;color:var(--teal);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;opacity:.85';
   bb.addEventListener('click',function(){ history.back(); });
   document.body.appendChild(bb);
   window.addEventListener('popstate',function(){ if(HIST.length) show(HIST.pop(),true); });
+  /* 秘密快捷鍵（測試用）：F1 上一頁、F2 下一頁 */
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='F1'&&e.key!=='F2') return;
+    e.preventDefault();
+    var all=$$('.stage'), cur=document.querySelector('.stage.on'), i=all.indexOf(cur);
+    if(e.key==='F1'){ if(HIST.length) history.back(); else if(i>0) show(all[i-1].id,true); }
+    else if(i<all.length-1) show(all[i+1].id);
+  });
+  /* 全覽（測試用）：網址加 ?all，一次列出所有頁面 */
+  if(/[?&]all\b/.test(location.search)){
+    window.addEventListener('load',function(){
+      var st=document.createElement('style');
+      st.textContent='.showall .stage{display:block!important;min-height:0!important;animation:none!important;padding:28px 0 36px!important;border-top:2px dashed var(--line)}'+
+        '.showall .stage *{visibility:visible!important}.showall .stage [style*="display:none"],.showall .stage [style*="display: none"]{display:block!important}'+
+        '.showall .wcap p,.showall .reveal2{opacity:1!important;transform:none!important}.showall .stage.dark::before{display:none}'+
+        '.showall .stage.dark{background:#0f1417;color:#cfd8da}.allid{font-family:"Noto Sans TC",sans-serif;font-size:12px;letter-spacing:1px;color:#fff;background:var(--teal);display:inline-block;border-radius:999px;padding:2px 10px;margin-bottom:10px}';
+      document.head.appendChild(st); document.body.classList.add('showall');
+      try{ if(window.__fillAll) window.__fillAll(); }catch(err){}
+      $$('.stage').forEach(function(s,n){ var t=document.createElement('div'); t.className='allid'; t.textContent=(n+1)+'｜'+s.id; s.insertBefore(t,s.firstChild); });
+    });
+  }
 })();
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function fill(cls,v){ $$('.'+cls).forEach(function(e){ e.textContent=v; }); }
