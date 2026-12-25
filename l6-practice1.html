@@ -290,6 +290,9 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .four{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
 .four div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:16px;text-align:center}
 .four b{color:var(--teal);font-family:var(--sans);margin-right:6px}
+.vbig{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden}
+.vbig span{font-family:var(--hand);font-weight:700;font-size:16vw;letter-spacing:.1em;color:#B0743A;white-space:nowrap;animation:vbig 10s ease-in-out forwards;opacity:0}
+@keyframes vbig{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1)}70%{opacity:1;transform:scale(5)}100%{opacity:0;transform:scale(7)}}
 </style>
 </head>
 <body>
@@ -499,12 +502,10 @@ O.forEach(function(o,k){
     '<div id="o'+k+'w" style="display:none"><div class="fld" style="margin-top:18px"><div class="ask">從'+o.from+'，到'+o.to+'，是什麼感覺？</div>'+ta('o'+k+'a')+'</div>'+
     '<div class="center mt"><button class="b go" id="o'+k+'ok" disabled>'+(k<3?'鑿下一竅':'繼續')+'</button></div></div>');
 });
-H+=sec('jump','<div class="face" id="jf">'+faceSvg()+'</div><div class="vlabel" id="jl">瓦 薩 那</div>'+
-  '<p class="lead center" id="jt">四竅都開了。<br>現在，從這個開了竅的身體，跳出來。</p>'+
-  '<div class="center mt" id="jgo"><button class="b go" id="jb">跳出來</button></div>'+
-  '<div class="wcap" id="jc"></div>'+
-  '<div id="jw" style="display:none"><div class="fld" style="margin-top:18px"><div class="ask">站在外面看著它，它在做什麼？</div>'+ta('jA')+'</div>'+
-  '<div class="center mt"><button class="b go" id="jok" disabled>繼續</button></div></div>');
+H+=sec('jump','<div class="face" id="jf">'+faceSvg()+'</div>'+
+  '<p class="lead center" id="jt">七竅都開了。<br>現在，看看這個開了七竅的東西，它已經不是渾沌了。</p>'+
+  '<div class="center mt" id="jgo"><button class="b go" id="jb">它是？</button></div>'+
+  '<div class="wcap" id="jc"></div>');
 var L=['「你又搞砸了。」','「再努力一點，就會被喜歡了。」','「我很清楚地看著自己，我知道自己有多糟。」','「我已經放下了，現在只是靜靜地觀察。」','「我注意到，我在呼吸。」','「這樣很好，我很平靜。」'];
 H+=sec('dis','<p class="lead center">開了竅，它就開始說話了。<br>下面每一句，是瓦薩那說的，還是渾沌說的？</p>'+
   '<div class="line1" id="dl"></div>'+
@@ -544,15 +545,14 @@ O.forEach(function(o,k){
   });
 });
 $('#jb').addEventListener('click',function(){
-  $('#jgo').style.display='none'; $('#jt').style.display='none';
-  $('#jf').classList.add('away');
-  setTimeout(function(){ $('#jl').classList.add('on'); },2000);
-  setTimeout(function(){ caption($('#jc'),['它看得見、聽得見、聞得到，也說得出。','這個開了竅的東西——','就是你的瓦薩那。'],function(){ $('#jw').style.display='block'; }); },2800);
+  $('#jgo').style.display='none';
+  caption($('#jc'),['看得見、聽得見、聞得到，也說得出。','這個開了竅的東西——'],function(){
+    var v=document.createElement('div'); v.className='vbig'; v.innerHTML='<span>瓦薩那</span>'; document.body.appendChild(v);
+    setTimeout(function(){ v.remove(); di=0; picks=[]; nextLine(); show('dis'); },10000);
+  });
 });
-needAll(['#jA'],'#jok');
 var di=0, picks=[];
 function nextLine(){ $('#dl').textContent=L[di]; $('#dp').textContent=(di+1)+' / '+L.length; }
-$('#jok').addEventListener('click',function(){ ANS.jump=$('#jA').value.trim(); di=0; picks=[]; nextLine(); show('dis'); });
 $$('#dis .pick button').forEach(function(b){ b.addEventListener('click',function(){
   picks[di]=this.getAttribute('data-v'); di++;
   if(di<L.length){ nextLine(); return; }
@@ -567,8 +567,8 @@ $('#rok').addEventListener('click',function(){ show('s6'); });
 window.__fillAll=function(){
   O.forEach(function(o,k){ openFace($('#o'+k+'f'),k+1);
     $('#o'+k+'c').innerHTML=o.guide.map(function(t){ return '<p class="on">'+esc(t)+'</p>'; }).join('')+'<p class="on">（感受 20 秒後）張開眼。'+o.name+'，開了。</p>'; });
-  openFace($('#jf'),4); $('#jl').classList.add('on');
-  $('#jc').innerHTML=['它看得見、聽得見、聞得到，也說得出。','這個開了竅的東西——','就是你的瓦薩那。'].map(function(t){ return '<p class="on">'+t+'</p>'; }).join('');
+  openFace($('#jf'),4);
+  $('#jc').innerHTML=['看得見、聽得見、聞得到，也說得出。','這個開了竅的東西——','（「瓦薩那」三個大字淡入、放大到滿版、淡出，約 10 秒，自動轉下一頁）'].map(function(t){ return '<p class="on">'+t+'</p>'; }).join('');
   $('#dl').innerHTML=L.map(esc).join('<br>'); $('#dp').textContent='（實際一次一句，共 '+L.length+' 句）';
   $('#rl').innerHTML=L.map(function(t){ return '<div class="r"><span class="t">'+esc(t)+'</span><span class="m">你選：—</span></div>'; }).join('');
 };
@@ -579,7 +579,6 @@ $('#feel').addEventListener('input',chkSend); $('#nick').addEventListener('input
 function rows(){
   var R=[['我是怎麼看見瓦薩那的',ANS.ask||''],['渾沌的故事讓我想到',ANS.story||'']];
   O.forEach(function(o,k){ R.push(['開'+o.name+'：從'+o.from+'到'+o.to+'的感覺',ANS.o[k]||'']); });
-  R.push(['跳出來看，它在做什麼',ANS.jump||'']);
   R.push(['瓦薩那還是渾沌？',L.map(function(t,i){ return t+'　→ 我選：'+(picks[i]||''); }).join('\n')]);
   R.push(['感想',$('#feel').value.trim()]); return R;
 }
