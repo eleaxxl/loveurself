@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>練習愛自己｜第六堂 練習二｜捉迷藏</title>
+<title>練習愛自己｜第六堂 練習二｜出竅</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -279,6 +279,14 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 .bigq{font-size:21px;line-height:2;text-align:center;color:var(--ink);margin:16px 0}
 .nm{font-size:64px;letter-spacing:.25em;text-indent:.25em;text-align:center;color:var(--teal);margin:12px 0 6px;font-family:var(--hand);opacity:0;transition:opacity 2s}
 .nm.on{opacity:1}
+.mirror{position:relative;max-width:300px;margin:6px auto 14px;border-radius:50%;overflow:hidden;aspect-ratio:1/1;background:#1b2428;box-shadow:0 0 0 8px var(--paper),0 0 0 9px var(--line),0 10px 30px rgba(0,0,0,.18)}
+.mirror video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
+.mirror .nocamtx{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;color:#cfd8da;font-size:14px;line-height:1.8;padding:30px}
+.mirror.nocam .nocamtx{display:flex}
+.steps{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 22px;margin:8px 0 16px;font-size:17px;line-height:2.1}
+.steps li{margin:0}
+.sci{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-size:16px;line-height:2;margin:8px 0 16px}
+.sci b{color:var(--teal)}
 </style>
 </head>
 <body>
@@ -288,17 +296,19 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <section class="stage on" id="s0">
     <header class="top">
       <div class="kicker">練 習 愛 自 己　·　第 六 堂</div>
-      <h1>捉迷藏</h1>
+      <h1>出竅</h1>
       <div class="sub">一個小練習</div>
     </header>
     <hr class="rule">
     <div class="center mt"><button class="b go" id="toStart">開始</button></div>
   </section>
 
-  <!-- 1 靜心：回到渾沌 -->
+  <!-- 1 凝視（靜心） -->
   <section class="stage" id="s1">
     <div class="med">
-      <div class="lead center" id="medIntro">先讓自己靜下來。</div>
+      <div class="lead center" id="medIntro">現在，我們要讓自己「出竅」。<br>先凝視自己的眼睛。</div>
+      <div class="mirror" id="mirror"><video id="cam" playsinline muted autoplay></video><div class="nocamtx">沒有鏡頭也沒關係，<br>拿一面鏡子，或閉上眼想像自己的臉。</div></div>
+      <div class="center" id="camGo"><button class="b ghost" id="camBtn">打開鏡頭</button></div>
       <div id="medSetup">
         <div class="opts" id="medOpts">
           <div class="opt" data-sec="30">30 秒</div>
@@ -307,12 +317,11 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
           <div class="opt" data-sec="90">90 秒</div>
         </div>
         <div class="custom"><input id="medCustom" type="text" inputmode="numeric" placeholder="自訂秒數"></div>
-        <p class="hint" style="margin-top:18px">閉上眼，跟著呼吸。<br>聽見磬聲，再張開眼。</p>
-        <div class="center mt"><button class="b go" id="medStart">靜心開始</button></div>
+        <p class="hint" style="margin-top:14px">看著鏡中自己的眼睛，不用想什麼。<br>聽見磬聲，再往下。<br>（畫面只在你的裝置上，不錄影、不上傳。）</p>
+        <div class="center mt"><button class="b go" id="medStart">開始凝視</button></div>
       </div>
       <div id="medRun" style="display:none">
-        <div class="breath"></div>
-        <div class="sitting" id="medSit">閉上眼……</div>
+        <div class="sitting" id="medSit">看著自己的眼睛……</div>
       </div>
     </div>
   </section>
@@ -321,7 +330,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 
   <!-- 6 感想 + 送出 -->
   <section class="stage" id="s6">
-    <div class="fld"><div class="ask">找不到他，他卻一直都在。<br>此刻，你感覺到什麼？</div><textarea id="feel" placeholder="寫下來……" style="min-height:120px"></textarea></div>
+    <div class="fld"><div class="ask">出竅的那一個，什麼都沒有，卻一直都在。<br>此刻，你感覺到什麼？</div><textarea id="feel" placeholder="寫下來……" style="min-height:120px"></textarea></div>
     <div style="max-width:420px;margin:22px auto 0;text-align:left">
       <div class="hint" style="margin-bottom:6px">你的暱稱（送出給引導人需要）</div>
       <input class="line" id="nick" type="text" placeholder="你的名字或暱稱" autocomplete="off">
@@ -411,142 +420,150 @@ function fuse(sel,sec,done){ var line=$(sel); line.style.transition='none'; line
   setTimeout(function(){ bowl(); done(); }, sec*1000); }
 function need(inp,btn){ var f=function(){ $(btn).disabled=!$(inp).value.trim(); }; $(inp).addEventListener('input',f); f(); }
 
-// ================= 第六堂 練習二：捉迷藏 =================
-var ANS={ ex:[], cat:[] };
-function caption(box,lines,done){ box.innerHTML=lines.map(function(t){ return '<p>'+t+'</p>'; }).join(''); var ps=box.querySelectorAll('p'), i=0;
-  (function nx(){ if(i>=ps.length){ if(done) setTimeout(done,600); return; } ps[i].classList.add('on'); i++; setTimeout(nx,1900); })(); }
+// ================= 第六堂 練習二：出竅 =================
+var ANS={ ex:[] };
+function caption(box,lines,done,gap){ box.innerHTML=lines.map(function(t){ return '<p>'+t+'</p>'; }).join(''); var ps=box.querySelectorAll('p'), i=0;
+  (function nx(){ if(i>=ps.length){ if(done) setTimeout(done,600); return; } ps[i].classList.add('on'); i++; setTimeout(nx,gap||1900); })(); }
 function sec(id,inner){ return '<section class="stage" id="'+id+'">'+inner+'</section>'; }
 function ta(id,ph,h){ return '<textarea id="'+id+'" placeholder="'+(ph||'寫下來……')+'" style="min-height:'+(h||80)+'px"></textarea>'; }
 function needAll(ids,btn){ var f=function(){ $(btn).disabled=!ids.every(function(i){ return $(i).value.trim(); }); }; ids.forEach(function(i){ $(i).addEventListener('input',f); }); f(); }
-
-$('#toStart').addEventListener('click',function(){ show('s1'); });
-
-// ---- 靜心 ----
-var medSec=30;
-$('#medOpts').addEventListener('click',function(e){ var o=e.target.closest('.opt'); if(!o)return; $$('#medOpts .opt').forEach(function(x){x.classList.remove('sel');}); o.classList.add('sel'); medSec=parseInt(o.getAttribute('data-sec'),10); $('#medCustom').value=''; });
-$('#medCustom').addEventListener('input',function(){ $$('#medOpts .opt').forEach(function(x){x.classList.remove('sel');}); var v=parseInt(this.value,10); if(!isNaN(v)) medSec=v; });
-document.querySelector('#medOpts .opt').classList.add('sel');
-$('#medStart').addEventListener('click',function(){
-  var go=function(){ show('intro'); };
-  if(medSec<=0){ go(); return; }
-  $('#medSetup').style.display='none'; $('#medRun').style.display='block'; $('#medIntro').textContent='';
-  setTimeout(function(){ bowl(); $('#medSit').textContent='慢慢張開眼。'; setTimeout(go,2200); }, medSec*1000);
-});
 ['aixue_cross_v1','aixue_expect_v1','aixue_collect_v1'].forEach(function(k){ try{ var cc=JSON.parse(localStorage.getItem(k)||'{}'); if(cc.nick&&!$('#nick').value) $('#nick').value=cc.nick; }catch(e){} });
 
-// ---- 第一段：是誰知道的 ----
+// ---- 實驗 ----
 var EX=[
- { n:'一', act:'閉上眼睛，<br>用一根食指，慢慢碰你的鼻尖。', sec:8,
-   ch:[['眼睛','可是你剛剛閉著眼睛。'],['手指','手指只是碰到了。<br>碰到，和知道碰到，是兩回事。'],['鼻子','鼻子只是被碰到了。<br>被碰到，和知道被碰到，是兩回事。'],['我','好。那個「我」在哪裡？<br>指給我看。']],
-   end:'有一個「知道」，<br>比眼睛、手指、鼻子都早一步。' },
- { n:'二', act:'站起來，單腳站十秒。<br>感覺身體自己在左右微調，保持平衡。', sec:10,
-   ch:[['腳','腳只是在出力。'],['肌肉','肌肉只是在收縮、放鬆。'],['大腦','大腦在計算。<br>可是，你看得到它在算嗎？'],['我','好。那個「我」在哪裡？<br>指給我看。']],
-   end:'你沒有命令它，它自己就在調。<br>可是，「知道它在調」的，是誰？' },
- { n:'三', act:'閉上眼睛，<br>聽一個你身邊的聲音。', sec:10,
-   ch:[['耳朵','耳朵只是收到了聲波。'],['大腦','大腦在辨認。<br>可是，「知道大腦在辨認」的，又是誰？'],['我','好。那個「我」在哪裡？<br>指給我看。']],
+ { id:'exA', n:'一', act:'<ol class="steps"><li>閉上眼睛。</li><li>用食指輕點你的鼻尖。</li><li>再輕點你的耳朵。</li><li>再輕點你的嘴唇。</li><li>最後，兩隻手分開，閉著眼睛慢慢靠近，<br>讓兩手的五根手指，指尖輕點指尖。</li></ol>',
+   ch:[['手指','手指只是碰到了。<br>碰到，和知道碰到，是兩回事。'],['鼻子、耳朵、嘴唇','它們只是被碰到了。<br>被碰到，和知道被碰到，是兩回事。'],['本體感覺（大腦）','對，科學叫它「本體感覺」。<br>下一頁，我們好好說明它。'],['我','好。那個「我」在哪裡？<br>指給我看。']], end:'' },
+ { id:'exB', n:'二', act:'<div class="exp">閉上眼睛，<br>聽一個你身邊的聲音。</div>',
+   ch:[['耳朵','耳朵只是收到了聲波。'],['大腦','大腦在辨認聲音。<br>可是，「知道大腦在辨認」的，又是誰？'],['我','好。那個「我」在哪裡？<br>指給我看。']],
    end:'聲音來了，又停了。<br>那個在聽的，沒有跟著停。' },
- { n:'四', act:'閉上眼睛，<br>等第一個念頭浮起來。', sec:12,
+ { id:'exC', n:'三', act:'<div class="exp">閉上眼睛，<br>等第一個念頭浮起來。</div>',
    ch:[['念頭自己','念頭不會知道自己。'],['大腦','大腦生出了念頭。<br>可是，「看著念頭浮起來」的，是誰？'],['我','好。那個「我」在哪裡？<br>指給我看。']],
    end:'念頭來了，又走了。<br>知道它來、知道它走的，沒有跟著走。' }
 ];
 var H='';
 H+=sec('intro','<p class="lead">上一個練習，你看見了開了竅的瓦薩那。<br>它會看、會聽、會說，也會想要。</p>'+
   '<p class="bigq">那麼，看見它的，是誰？</p>'+
-  '<p class="lead center">我們來做幾個很小的實驗。</p>'+
+  '<p class="lead center">我們先做幾個很小的實驗。</p>'+
   '<div class="center mt"><button class="b go" id="introOk">好</button></div>');
-EX.forEach(function(x,k){
-  H+=sec('ex'+k,'<div class="exn">實 驗 '+x.n+'</div><div class="exp">'+x.act+'</div>'+
-    '<div class="center" id="ex'+k+'go"><button class="b go" id="ex'+k+'b">做做看</button><div class="fuse" id="ex'+k+'fu" style="display:none"><div class="fuseline" id="ex'+k+'fl"></div></div></div>'+
-    '<div id="ex'+k+'q" style="display:none"><div class="who">是誰知道的？</div>'+
+function exHtml(x){
+  return '<div class="exn">實 驗 '+x.n+'</div>'+x.act+
+    '<div class="center" id="'+x.id+'go"><button class="b go" id="'+x.id+'b">做好了</button></div>'+
+    '<div id="'+x.id+'q" style="display:none"><div class="who">是誰知道的？</div>'+
     '<div class="chs">'+x.ch.map(function(c,i){ return '<button class="b ghost" data-i="'+i+'">'+c[0]+'</button>'; }).join('')+'</div>'+
-    '<div class="reply" id="ex'+k+'r"></div>'+
-    '<div class="center mt"><button class="b go" id="ex'+k+'ok" style="visibility:hidden">繼續</button></div></div>');
-});
-H+=sec('sum','<p class="bigq">有一個在知道。<br>但說不出是誰。</p>'+
-  '<p class="lead center">那就去抓抓看吧。</p>'+
-  '<div class="center mt"><button class="b go" id="sumOk">開始抓</button></div>');
-// ---- 第二段：抓 ----
-H+=sec('cat','<p class="lead center" id="catLead">閉上眼，回頭看——<br>那個正在看的，是什麼？<br>寫下你抓到的。</p>'+
-  '<div class="nest" id="nest"><div class="eye">　</div></div>'+
-  '<div class="fld" id="catF">'+ta('catA','我抓到了……',70)+'</div>'+
-  '<div class="center mt" id="catGo"><button class="b go" id="catOk" disabled>抓到了</button></div>'+
-  '<div class="reply" id="catR"></div>'+
-  '<div class="center mt" id="catNext" style="display:none;gap:12px;justify-content:center;flex-wrap:wrap"><button class="b ghost" id="catMore">再抓一次</button><button class="b go" id="catStop">抓不到</button></div>');
-H+=sec('none','<div class="reply" id="noneR" style="min-height:8em"></div>'+
-  '<p class="qq reveal2" id="noneQ" style="margin-top:10px">我找不到他，<br>但他一直存在。</p>'+
-  '<div class="center mt"><button class="b go" id="noneOk" style="visibility:hidden">繼續</button></div>');
-H+=sec('name','<p class="lead center">瓦薩那有名字。<br>這一個，我們也給它一個名字——</p>'+
-  '<div class="nm" id="nmT">渾沌</div>'+
-  '<div class="reply" id="nmR"></div>'+
-  '<div class="center mt"><button class="b go" id="nmOk" style="visibility:hidden">繼續</button></div>');
+    '<div class="reply" id="'+x.id+'r"></div>'+
+    '<div class="center mt"><button class="b go" id="'+x.id+'ok" style="visibility:hidden">繼續</button></div></div>';
+}
+H+=sec('exA',exHtml(EX[0]));
+H+=sec('sci','<div class="exn">科 學 怎 麼 說</div>'+
+  '<div class="sci">這叫做<b>本體感覺</b>（proprioception），有人稱它為「第六感」。<br>'+
+  '你的肌肉、肌腱和關節裡，布滿了感受器，隨時偵測肌肉的長度、張力和關節的角度。'+
+  '這些訊號經過脊髓送到大腦：<b>小腦</b>負責協調動作，<b>大腦頂葉</b>畫出一張身體地圖。<br>'+
+  '所以，就算閉著眼睛，你也能把手指準確地送到鼻尖，讓兩手的指尖在空中相遇。</div>'+
+  '<div class="center mt"><button class="b go" id="sciOk">原來如此</button></div>');
+H+=sec('turn','<p class="bigq">科學解釋了這件事<b>怎麼</b>發生。<br>卻沒有解釋：知道的，是<b>誰</b>？</p>'+
+  '<p class="lead center">再問你一個問題——</p>'+
+  '<div class="who" style="font-size:19px">你是先學會「本體感覺」這個詞，<br>才知道手在哪裡的嗎？</div>'+
+  '<div class="chs" id="turnCh"><button class="b ghost" data-v="是">是</button><button class="b ghost" data-v="不是">不是</button></div>'+
+  '<div class="reply" id="turnR" style="min-height:7em"></div>'+
+  '<div class="center mt"><button class="b go" id="turnOk" style="visibility:hidden">繼續</button></div>');
+H+=sec('exB',exHtml(EX[1]));
+H+=sec('exC',exHtml(EX[2]));
 $('#dyn').outerHTML=H;
+(function(){ var s1=$('#s1'), c=$('#exC'); c.parentNode.insertBefore(s1,c.nextSibling); })();
+var H2='';
+H2+=sec('out','<div class="reply" id="outR" style="min-height:14em;text-align:center"></div>'+
+  '<div class="center mt"><button class="b go" id="outOk" style="visibility:hidden">我睜開眼了</button></div>');
+H2+=sec('write','<div class="fld"><div class="ask">剛剛從外面看著自己，<br>你看到了什麼？寫下來。</div>'+ta('writeA','我看到……',110)+'</div>'+
+  '<div class="center mt"><button class="b go" id="writeOk" disabled>寫好了</button></div>');
+H2+=sec('q1','<p class="bigq">那，你觀察得到<br>你那出竅的靈魂嗎？</p>'+
+  '<div class="chs" id="q1Ch"><button class="b ghost" data-v="看得到">看得到</button><button class="b ghost" data-v="看不到">看不到</button></div>'+
+  '<div class="reply" id="q1R"></div>'+
+  '<div class="center mt"><button class="b go" id="q1Ok" style="visibility:hidden">繼續</button></div>');
+H2+=sec('q2','<p class="bigq">你剛剛，說了什麼？</p>'+
+  '<div class="fld">'+ta('q2A','我說了……',70)+'</div>'+
+  '<div class="center mt"><button class="b go" id="q2Ok" disabled>寫好了</button></div>');
+H2+=sec('rev','<div class="reply" id="revR" style="min-height:16em"></div>'+
+  '<div class="nm" id="nmT">渾沌</div>'+
+  '<div class="center mt"><button class="b go" id="revOk" style="visibility:hidden">繼續</button></div>');
+$('#s6').insertAdjacentHTML('beforebegin',H2);
 
-$('#introOk').addEventListener('click',function(){ goEx(0); });
-function goEx(k){ show('ex'+k); }
+$('#toStart').addEventListener('click',function(){ show('intro'); });
+$('#introOk').addEventListener('click',function(){ show('exA'); });
 EX.forEach(function(x,k){
-  $('#ex'+k+'b').addEventListener('click',function(){
-    this.style.display='none'; $('#ex'+k+'fu').style.display='flex';
-    fuse('#ex'+k+'fl',x.sec,function(){ bowl(true); $('#ex'+k+'go').style.display='none'; $('#ex'+k+'q').style.display='block'; });
-  });
-  $$('#ex'+k+' .chs button').forEach(function(b){ b.addEventListener('click',function(){
-    var i=+this.getAttribute('data-i'), c=x.ch[i];
-    $$('#ex'+k+' .chs button').forEach(function(z){ z.classList.remove('picked'); }); this.classList.add('picked');
-    ANS.ex[k]=c[0];
-    $('#ex'+k+'ok').style.visibility='hidden';
-    caption($('#ex'+k+'r'),[c[1],x.end],function(){ $('#ex'+k+'ok').style.visibility='visible'; });
+  $('#'+x.id+'b').addEventListener('click',function(){ $('#'+x.id+'go').style.display='none'; $('#'+x.id+'q').style.display='block'; });
+  $$('#'+x.id+' .chs button').forEach(function(b){ b.addEventListener('click',function(){
+    var c=x.ch[+this.getAttribute('data-i')];
+    $$('#'+x.id+' .chs button').forEach(function(z){ z.classList.remove('picked'); }); this.classList.add('picked');
+    ANS.ex[k]=c[0]; $('#'+x.id+'ok').style.visibility='hidden';
+    caption($('#'+x.id+'r'),x.end?[c[1],x.end]:[c[1]],function(){ $('#'+x.id+'ok').style.visibility='visible'; });
   }); });
-  $('#ex'+k+'ok').addEventListener('click',function(){ if(k<EX.length-1) goEx(k+1); else show('sum'); });
 });
-$('#sumOk').addEventListener('click',function(){ startCat(); show('cat'); });
+$('#exAok').addEventListener('click',function(){ show('sci'); });
+$('#sciOk').addEventListener('click',function(){ show('turn'); });
+$$('#turnCh button').forEach(function(b){ b.addEventListener('click',function(){
+  var v=this.getAttribute('data-v'); ANS.turn=v;
+  $$('#turnCh button').forEach(function(z){ z.classList.remove('picked'); }); this.classList.add('picked');
+  var first= v==='不是' ? '對。知道在先，名字在後。' : '再想一想：小時候還不認得這個詞，<br>你就已經會摸自己的鼻子了。<br>知道在先，名字在後。';
+  $('#turnOk').style.visibility='hidden';
+  caption($('#turnR'),[first,'名詞，是聽來的；<br>此刻的知道，是你自己就能驗證的。'],function(){ $('#turnOk').style.visibility='visible'; });
+}); });
+$('#turnOk').addEventListener('click',function(){ show('exB'); });
+$('#exBok').addEventListener('click',function(){ show('exC'); });
+$('#exCok').addEventListener('click',function(){ show('s1'); });
 
-// 抓觀察者：每抓到一樣，就被框成「被看見的」，往後退一層
-var round=0;
-var BACK=['這是被看見的。<br>那個在看它的，還在它後面。','這也是被看見的。<br>那個在看的，又退了一步。','又是被看見的。<br>你一回頭，它就已經在你身後。','還是被看見的。','還是被看見的。'];
-function drawNest(){
-  var n=$('#nest'), N=ANS.cat.length; n.innerHTML='<div class="eye">'+(N?'？　在看':'　')+'</div>';
-  ANS.cat.forEach(function(t,i){
-    var depth=N-1-i, sc=Math.pow(0.72,depth+1)*100;
-    var d=document.createElement('div'); d.className='fr';
-    d.style.width=sc+'%'; d.style.height=sc+'%'; d.style.opacity=String(Math.max(.35,1-depth*.18));
-    d.innerHTML='<span style="font-size:'+Math.max(10,15-depth*1.5)+'px">'+esc(t)+'</span>';
-    n.appendChild(d);
-  });
-}
-function startCat(){ round=0; ANS.cat=[]; $('#catA').value=''; $('#catOk').disabled=true; $('#catR').innerHTML=''; $('#catNext').style.display='none'; $('#catF').style.display='block'; $('#catGo').style.display='block'; drawNest(); }
-need('#catA','#catOk');
-$('#catOk').addEventListener('click',function(){
-  ANS.cat.push($('#catA').value.trim()); $('#catA').value=''; this.disabled=true;
-  drawNest(); $('#catF').style.display='none'; $('#catGo').style.display='none';
-  var msg=BACK[Math.min(round,BACK.length-1)]; round++;
-  caption($('#catR'),[msg],function(){
-    if(round<3){ $('#catLead').innerHTML='再回頭一次——<br>那個正在看「這一個」的，是什麼？'; $('#catR').innerHTML=''; $('#catF').style.display='block'; $('#catGo').style.display='block'; $('#catA').focus(); }
-    else if(round>=5){ goNone(); }
-    else { $('#catNext').style.display='flex'; }
-  });
+// ---- 凝視：鏡頭 ----
+var stream=null;
+function stopCam(){ if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream=null; } }
+$('#camBtn').addEventListener('click',function(){
+  $('#camGo').style.display='none';
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+    navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(function(st){ stream=st; $('#cam').srcObject=st; }).catch(function(){ $('#mirror').classList.add('nocam'); });
+  } else $('#mirror').classList.add('nocam');
 });
-$('#catMore').addEventListener('click',function(){ $('#catNext').style.display='none'; $('#catR').innerHTML=''; $('#catLead').innerHTML='再回頭一次——<br>那個正在看「這一個」的，是什麼？'; $('#catF').style.display='block'; $('#catGo').style.display='block'; });
-$('#catStop').addEventListener('click',goNone);
-function goNone(){
-  show('none'); $('#noneQ').classList.remove('on'); $('#noneOk').style.visibility='hidden';
-  caption($('#noneR'),['抓不到。','可是剛剛每一次「抓」，<br>是誰在抓？'],function(){
-    setTimeout(function(){ $('#noneQ').classList.add('on'); },400);
-    setTimeout(function(){ $('#noneOk').style.visibility='visible'; },2600);
-  });
-}
-$('#noneOk').addEventListener('click',function(){
-  show('name'); $('#nmT').classList.remove('on'); $('#nmOk').style.visibility='hidden'; $('#nmR').innerHTML='';
-  setTimeout(function(){ $('#nmT').classList.add('on'); },900);
-  setTimeout(function(){ caption($('#nmR'),['渾沌沒有眼、耳、鼻、口。','所以你看不見他，抓不到他，<br>他卻一直都在。','「渾沌」兩個字，也只是一個名字。'],function(){ $('#nmOk').style.visibility='visible'; }); },2600);
+var medSec=30;
+$('#medOpts').addEventListener('click',function(e){ var o=e.target.closest('.opt'); if(!o)return; $$('#medOpts .opt').forEach(function(x){x.classList.remove('sel');}); o.classList.add('sel'); medSec=parseInt(o.getAttribute('data-sec'),10); $('#medCustom').value=''; });
+$('#medCustom').addEventListener('input',function(){ $$('#medOpts .opt').forEach(function(x){x.classList.remove('sel');}); var v=parseInt(this.value,10); if(!isNaN(v)) medSec=v; });
+document.querySelector('#medOpts .opt').classList.add('sel');
+$('#medStart').addEventListener('click',function(){
+  var go=function(){ stopCam(); goOut(); };
+  if(medSec<=0){ go(); return; }
+  $('#medSetup').style.display='none'; $('#camGo').style.display='none'; $('#medRun').style.display='block'; $('#medIntro').textContent='';
+  setTimeout(function(){ bowl(); $('#medSit').textContent='好。'; setTimeout(go,1800); }, medSec*1000);
 });
-$('#nmOk').addEventListener('click',function(){ show('s6'); });
+
+// ---- 出竅 ----
+var OUT=['閉上眼睛。','想像你的靈魂，輕輕離開身體，<br>退到你的前方，看著你。','先看你的五官：<br>眼睛、耳朵、鼻子、嘴巴。','然後，閉著眼睛，開口說幾句話。<br>說什麼都可以。','一邊說，一邊從外面，<br>看著自己說話的樣子。','看夠了，就睜開眼。'];
+var REV=['你記得你說了什麼。','可是，出竅的靈魂沒有耳朵。<br>是誰聽見的？','它沒有眼睛，卻能看。','沒有耳朵，卻能聽。','沒有鼻子，卻能呼吸。','沒有嘴巴，卻能思維。','那個什麼都沒有的——<br>不就是你的……'];
+function goOut(){
+  show('out'); $('#outOk').style.visibility='hidden';
+  caption($('#outR'),OUT,function(){ $('#outOk').style.visibility='visible'; },3200);
+}
+$('#outOk').addEventListener('click',function(){ show('write'); });
+needAll(['#writeA'],'#writeOk');
+$('#writeOk').addEventListener('click',function(){ ANS.write=$('#writeA').value.trim(); show('q1'); });
+$$('#q1Ch button').forEach(function(b){ b.addEventListener('click',function(){
+  var v=this.getAttribute('data-v'); ANS.q1=v;
+  $$('#q1Ch button').forEach(function(z){ z.classList.remove('picked'); }); this.classList.add('picked');
+  var t= v==='看得到' ? '你看到的那個，是一個畫面。<br>看著那個畫面的，又是誰？' : '對，看不到。<br>剛剛一直在看的，自己從來沒有被看見。';
+  $('#q1Ok').style.visibility='hidden';
+  caption($('#q1R'),[t],function(){ $('#q1Ok').style.visibility='visible'; });
+}); });
+$('#q1Ok').addEventListener('click',function(){ show('q2'); });
+needAll(['#q2A'],'#q2Ok');
+$('#q2Ok').addEventListener('click',function(){
+  ANS.q2=$('#q2A').value.trim(); show('rev'); $('#nmT').classList.remove('on'); $('#revOk').style.visibility='hidden';
+  caption($('#revR'),REV,function(){ $('#nmT').classList.add('on'); setTimeout(function(){ $('#revOk').style.visibility='visible'; },2200); },2200);
+});
+$('#revOk').addEventListener('click',function(){ show('s6'); });
 
 // ---- 全覽（?all） ----
 window.__fillAll=function(){
-  EX.forEach(function(x,k){ $('#ex'+k+'r').innerHTML=x.ch.map(function(c){ return '<p class="on"><b>'+c[0]+'：</b>'+c[1]+'</p>'; }).join('')+'<p class="on">'+x.end+'</p>'; $('#ex'+k+'ok').style.visibility='visible'; });
-  ANS.cat=['（第一次抓到的）','（第二次抓到的）','（第三次抓到的）']; drawNest(); ANS.cat=[];
-  $('#catR').innerHTML=BACK.slice(0,3).map(function(t){ return '<p class="on">'+t+'</p>'; }).join('')+'<p class="on">（抓滿三次後出現「再抓一次／抓不到」；最多五次）</p>';
-  $('#noneR').innerHTML='<p class="on">抓不到。</p><p class="on">可是剛剛每一次「抓」，<br>是誰在抓？</p>'; $('#noneQ').classList.add('on'); $('#noneOk').style.visibility='visible';
-  $('#nmT').classList.add('on'); $('#nmR').innerHTML='<p class="on">渾沌沒有眼、耳、鼻、口。</p><p class="on">所以你看不見他，抓不到他，<br>他卻一直都在。</p><p class="on">「渾沌」兩個字，也只是一個名字。</p>'; $('#nmOk').style.visibility='visible';
+  EX.forEach(function(x){ $('#'+x.id+'q').style.display='block'; $('#'+x.id+'r').innerHTML=x.ch.map(function(c){ return '<p class="on"><b>'+c[0]+'：</b>'+c[1]+'</p>'; }).join('')+(x.end?'<p class="on">'+x.end+'</p>':''); });
+  $('#turnR').innerHTML='<p class="on"><b>不是：</b>對。知道在先，名字在後。</p><p class="on"><b>是：</b>再想一想：小時候還不認得這個詞，你就已經會摸自己的鼻子了。知道在先，名字在後。</p><p class="on">名詞，是聽來的；此刻的知道，是你自己就能驗證的。</p>';
+  $('#outR').innerHTML=OUT.map(function(t){ return '<p class="on">'+t+'</p>'; }).join('');
+  $('#q1R').innerHTML='<p class="on"><b>看得到：</b>你看到的那個，是一個畫面。看著那個畫面的，又是誰？</p><p class="on"><b>看不到：</b>對，看不到。剛剛一直在看的，自己從來沒有被看見。</p>';
+  $('#revR').innerHTML=REV.map(function(t){ return '<p class="on">'+t+'</p>'; }).join('');
+  $('#nmT').classList.add('on');
 };
 
 // ---- 送出、留念 ----
@@ -555,8 +572,11 @@ $('#feel').addEventListener('input',chkSend); $('#nick').addEventListener('input
 function rows(){
   var R=[];
   EX.forEach(function(x,k){ R.push(['實驗'+x.n+'：是誰知道的？',ANS.ex[k]||'']); });
-  R.push(['我回頭抓到的',ANS.cat.map(function(t,i){ return (i+1)+'. '+t; }).join('\n')]);
-  R.push(['找不到他，他卻一直都在。此刻，我感覺到',$('#feel').value.trim()]); return R;
+  R.push(['我是先學會「本體感覺」這個詞，才知道手在哪裡的嗎？',ANS.turn||'']);
+  R.push(['出竅時，我看到的自己',ANS.write||'']);
+  R.push(['我觀察得到出竅的靈魂嗎？',ANS.q1||'']);
+  R.push(['我剛剛說了什麼',ANS.q2||'']);
+  R.push(['出竅的那一個，什麼都沒有，卻一直都在。此刻，我感覺到',$('#feel').value.trim()]); return R;
 }
 $('#send').addEventListener('click',function(){
   var btn=this,msg=$('#sendMsg'); msg.style.color=''; msg.textContent='送出中……'; btn.disabled=true;
@@ -570,12 +590,12 @@ $('#againBtn').addEventListener('click',function(){ location.reload(); });
 $('#dlBtn').addEventListener('click',function(){
   function pad(n){return String(n).padStart(2,'0');}
   var d=new Date(),st=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-  var M=['# 練習愛自己 · 第六堂 · 捉迷藏','','> 日期：'+st,''];
+  var M=['# 練習愛自己 · 第六堂 · 出竅','','> 日期：'+st,''];
   rows().forEach(function(r){ M.push('## '+r[0],'',r[1],''); });
   M.push('## 帶走一句','',$('#keepLine').textContent,'');
   var blob=new Blob([M.join('\n')],{type:'text/markdown;charset=utf-8'});
   var u=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=u; a.download='練習愛自己_捉迷藏_'+st.replace(/-/g,'')+'.md';
+  a.href=u; a.download='練習愛自己_出竅_'+st.replace(/-/g,'')+'.md';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(function(){URL.revokeObjectURL(u);},1500);
 });
