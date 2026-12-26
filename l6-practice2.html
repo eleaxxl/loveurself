@@ -343,7 +343,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <section class="stage" id="s7">
     <div class="keep">
       <div class="kk">帶 走 一 句</div>
-      <div class="ans" id="keepLine">我找不到他，<br>但他一直存在。</div>
+      <div class="ans" id="keepLine">如來說。有我者。即非有我。<br>而凡夫之人以為有我。<br>須菩提。凡夫者。<br>如來說即非凡夫。是名凡夫。</div>
     </div>
     <div class="center mt" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <button class="b ghost" id="dlBtn">下載這次的紀錄（.md）</button>
@@ -432,7 +432,8 @@ function needAll(ids,btn){ var f=function(){ $(btn).disabled=!ids.every(function
 // ---- 實驗 ----
 var EX=[
  { id:'exA', n:'一', act:'<ol class="steps"><li>閉上眼睛。</li><li>用食指輕點你的鼻尖。</li><li>再輕點你的耳朵。</li><li>再輕點你的嘴唇。</li><li>最後，兩隻手分開，閉著眼睛慢慢靠近，<br>讓兩手的五根手指，指尖輕點指尖。</li></ol>',
-   ch:[['手指','手指只是碰到了。<br>碰到，和知道碰到，是兩回事。'],['鼻子、耳朵、嘴唇','它們只是被碰到了。<br>被碰到，和知道被碰到，是兩回事。'],['本體感覺（大腦）','對，科學叫它「本體感覺」。<br>下一頁，我們好好說明它。'],['我','好。那個「我」在哪裡？<br>指給我看。']], end:'' },
+   ch:[['手指','指尖的皮膚布滿觸覺受器，能感測極輕的接觸。<br>但受器只負責把壓力轉成電訊號送出去。<br>碰到，和知道碰到，是兩回事。'],['鼻子、耳朵、嘴唇','臉部的觸覺受器非常密集，嘴唇更是全身最敏感的部位之一。<br>但它們只是被碰到、送出訊號。<br>被碰到，和知道被碰到，是兩回事。'],['本體感覺（大腦）','對。神經科學稱它為「本體感覺」：<br>不靠眼睛，大腦也能算出身體各部位在哪裡。<br>下一頁，我們好好說明它。'],['我','好。可是，大腦裡找不到一個叫「我」的區域。<br>那個「我」在哪裡？指給我看。']], end:'',
+   pre:'<div class="lead center" style="margin:18px 0 6px">你怎麼做到的？<br>是不是很簡單、很自然，就像所有的「反應」一樣？<br><br>但如果細思——<br>閉著眼睛，看不見手在哪裡，<br>也看不見眼、耳、鼻、口，<br>我們怎麼會「知道」這些「竅」在哪裡？</div>' },
  { id:'exB', n:'二', act:'<div class="exp">閉上眼睛，<br>聽一個你身邊的聲音。</div>',
    ch:[['耳朵','耳朵只是收到了聲波。'],['大腦','大腦在辨認聲音。<br>可是，「知道大腦在辨認」的，又是誰？'],['我','好。那個「我」在哪裡？<br>指給我看。']],
    end:'聲音來了，又停了。<br>那個在聽的，沒有跟著停。' },
@@ -448,7 +449,7 @@ H+=sec('intro','<p class="lead">上一個練習，你看見了開了竅的瓦薩
 function exHtml(x){
   return '<div class="exn">實 驗 '+x.n+'</div>'+x.act+
     '<div class="center" id="'+x.id+'go"><button class="b go" id="'+x.id+'b">做好了</button></div>'+
-    '<div id="'+x.id+'q" style="display:none"><div class="who">是誰知道的？</div>'+
+    '<div id="'+x.id+'q" style="display:none">'+(x.pre||'')+'<div class="who">是誰知道的？</div>'+
     '<div class="chs">'+x.ch.map(function(c,i){ return '<button class="b ghost" data-i="'+i+'">'+c[0]+'</button>'; }).join('')+'</div>'+
     '<div class="reply" id="'+x.id+'r"></div>'+
     '<div class="center mt"><button class="b go" id="'+x.id+'ok" style="visibility:hidden">繼續</button></div></div>';
@@ -505,7 +506,7 @@ $$('#turnCh button').forEach(function(b){ b.addEventListener('click',function(){
   $$('#turnCh button').forEach(function(z){ z.classList.remove('picked'); }); this.classList.add('picked');
   var first= v==='不是' ? '對。知道在先，名字在後。' : '再想一想：小時候還不認得這個詞，<br>你就已經會摸自己的鼻子了。<br>知道在先，名字在後。';
   $('#turnOk').style.visibility='hidden';
-  caption($('#turnR'),[first,'名詞，是聽來的；<br>此刻的知道，是你自己就能驗證的。'],function(){ $('#turnOk').style.visibility='visible'; });
+  caption($('#turnR'),[first,'名詞，是聽來的、學來的；<br>此刻的知道，卻是你出生前就已經會了，<br>已經「知道」的。'],function(){ $('#turnOk').style.visibility='visible'; });
 }); });
 $('#turnOk').addEventListener('click',function(){ show('exB'); });
 $('#exBok').addEventListener('click',function(){ show('exC'); });
@@ -559,7 +560,7 @@ $('#revOk').addEventListener('click',function(){ show('s6'); });
 // ---- 全覽（?all） ----
 window.__fillAll=function(){
   EX.forEach(function(x){ $('#'+x.id+'q').style.display='block'; $('#'+x.id+'r').innerHTML=x.ch.map(function(c){ return '<p class="on"><b>'+c[0]+'：</b>'+c[1]+'</p>'; }).join('')+(x.end?'<p class="on">'+x.end+'</p>':''); });
-  $('#turnR').innerHTML='<p class="on"><b>不是：</b>對。知道在先，名字在後。</p><p class="on"><b>是：</b>再想一想：小時候還不認得這個詞，你就已經會摸自己的鼻子了。知道在先，名字在後。</p><p class="on">名詞，是聽來的；此刻的知道，是你自己就能驗證的。</p>';
+  $('#turnR').innerHTML='<p class="on"><b>不是：</b>對。知道在先，名字在後。</p><p class="on"><b>是：</b>再想一想：小時候還不認得這個詞，你就已經會摸自己的鼻子了。知道在先，名字在後。</p><p class="on">名詞，是聽來的、學來的；此刻的知道，卻是你出生前就已經會了，已經「知道」的。</p>';
   $('#outR').innerHTML=OUT.map(function(t){ return '<p class="on">'+t+'</p>'; }).join('');
   $('#q1R').innerHTML='<p class="on"><b>看得到：</b>你看到的那個，是一個畫面。看著那個畫面的，又是誰？</p><p class="on"><b>看不到：</b>對，看不到。剛剛一直在看的，自己從來沒有被看見。</p>';
   $('#revR').innerHTML=REV.map(function(t){ return '<p class="on">'+t+'</p>'; }).join('');
