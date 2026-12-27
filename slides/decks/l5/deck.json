@@ -1,8 +1,8 @@
 {
  "id": "l5",
  "title": "練習愛自己 5 界線",
- "rev": 1,
- "updated": "2026-12-27T09:38:46+08:00",
+ "rev": 2,
+ "updated": "2026-12-27T23:40:24+08:00",
  "faces": [
   {
    "family": "LXGW WenKai TC",
@@ -107,6 +107,10 @@
   {
    "id": "card",
    "html": "<section id=\"card\" class=\"paper\" data-transition=\"fade\">\n<img class=\"cardimg rise\" src=\"img/climb-card.jpg\" width=\"1536\" height=\"1024\" alt=\"隨身小卡：爬牆 CLIMB\">\n</section>"
+  },
+  {
+   "id": "homework",
+   "html": "<section id=\"homework\" class=\"mid\" data-transition=\"fade\">\n<h1 class=\"word l rise\">本週的功課</h1>\n<p class=\"word rise2\" style=\"font-size:68px;letter-spacing:6px;margin-top:48px\">每日靜心挑戰</p>\n<p class=\"word rise2\" style=\"font-size:44px;letter-spacing:4px;margin-top:20px\">選定時間，設好提醒（Google 日曆或 Muse）<br>靜心完，寫下當次感受</p>\n</section>"
   }
  ]
 }
