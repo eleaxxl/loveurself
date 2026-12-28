@@ -416,11 +416,11 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <!-- 6 之間：選擇 -->
   <section class="stage" id="ch">
     <div class="sit">有人對你說了一句刺耳的話。</div>
-    <div class="fld"><div class="ask">那一瞬間，冒出來的第一個反應是什麼？</div><textarea id="chA" placeholder="我想……／我覺得……" style="min-height:70px"></textarea></div>
-    <div class="center"><button class="b go" id="chA_ok" disabled>寫好了</button></div>
+    <p class="lead center">那一瞬間，冒出來的第一個反應是什麼？</p>
+    <div class="center"><button class="b go" id="chA_ok">抓到那個反應</button></div>
     <div id="chMore" style="display:none">
       <div class="reply" id="chR"></div>
-      <div class="fld" id="chBWrap" style="display:none"><div class="ask">燈亮著。你還可以怎麼選？</div><textarea id="chB" placeholder="我可以……" style="min-height:70px"></textarea></div>
+      <div class="fld" id="chBWrap" style="display:none"><div class="ask">燈亮著。你還可以怎麼選？</div><div class="hint" style="margin:-4px 0 8px">我會如何回應這句話：</div><textarea id="chB" placeholder="我會……" style="min-height:70px"></textarea></div>
       <div class="center"><button class="b go" id="chB_ok" disabled style="display:none">寫好了</button></div>
       <div class="reply" id="chR2"></div>
       <div class="center mt"><button class="b go" id="chOk" style="visibility:hidden">繼續</button></div>
@@ -605,15 +605,14 @@ $('#litOk').addEventListener('click',function(){
 
 // ---- 5 之間：選擇 ----
 $('#triOk').addEventListener('click',function(){ show('ch'); });
-$('#chA').addEventListener('input',function(){ $('#chA_ok').disabled=!this.value.trim(); });
 $('#chB').addEventListener('input',function(){ $('#chB_ok').disabled=!this.value.trim(); });
 $('#chA_ok').addEventListener('click',function(){
-  ANS.react=$('#chA').value.trim(); this.style.display='none'; $('#chA').readOnly=true; $('#chMore').style.display='block';
-  caption($('#chR'),['先別動。','那個反應，來得很快。<br>可是，燈亮著。','你看見了它——<br>你就在之間。'],function(){ $('#chBWrap').style.display='block'; $('#chB_ok').style.display='inline-block'; $('#chB').focus(); },2000);
+  this.style.display='none'; $('#chMore').style.display='block';
+  caption($('#chR'),['先別動。','那個反應，來得很快。<br>可是，燈亮著。','你抓到了它。'],function(){ $('#chBWrap').style.display='block'; $('#chB_ok').style.display='inline-block'; $('#chB').focus(); },2000);
 });
 $('#chB_ok').addEventListener('click',function(){
   ANS.choose=$('#chB').value.trim(); this.style.display='none'; $('#chB').readOnly=true;
-  caption($('#chR2'),['在之間，永遠可以選擇。','這就是自由。'],function(){ vis('#chOk'); },2200);
+  caption($('#chR2'),['在之間，永遠可以選擇。','這就是神聖意義上，<br>真正的自由。'],function(){ vis('#chOk'); },2200);
 });
 $('#chOk').addEventListener('click',function(){ show('s6'); });
 
@@ -629,8 +628,8 @@ window.__fillAll=function(){
   ['#tA','#tB','#tC'].forEach(function(id){ $(id).classList.add('on'); });
   $('#triR').innerHTML='<p class="on">瓦薩那，聲音很大，整天吵，我們最熟悉。渾沌，沒有相狀形貌，一直都在，卻被我們遺忘。那此刻正在做練習、讀這一行字的你，又在哪裡呢？</p>';
   $('#chMore').style.display='block'; $('#chBWrap').style.display='block';
-  $('#chR').innerHTML='<p class="on">先別動。那個反應，來得很快。可是，燈亮著。你看見了它——你就在之間。</p>';
-  $('#chR2').innerHTML='<p class="on">在之間，永遠可以選擇。這就是自由。</p>';
+  $('#chR').innerHTML='<p class="on">先別動。那個反應，來得很快。可是，燈亮著。你抓到了它。</p>';
+  $('#chR2').innerHTML='<p class="on">在之間，永遠可以選擇。這就是神聖意義上，真正的自由。</p>';
 };
 
 // ---- 送出、留念 ----
@@ -639,8 +638,7 @@ $('#feel').addEventListener('input',chkSend); $('#nick').addEventListener('input
 function rows(){
   var R=[['渾沌，去哪裡了？',ANS.q0||'']];
   (ANS.iam||[]).forEach(function(t,i){ R.push(['我是＿＿（'+(i+1)+'）','我是'+t]); });
-  R.push(['有人對我說了一句刺耳的話，我的第一個反應',ANS.react||'']);
-  R.push(['燈亮著，我還可以怎麼選',ANS.choose||'']);
+  R.push(['有人對我說了一句刺耳的話。燈亮著，我會如何回應這句話',ANS.choose||'']);
   R.push(['燈亮著，此刻我感覺到',$('#feel').value.trim()]); return R;
 }
 $('#send').addEventListener('click',function(){
