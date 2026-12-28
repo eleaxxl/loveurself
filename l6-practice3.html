@@ -443,6 +443,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     <div class="keep">
       <div class="kk">帶 走 一 句</div>
       <div class="ans" id="keepLine">生命的目的不是學習，<br>而是「憶起」，<br>並且重新創造你是誰。<br>……<br>說真的，<br>如果你不創造你自己如你本是的樣子，<br>你便無法存在。</div>
+      <div id="keepSrc" style="text-align:right;font-size:13.5px;letter-spacing:1px;color:var(--ink-soft);margin-top:10px">——《與神對話》</div>
     </div>
     <div class="center mt" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <button class="b ghost" id="dlBtn">下載這次的紀錄（.md）</button>
@@ -655,7 +656,7 @@ $('#dlBtn').addEventListener('click',function(){
   var d=new Date(),st=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
   var M=['# 練習愛自己 · 第六堂 · 甦醒','','> 日期：'+st,''];
   rows().forEach(function(r){ M.push('## '+r[0],'',r[1],''); });
-  M.push('## 帶走一句','',$('#keepLine').textContent,'');
+  M.push('## 帶走一句','',$('#keepLine').textContent,'',$('#keepSrc').textContent,'');
   var blob=new Blob([M.join('\n')],{type:'text/markdown;charset=utf-8'});
   var u=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=u; a.download='練習愛自己_甦醒_'+st.replace(/-/g,'')+'.md';

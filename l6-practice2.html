@@ -344,6 +344,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     <div class="keep">
       <div class="kk">帶 走 一 句</div>
       <div class="ans" id="keepLine">如來說。有我者。即非有我。<br>而凡夫之人以為有我。<br>須菩提。凡夫者。<br>如來說即非凡夫。是名凡夫。</div>
+      <div id="keepSrc" style="text-align:right;font-size:13.5px;letter-spacing:1px;color:var(--ink-soft);margin-top:10px">——《金剛經》</div>
     </div>
     <div class="center mt" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <button class="b ghost" id="dlBtn">下載這次的紀錄（.md）</button>
@@ -593,7 +594,7 @@ $('#dlBtn').addEventListener('click',function(){
   var d=new Date(),st=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
   var M=['# 練習愛自己 · 第六堂 · 出竅','','> 日期：'+st,''];
   rows().forEach(function(r){ M.push('## '+r[0],'',r[1],''); });
-  M.push('## 帶走一句','',$('#keepLine').textContent,'');
+  M.push('## 帶走一句','',$('#keepLine').textContent,'',$('#keepSrc').textContent,'');
   var blob=new Blob([M.join('\n')],{type:'text/markdown;charset=utf-8'});
   var u=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=u; a.download='練習愛自己_出竅_'+st.replace(/-/g,'')+'.md';
