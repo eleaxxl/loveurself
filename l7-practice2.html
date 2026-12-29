@@ -374,15 +374,15 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 
   <!-- 1 列出「有」 -->
   <section class="stage" id="list">
-    <p class="lead center">寫下六樣你「有」的東西，<br>再替每一樣估個價。</p>
-    <div class="hint center">頭銜、存款、外表、成就、一段關係、才藝……都可以。估價隨你，單位是「萬」。</div>
+    <p class="lead center">今晚要拍賣的，是這些你「有」的東西。<br>替每一樣估個價，單位是「萬」。</p>
+    <p class="lead center">最後一格，寫一樣你自己想拍賣的。</p>
     <div class="own" id="ownBox"></div>
     <div class="center mt"><button class="b go" id="listOk" disabled>送去拍賣</button></div>
   </section>
 
   <!-- 2 拍賣 -->
   <section class="stage" id="auction">
-    <div class="wallet"><span>你手上的錢：<b id="cash">0</b> 萬</span><span>還擁有：<b id="left">6</b> 樣</span></div>
+    <div class="wallet"><span>你手上的錢：<b id="cash">0</b> 萬</span><span>還擁有：<b id="left">7</b> 樣</span></div>
     <div class="olist" id="olist"></div>
     <div class="auc">
       <div class="lot" id="lotNo"></div>
@@ -400,7 +400,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
     <p class="lead center" id="lastIntro">東西都賣完了。<br>拍賣官看著你，說——</p>
     <div class="lastlot">
       <div class="lot" style="font-size:13px;letter-spacing:.3em;color:var(--ink-soft)">最 後 一 件 拍 品</div>
-      <div class="item">你</div>
+      <div class="item">你的自我</div>
       <div class="hint">請設定起標價（萬）</div>
       <input id="selfPrice" type="text" inputmode="numeric" autocomplete="off">
       <div class="center mt"><button class="b go" id="selfBid">開始競標</button></div>
@@ -412,8 +412,10 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 
   <!-- 4 有／是 -->
   <section class="stage" id="be">
-    <div class="reply" id="beR" style="min-height:18em"></div>
-    <div class="center mt"><button class="b go" id="beOk" style="visibility:hidden">繼續</button></div>
+    <div class="reply" id="beR1"></div>
+    <div class="center mt"><button class="b go" id="beBtn1" style="visibility:hidden">我會得到，也會失去</button></div>
+    <div class="reply" id="beR2"></div>
+    <div class="center mt"><button class="b go" id="beOk" style="visibility:hidden">我是具足，還是滿足？</button></div>
   </section>
 
   <!-- 5 那句怪怪的話 -->
@@ -436,16 +438,14 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 
   <!-- 6 自己的一句話 -->
   <section class="stage" id="own">
-    <p class="lead">「我是完美無缺的我」，不是一句要你背的話。</p>
-    <p class="lead">剛剛那件「無法估價」的拍品，如果要為它說一句話，<br>你會怎麼說？</p>
-    <div class="hint" style="margin:4px 0 10px">不要抄別人的。也許是「我就在這裡」「我不用是誰」，也許只是一個畫面、一種身體的感覺。</div>
-    <div class="fld"><textarea id="ownA" placeholder="我……" style="min-height:80px"></textarea></div>
+    <p class="lead">生命最大的自由，就是可以隨時宣告「我是」，<br>也就是「創造我自己」。</p>
+    <div class="fld"><div class="ask">現在，你會如何宣告你的「我是」？</div><textarea id="ownA" placeholder="我是……" style="min-height:80px"></textarea></div>
     <div class="center mt"><button class="b go" id="ownOk" disabled>寫好了</button></div>
   </section>
 
   <!-- 7 感想 + 送出 -->
   <section class="stage" id="s6">
-    <div class="fld"><div class="ask">走完這場拍賣會，<br>此刻，你感覺到什麼？</div><textarea id="feel" placeholder="寫下來……" style="min-height:120px"></textarea></div>
+    <p class="lead">「完美無缺」的意思是「不可比較」。</p><p class="lead">你的「自我」無法被估價，因為可以選擇，可以行動，可以體驗，可以創造……它是無價的。</p><div class="fld"><div class="ask">現在，開燈，觀察那個完美無缺的你，有什麼想說的？</div><textarea id="feel" placeholder="寫下來……" style="min-height:120px"></textarea></div>
     <div style="max-width:420px;margin:22px auto 0;text-align:left">
       <div class="hint" style="margin-bottom:6px">你的暱稱（送出給引導人需要）</div>
       <input class="line" id="nick" type="text" placeholder="你的名字或暱稱" autocomplete="off">
@@ -458,7 +458,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <section class="stage" id="s7">
     <div class="keep">
       <div class="kk">帶 走 一 句</div>
-      <div class="ans" id="keepLine">有，可以比較；<br>是，無法比較。</div>
+      <div class="ans" id="keepLine">我是完美無缺的我。</div>
     </div>
     <div class="center mt" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <button class="b ghost" id="dlBtn">下載這次的紀錄（.md）</button>
@@ -536,7 +536,7 @@ function fuse(sel,sec,done){ var line=$(sel); line.style.transition='none'; line
 function need(inp,btn){ var f=function(){ $(btn).disabled=!$(inp).value.trim(); }; $(inp).addEventListener('input',f); f(); }
 
 // ================= 第七堂 練習二：拍賣會 =================
-var ANS={items:[],sold:[],selfTries:[]};
+var ANS={items:[],sold:[],selfTries:[]}; window.__ANS=ANS;
 function caption(box,lines,done,gap){ box.innerHTML=lines.map(function(t){ return '<p>'+t+'</p>'; }).join(''); var ps=box.querySelectorAll('p'), i=0;
   (function nx(){ if(i>=ps.length){ if(done) setTimeout(done,600); return; } ps[i].classList.add('on'); i++; setTimeout(nx,gap||1900); })(); }
 function vis(id){ $(id).style.visibility='visible'; }
@@ -546,13 +546,21 @@ function fmt(n){ return Math.round(n).toLocaleString('zh-TW'); }
 $('#toStart').addEventListener('click',function(){ show('list'); });
 
 // ---- 1 列出「有」 ----
-var PH=['我的頭銜','我的存款','我的外表','我的成就','一段關係','我的才藝'];
-$('#ownBox').innerHTML=PH.map(function(p,i){ return '<input id="it'+i+'" type="text" placeholder="'+p+'" autocomplete="off"><div class="pr"><input id="pr'+i+'" type="text" inputmode="numeric" placeholder="估價">萬</div>'; }).join('');
-function listChk(){ var ok=true; for(var i=0;i<6;i++){ if(!$('#it'+i).value.trim()||!(parseFloat($('#pr'+i).value)>0)) ok=false; } $('#listOk').disabled=!ok; }
-for(var i=0;i<6;i++){ $('#it'+i).addEventListener('input',listChk); $('#pr'+i).addEventListener('input',function(){ this.value=this.value.replace(/[^\d.]/g,''); listChk(); }); }
+var PH=['我的頭銜','我的存款','我的外表','我的成就','一段關係','我的才藝',''], NI=PH.length;
+$('#ownBox').innerHTML=PH.map(function(p,i){ return (p?'<input id="it'+i+'" type="text" value="'+p+'" readonly style="background:transparent;border-color:transparent">':'<input id="it'+i+'" type="text" placeholder="自己填一樣" autocomplete="off">')+'<div class="pr"><input id="pr'+i+'" type="text" inputmode="numeric" placeholder="估價">萬</div>'; }).join('');
+function listChk(){ var ok=true; for(var i=0;i<NI;i++){ if(!$('#it'+i).value.trim()||!(parseFloat($('#pr'+i).value)>0)) ok=false; } $('#listOk').disabled=!ok; }
+for(var i=0;i<NI;i++){ $('#it'+i).addEventListener('input',listChk); $('#pr'+i).addEventListener('input',function(){ this.value=this.value.replace(/[^\d.]/g,''); listChk(); }); }
+function finals(){
+  // 每件比估價高或低幾萬（1–9 萬），但總成交價一定高於總估價
+  var f=ANS.items.map(function(it){ var d=(1+Math.floor(Math.random()*9))*(Math.random()<0.5?-1:1); return Math.max(1,it.p+d); });
+  var sum=f.reduce(function(a,x){return a+x;},0), est=ANS.items.reduce(function(a,it){return a+it.p;},0);
+  if(sum<=est){ var add=est-sum+1+Math.floor(Math.random()*9); var j=Math.floor(Math.random()*f.length); f[j]+=add; }
+  return f;
+}
+var FIN=[];
 $('#listOk').addEventListener('click',function(){
-  ANS.items=[]; for(var i=0;i<6;i++) ANS.items.push({n:$('#it'+i).value.trim(),p:parseFloat($('#pr'+i).value)});
-  show('auction'); renderOwn(); lot=0; cash=0; $('#cash').textContent='0'; runLot();
+  ANS.items=[]; for(var i=0;i<NI;i++) ANS.items.push({n:$('#it'+i).value.trim(),p:parseFloat($('#pr'+i).value)});
+  FIN=finals(); show('auction'); renderOwn(); lot=0; cash=0; $('#cash').textContent='0'; runLot();
 });
 
 // ---- 2 拍賣 ----
@@ -561,7 +569,7 @@ function renderOwn(){ $('#olist').innerHTML=ANS.items.map(function(it,i){ return
 function runLot(){
   var it=ANS.items[lot]; $('#aucNext').style.visibility='hidden'; $('#lotSold').classList.remove('on');
   $('#lotNo').textContent='第 '+(lot+1)+' 件拍品'; $('#lotItem').textContent=it.n; $('#lotWho').textContent='起標';
-  var final=it.p*(0.85+Math.random()*0.8), steps=5, k=0, start=it.p*0.4;
+  var final=FIN[lot], steps=5, k=0, start=Math.max(1,Math.round(it.p*0.4));
   $('#lotBid').textContent=fmt(start)+' 萬';
   (function step(){
     k++; var v=start+(final-start)*k/steps;
@@ -595,7 +603,12 @@ $('#selfBid').addEventListener('click',function(){
 });
 $('#lastOk').addEventListener('click',function(){
   show('be'); $('#beOk').style.visibility='hidden';
-  caption($('#beR'),['「有」，可以得到，也可以失去。','它在時間裡：之前沒有，之後才有；<br>今天有，明天可能就沒了。','所以它可以比較，也會不夠。<br>補上了，叫做「滿足」。','「是」，不在時間裡。','它沒有之前、沒有之後，<br>沒有東西可以跟它比。','這叫做「具足」。'],function(){ vis('#beOk'); },2300);
+  $('#beR2').innerHTML=''; $('#beBtn1').style.visibility='hidden'; $('#beBtn1').style.display='inline-block';
+  caption($('#beR1'),['「有」，可以得到，也可以失去。','之前沒有，之後才有；<br>今天有，明天可能就沒了。','這是「因果」，不是「永恆」。'],function(){ vis('#beBtn1'); },2300);
+});
+$('#beBtn1').addEventListener('click',function(){
+  this.style.display='none';
+  caption($('#beR2'),['「我擁有的東西」可以比較。<br>不夠的，叫做「匱乏」；<br>補上了，叫做「滿足」。','但「我是什麼」，它只需要宣告。','任何時間你都可以宣告，<br>沒有之前、沒有之後，<br>也沒有東西可以比較。','一句宣告，是的事了。','這就是「具足」。'],function(){ vis('#beOk'); },2600);
 });
 $('#beOk').addEventListener('click',function(){ show('weird'); });
 
@@ -609,7 +622,7 @@ $('#weirdOk').addEventListener('click',function(){
   if(down) L.push('「我憑什麼」「比我強的人那麼多」——<br>你把「完美」聽成了「比別人強」。');
   if(up) L.push('「那我就比別人高一等」——<br>你也把「完美」聽成了「比別人強」。');
   if(!down&&!up) L.push('沒什麼感覺，也很好。<br>不過，多數人聽到這句話，都會覺得怪。');
-  L.push('不論覺得自己不夠，還是覺得自己比較高，','都是拿「有」的尺，<br>在量一句「是」的話。','那個「怪」，不是這句話有問題。','是那把尺，拿錯了。');
+  L.push('不論覺得自己不夠，還是覺得自己比較高，','都是拿「有」的尺，<br>在量一句「是」的話。','瓦薩那的尺，遲早變成刀與劍。','拿著那把尺，匱乏、防衛、鬥爭、期望……<br>就簇擁上來，團團把你圍住，','讓你困在天竺鼠圈圈。');
   caption($('#weirdR'),L,function(){ vis('#weirdOk2'); },2300);
 });
 $('#weirdOk2').addEventListener('click',function(){ show('own'); });
@@ -620,12 +633,13 @@ $('#ownOk').addEventListener('click',function(){ ANS.own=$('#ownA').value.trim()
 
 // ---- 全覽（?all） ----
 window.__fillAll=function(){
-  ANS.items=PH.map(function(p,i){ return {n:p,p:(i+1)*50}; }); lot=2; renderOwn();
+  ANS.items=PH.map(function(p,i){ return {n:p||'我的車',p:(i+1)*50}; }); lot=2; renderOwn();
   $('#lotNo').textContent='第 3 件拍品'; $('#lotItem').textContent='我的外表'; $('#lotBid').textContent='180 萬'; $('#lotWho').textContent='第一次……第二次……成交！'; $('#lotSold').classList.add('on'); vis('#aucNext');
   $('#selfRej').textContent='無法估價。';
   $('#lastR').innerHTML='<p class="on">拍賣官放下了槌子。「這件拍品，沒有人能出價。因為沒有任何東西，可以拿來跟它比。」你賣掉了所有「有」的東西，手上多了 980 萬。可是，你還在。</p>';
-  $('#beR').innerHTML='<p class="on">「有」，可以得到，也可以失去。它在時間裡：之前沒有，之後才有；今天有，明天可能就沒了。所以它可以比較，也會不夠。補上了，叫做「滿足」。「是」，不在時間裡。它沒有之前、沒有之後，沒有東西可以跟它比。這叫做「具足」。</p>';
-  $('#weirdR').innerHTML='<p class="on">「我憑什麼」「比我強的人那麼多」——你把「完美」聽成了「比別人強」。「那我就比別人高一等」——你也把「完美」聽成了「比別人強」。不論覺得自己不夠，還是覺得自己比較高，都是拿「有」的尺，在量一句「是」的話。那個「怪」，不是這句話有問題。是那把尺，拿錯了。</p>';
+  $('#beR1').innerHTML='<p class="on">「有」，可以得到，也可以失去。之前沒有，之後才有；今天有，明天可能就沒了。這是「因果」，不是「永恆」。</p>'; vis('#beBtn1');
+  $('#beR2').innerHTML='<p class="on">「我擁有的東西」可以比較。不夠的，叫做「匱乏」；補上了，叫做「滿足」。但「我是什麼」，它只需要宣告。任何時間你都可以宣告，沒有之前、沒有之後，也沒有東西可以比較。一句宣告，是的事了。這就是「具足」。</p>'; vis('#beOk');
+  $('#weirdR').innerHTML='<p class="on">「我憑什麼」「比我強的人那麼多」——你把「完美」聽成了「比別人強」。「那我就比別人高一等」——你也把「完美」聽成了「比別人強」。不論覺得自己不夠，還是覺得自己比較高，都是拿「有」的尺，在量一句「是」的話。瓦薩那的尺，遲早變成刀與劍。拿著那把尺，匱乏、防衛、鬥爭、期望……就簇擁上來，團團把你圍住，讓你困在天竺鼠圈圈。</p>';
 };
 
 // ---- 送出、留念 ----
@@ -633,12 +647,12 @@ function chkSend(){ var ok=$('#feel').value.trim()&&$('#nick').value.trim(); $('
 $('#feel').addEventListener('input',chkSend); $('#nick').addEventListener('input',chkSend);
 function rows(){
   return [
-    ['我「有」的六樣東西與估價',ANS.items.map(function(it){ return it.n+'（'+fmt(it.p)+' 萬）'; }).join('、')],
+    ['我「有」的東西與估價',ANS.items.map(function(it){ return it.n+'（'+fmt(it.p)+' 萬）'; }).join('、')],
     ['拍賣結果',ANS.sold.join('；')],
-    ['我替「你」設定的起標價',ANS.selfTries.join('、')+'（無法估價）'],
+    ['我替「你的自我」設定的起標價',ANS.selfTries.join('、')+'（無法估價）'],
     ['讀到「我是完美無缺的我」，心裡冒出的聲音',(ANS.weird||[]).join('、')],
-    ['我為那件無法估價的拍品，說的一句話',ANS.own||''],
-    ['走完拍賣會，此刻我感覺到',$('#feel').value.trim()]
+    ['我宣告的「我是」',ANS.own||''],
+    ['開燈，觀察那個完美無缺的我，想說的',$('#feel').value.trim()]
   ];
 }
 $('#send').addEventListener('click',function(){
