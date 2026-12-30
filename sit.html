@@ -116,25 +116,34 @@ footer{text-align:center;padding-top:50px;color:var(--ink-soft);opacity:.7;font-
 .sel{font-family:var(--hand);font-size:16px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink);width:100%}
 input[type=time]{font-family:var(--hand);font-size:16px}
 .center{text-align:center}
+.opts2{display:flex;gap:8px;flex-wrap:wrap}
+.opts2 .b.picked{background:var(--teal);color:#fff;border-color:var(--teal)}
+.plan{background:var(--paper);border-left:4px solid var(--teal);border-radius:10px;padding:10px 14px;font-size:15px;line-height:1.7}
+.week{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 10px 12px;margin:6px 0 10px}
+.wtitle{text-align:center;font-family:var(--hand);font-size:20px;color:var(--ink);margin-bottom:12px}
+.wtitle b{font-size:30px;color:var(--teal);margin:0 4px}
+.wrow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.wd{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;color:var(--ink-soft)}
+.wd .dot{width:26px;height:26px;border-radius:50%;border:2px dashed var(--line)}
+.wd.on .dot{border:none;background:var(--teal);box-shadow:0 0 0 3px rgba(47,111,115,.18)}
+.wd.td .dl{color:var(--teal-deep);font-weight:700}
 </style>
 </head>
-<body>
-<div class="wrap">
 <body>
 <div class="wrap">
 
   <header class="top">
     <div class="kicker">練 習 愛 自 己　·　自 我 紀 錄</div>
     <h1>每日靜心</h1>
-    <div class="sub">這一週，每天給自己一段安靜的時間</div>
+    <div class="sub">這一週，每天在固定的時間，給自己一段安靜</div>
   </header>
 
   <hr class="rule">
 
   <div class="intro">
-    <p>這一週的挑戰：每天靜心一次。</p>
-    <p>先選定一個時間，讓手機每天提醒你。時間到了，就坐下來，閉上眼，讓呼吸慢下來。</p>
-    <p>靜心完，回到這裡，寫下這一次的感受。安靜、煩躁、睡著了、什麼都沒感覺，都可以。照實寫就好。</p>
+    <p>這一週的挑戰：每天在固定的時間靜心，每次至少 20 分鐘。</p>
+    <p>方式由你決定：冥想、抄經、瑜伽……都可以。</p>
+    <p>先規劃好每天的靜心時間，設好提醒。做完之後，回到這裡寫下這一次的感想。</p>
   </div>
 
   <!-- 身分 -->
@@ -152,82 +161,93 @@ input[type=time]{font-family:var(--hand);font-size:16px}
     <div class="hint">暱稱會跟著你的每一筆紀錄。回溯碼是選填——設了它，以後換手機或電腦，用「暱稱＋回溯碼」就能把紀錄撈回來。</div>
   </div>
 
-  <!-- 一、選時間、設提醒 -->
-  <div class="sec">一 · 選 定 時 間 ， 設 好 提 醒</div>
+  <!-- 一、規劃 -->
+  <div class="sec">一 · 規 劃 我 的 靜 心 時 間</div>
   <div class="card">
-    <div class="row">
-      <div class="fld">
-        <div class="ask">每天幾點靜心？</div>
-        <input id="tTime" type="time" value="07:00">
-      </div>
-      <div class="fld">
-        <div class="ask">每次多久？</div>
-        <select id="tLen" class="sel">
-          <option value="5">5 分鐘</option>
-          <option value="10" selected>10 分鐘</option>
-          <option value="15">15 分鐘</option>
-          <option value="20">20 分鐘</option>
-          <option value="30">30 分鐘</option>
-        </select>
-      </div>
+    <div class="ask">每天，從幾點到幾點？</div>
+    <div class="row" style="align-items:center">
+      <div class="fld"><input id="tFrom" type="time" value="07:00"></div>
+      <div style="flex:0 0 auto;padding:0 4px;color:var(--ink-soft)">到</div>
+      <div class="fld"><input id="tTo" type="time" value="07:20"></div>
     </div>
+    <div class="hint" id="tDur" style="margin-top:4px"></div>
+    <div class="ask" style="margin-top:16px">用什麼方式靜心？</div>
+    <div class="opts2" id="wayOpts">
+      <button class="b ghost" type="button" data-w="冥想">冥想</button>
+      <button class="b ghost" type="button" data-w="抄經">抄經</button>
+      <button class="b ghost" type="button" data-w="瑜伽">瑜伽</button>
+      <button class="b ghost" type="button" data-w="其他">其他</button>
+    </div>
+    <input id="wayOther" type="text" placeholder="寫下你的方式" style="display:none;margin-top:8px" autocomplete="off">
     <div class="btnrow" style="margin-top:18px">
-      <button class="b send" id="gcalBtn" type="button">加到 Google 日曆</button>
-      <button class="b ghost" id="icsBtn" type="button">下載日曆檔（iPhone／其他日曆）</button>
+      <button class="b send" id="planBtn" type="button">定下我的靜心時間</button>
     </div>
-    <div class="hint" style="margin-top:14px;line-height:1.9">
-      <b>Google 日曆</b>：按下去會打開一個「每天重複」的活動，時間已經填好，按「儲存」就完成。<br>
-      <b>iPhone／其他日曆</b>：下載日曆檔，打開它，加入行事曆，會在時間到時提醒你。<br>
-      <b>用 Muse 的人</b>：在 Muse App 裡打開每日提醒，時間設成上面選的這一個。
+    <div class="msg" id="planMsg"></div>
+    <div id="remind" style="display:none;margin-top:14px">
+      <div class="plan" id="planShow"></div>
+      <div class="btnrow" style="margin-top:12px">
+        <button class="b send" id="gcalBtn" type="button">加到 Google 日曆</button>
+        <button class="b ghost" id="icsBtn" type="button">下載日曆檔（iPhone／其他日曆）</button>
+      </div>
+      <div class="hint" style="margin-top:12px;line-height:1.9">
+        <b>Google 日曆</b>：按下去會打開一個「每天重複」的活動，時間已經填好，按「儲存」就完成。<br>
+        <b>iPhone／其他日曆</b>：下載日曆檔，打開它，加入行事曆，時間到會提醒你。<br>
+        <b>用 Muse 的人</b>：在 Muse App 裡打開每日提醒，時間設成上面這一個。
+      </div>
+      <div class="msg" id="tMsg"></div>
     </div>
-    <div class="msg" id="tMsg"></div>
   </div>
 
   <!-- 二、今天的靜心 -->
   <div class="sec">二 · 今 天 的 靜 心</div>
   <div class="card" id="todayCard">
     <div id="pick">
-      <div class="ask center">今天要在哪裡靜心？</div>
+      <div class="ask center">今天的靜心，要怎麼做？</div>
       <div class="btnrow" style="margin-top:14px;justify-content:center">
-        <button class="b send" id="hereBtn" type="button">在這裡靜心</button>
+        <button class="b send" id="hereBtn" type="button">在這裡計時</button>
         <button class="b ghost" id="doneBtn" type="button">我已經靜心完了</button>
       </div>
-      <div class="hint center" style="margin-top:10px">用 Muse 或其他方式靜心完，按「我已經靜心完了」。</div>
+      <div class="hint center" style="margin-top:10px">抄經、瑜伽，或用 Muse 靜心完，按「我已經靜心完了」。</div>
     </div>
 
     <div class="med" id="medBox" style="display:none">
       <div id="medSetup">
         <div class="opts" id="medOpts">
-          <div class="opt" data-min="5">5 分鐘</div>
-          <div class="opt" data-min="10">10 分鐘</div>
-          <div class="opt" data-min="15">15 分鐘</div>
           <div class="opt" data-min="20">20 分鐘</div>
+          <div class="opt" data-min="30">30 分鐘</div>
+          <div class="opt" data-min="45">45 分鐘</div>
+          <div class="opt" data-min="60">60 分鐘</div>
         </div>
-        <div class="custom"><input id="medCustom" type="text" inputmode="numeric" placeholder="自訂分鐘"></div>
-        <p class="hint" style="margin-top:18px">閉上眼。<br>讓呼吸慢下來。<br>聽見磬聲，再張開眼。</p>
-        <div class="center mt"><button class="b go" id="medStart" type="button">靜心開始</button></div>
+        <div class="custom"><input id="medCustom" type="text" inputmode="numeric" placeholder="自訂分鐘（至少 20）"></div>
+        <div class="msg" id="medMsg"></div>
+        <p class="hint" style="margin-top:18px">開始之後，專心在你的靜心上。<br>聽見磬聲，就是時間到了。</p>
+        <div class="center mt"><button class="b go" id="medStart">靜心開始</button></div>
       </div>
       <div id="medRun" style="display:none">
         <div class="breath"></div>
-        <div class="sitting" id="medSit">閉上眼……</div>
+        <div class="sitting" id="medSit">靜心中……</div>
         <div class="center"><button class="b ghost" id="medStop" type="button" style="font-size:13px;padding:6px 16px">提早結束</button></div>
       </div>
     </div>
 
     <div id="feelBox" style="display:none">
-      <div class="fld keyq">
-        <div class="ask">這一次，我感受到——<span class="must">必填</span></div>
-        <textarea id="eKey" placeholder="安靜、煩躁、睡著了、一直想事情、什麼都沒感覺……照實寫。"></textarea>
-      </div>
       <div class="row">
-        <div class="fld">
-          <div class="ask">靜心多久？</div>
-          <input id="eLen" type="text" placeholder="例如：10 分鐘">
-        </div>
         <div class="fld">
           <div class="ask">日期</div>
           <input id="eDate" type="date">
         </div>
+        <div class="fld">
+          <div class="ask">方式</div>
+          <input id="eWay" type="text" placeholder="冥想／抄經／瑜伽……">
+        </div>
+      </div>
+      <div class="row" style="align-items:flex-end">
+        <div class="fld"><div class="ask">從</div><input id="eFrom" type="time"></div>
+        <div class="fld"><div class="ask">到</div><input id="eTo" type="time"></div>
+      </div>
+      <div class="fld keyq">
+        <div class="ask">這一次的感想 <span class="must">必填</span></div>
+        <textarea id="eKey" placeholder="安靜、煩躁、睡著了、一直想事情、什麼都沒感覺……照實寫。"></textarea>
       </div>
       <div class="btnrow">
         <button class="b ghost" id="clearBtn" type="button">取消</button>
@@ -237,8 +257,9 @@ input[type=time]{font-family:var(--hand);font-size:16px}
     <div class="msg" id="addMsg"></div>
   </div>
 
-  <!-- 已記下 -->
-  <div class="sec">這 一 週 · 我 靜 心 了</div>
+  <!-- 這一週 -->
+  <div class="sec">三 · 這 一 週 的 我</div>
+  <div class="week" id="week"></div>
   <div class="count" id="count"></div>
   <div id="list"></div>
 
@@ -294,11 +315,11 @@ function bowl(soft){
 (function(){
   'use strict';
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxYuj4OabVKX_khloa5yf0_4Hah2N_4pHGDqc6LYwspqueU3jIRbB10_Je_UhFKwgHS6g/exec';
-  var SHEET = '每日靜心', HEADERS = ['日期','當次感受','靜心多久'];
+  var SHEET = '每日靜心', HEADERS = ['日期','當次感受','方式與時間'];
   var PAGE = 'https://eleaxxl.github.io/loveurself/sit.html';
-  var KEY = 'aixue_sit_v1';
+  var KEY = 'aixue_sit_v1', MIN = 20;
   var $ = function(s){return document.querySelector(s);}, $$ = function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
-  var nick=$('#nick'), code=$('#code'), eKey=$('#eKey'), eLen=$('#eLen'), eDate=$('#eDate');
+  var nick=$('#nick'), code=$('#code'), eKey=$('#eKey'), eDate=$('#eDate'), eWay=$('#eWay'), eFrom=$('#eFrom'), eTo=$('#eTo');
   var addBtn=$('#addBtn'), addMsg=$('#addMsg'), listEl=$('#list'), countEl=$('#count');
 
   function load(){ try{return JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){return {};} }
@@ -306,30 +327,54 @@ function bowl(soft){
   var state = load(); if(!state.items) state.items = [];
   ['aixue_cross_v1','aixue_collect_v1','aixue_expect_v1'].forEach(function(k){ try{ var c=JSON.parse(localStorage.getItem(k)||'{}'); if(!state.nick&&c.nick) state.nick=c.nick; if(!state.code&&c.code) state.code=c.code; }catch(e){} });
   if(state.nick) nick.value=state.nick; if(state.code) code.value=state.code;
-  if(state.time) $('#tTime').value=state.time; if(state.len) $('#tLen').value=state.len;
   function persistMe(){ state.nick=nick.value.trim(); state.code=code.value.trim(); save(state); }
   nick.addEventListener('input',persistMe);
   code.addEventListener('input',function(){ this.value=this.value.replace(/\D/g,'').slice(0,4); persistMe(); });
   function pad(n){return String(n).padStart(2,'0');}
-  function today(){ var d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function ymd(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function today(){ return ymd(new Date()); }
   function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
   function esc(s){ return (s||'').replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+  function mins(a,b){ if(!a||!b) return NaN; var x=a.split(':'), y=b.split(':'); var m=(+y[0]*60+ +y[1])-(+x[0]*60+ +x[1]); if(m<0) m+=1440; return m; }
 
-  // ---- 一、提醒 ----
-  function slot(){
-    var t=($('#tTime').value||'07:00').split(':'), len=parseInt($('#tLen').value,10)||10;
-    state.time=$('#tTime').value; state.len=String(len); save(state);
-    var s=new Date(); s.setHours(+t[0],+t[1],0,0); if(s<new Date()) s.setDate(s.getDate()+1);
-    var e=new Date(s.getTime()+len*60000);
-    function f(d){ return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00'; }
-    return {s:f(s), e:f(e), len:len};
+  // ---- 一、規劃 ----
+  var way='';
+  if(state.plan){ $('#tFrom').value=state.plan.from; $('#tTo').value=state.plan.to; way=state.plan.way||''; }
+  function durTx(){ var m=mins($('#tFrom').value,$('#tTo').value); $('#tDur').textContent=isNaN(m)?'':'共 '+m+' 分鐘'+(m<MIN?'（至少要 20 分鐘喔）':''); $('#tDur').style.color=m<MIN?'#b4524a':''; }
+  $('#tFrom').addEventListener('input',durTx); $('#tTo').addEventListener('input',durTx); durTx();
+  function setWay(w){
+    $$('#wayOpts button').forEach(function(b){ b.classList.toggle('picked', b.getAttribute('data-w')===w || (w && ['冥想','抄經','瑜伽'].indexOf(w)<0 && b.getAttribute('data-w')==='其他')); });
+    var other=w && ['冥想','抄經','瑜伽'].indexOf(w)<0;
+    $('#wayOther').style.display=other?'block':'none'; if(other && w!=='其他') $('#wayOther').value=w;
   }
-  var TITLE='每日靜心｜練習愛自己';
-  var DESC='時間到了，坐下來，閉上眼，讓呼吸慢下來。\n靜心完，回來寫下這一次的感受：\n'+PAGE;
+  $$('#wayOpts button').forEach(function(b){ b.addEventListener('click',function(){ way=this.getAttribute('data-w'); setWay(way); if(way==='其他') $('#wayOther').focus(); }); });
+  if(way) setWay(way);
+  function curWay(){ return way==='其他' || (way && ['冥想','抄經','瑜伽'].indexOf(way)<0) ? $('#wayOther').value.trim() : way; }
+  function showPlan(){
+    if(!state.plan) return;
+    $('#remind').style.display='block';
+    $('#planShow').innerHTML='我的靜心時間：每天 <b>'+esc(state.plan.from)+'–'+esc(state.plan.to)+'</b>（'+mins(state.plan.from,state.plan.to)+' 分鐘）・'+esc(state.plan.way);
+  }
+  $('#planBtn').addEventListener('click',function(){
+    var pm=$('#planMsg'), f=$('#tFrom').value, t=$('#tTo').value, m=mins(f,t), w=curWay();
+    if(isNaN(m)){ pm.className='msg err'; pm.textContent='填一下開始和結束的時間。'; return; }
+    if(m<MIN){ pm.className='msg err'; pm.textContent='靜心時間至少要 20 分鐘喔！'; return; }
+    if(!w){ pm.className='msg err'; pm.textContent='選一個靜心的方式。'; return; }
+    state.plan={from:f,to:t,way:w}; save(state); pm.className='msg ok'; pm.textContent='定好了。接著設個提醒吧。'; showPlan();
+  });
+  showPlan();
+  function slot(){
+    var p=state.plan, a=p.from.split(':'), s=new Date(); s.setHours(+a[0],+a[1],0,0); if(s<new Date()) s.setDate(s.getDate()+1);
+    var e=new Date(s.getTime()+mins(p.from,p.to)*60000);
+    function f(d){ return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00'; }
+    return {s:f(s), e:f(e)};
+  }
+  function title(){ return '每日靜心（'+state.plan.way+'）｜練習愛自己'; }
+  var DESC='時間到了，開始今天的靜心。\n做完之後，回來寫下這一次的感想：\n'+PAGE;
   $('#gcalBtn').addEventListener('click',function(){
     var x=slot();
     var u='https://calendar.google.com/calendar/render?action=TEMPLATE'
-      +'&text='+encodeURIComponent(TITLE)+'&dates='+x.s+'/'+x.e+'&ctz=Asia%2FTaipei'
+      +'&text='+encodeURIComponent(title())+'&dates='+x.s+'/'+x.e+'&ctz=Asia%2FTaipei'
       +'&recur='+encodeURIComponent('RRULE:FREQ=DAILY')+'&details='+encodeURIComponent(DESC);
     window.open(u,'_blank','noopener');
     $('#tMsg').className='msg ok'; $('#tMsg').textContent='已打開 Google 日曆，記得按「儲存」。';
@@ -339,8 +384,8 @@ function bowl(soft){
     var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//loveurself//sit//ZH','CALSCALE:GREGORIAN','BEGIN:VEVENT',
       'UID:'+uid()+'@loveurself','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),
       'DTSTART;TZID=Asia/Taipei:'+x.s,'DTEND;TZID=Asia/Taipei:'+x.e,'RRULE:FREQ=DAILY',
-      'SUMMARY:'+TITLE,'DESCRIPTION:'+DESC.replace(/\n/g,'\\n'),'URL:'+PAGE,
-      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+TITLE,'TRIGGER:PT0M','END:VALARM',
+      'SUMMARY:'+title(),'DESCRIPTION:'+DESC.replace(/\n/g,'\\n'),'URL:'+PAGE,
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+title(),'TRIGGER:PT0M','END:VALARM',
       'END:VEVENT','END:VCALENDAR'].join('\r\n');
     var blob=new Blob([ics],{type:'text/calendar;charset=utf-8'}), u=URL.createObjectURL(blob), a=document.createElement('a');
     a.href=u; a.download='daily-meditation.ics'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
@@ -348,34 +393,53 @@ function bowl(soft){
     $('#tMsg').className='msg ok'; $('#tMsg').textContent='下載好了，打開它，加入行事曆。';
   });
 
-  // ---- 二、靜心 ----
-  function openFeel(len){ $('#pick').style.display='none'; $('#medBox').style.display='none'; $('#feelBox').style.display='block'; if(len) eLen.value=len; else if(!eLen.value) eLen.value=(state.len||'10')+' 分鐘'; eKey.focus(); }
-  function reset(){ $('#pick').style.display='block'; $('#medBox').style.display='none'; $('#feelBox').style.display='none'; $('#medSetup').style.display='block'; $('#medRun').style.display='none'; eKey.value=''; eLen.value=''; eDate.value=''; }
-  $('#hereBtn').addEventListener('click',function(){ var m=parseInt($('#tLen').value,10)||5; var o=$$('#medOpts .opt').filter(function(x){return +x.getAttribute('data-min')===m;})[0]; $$('#medOpts .opt').forEach(function(x){x.classList.remove('sel');}); if(o){ o.classList.add('sel'); medMin=m; $('#medCustom').value=''; } else { $('#medCustom').value=String(m); medMin=m; } $('#pick').style.display='none'; $('#medBox').style.display='block'; });
-  $('#doneBtn').addEventListener('click',function(){ openFeel(''); });
+  // ---- 二、今天的靜心 ----
+  function hm(d){ return pad(d.getHours())+':'+pad(d.getMinutes()); }
+  function openFeel(from,to){
+    $('#pick').style.display='none'; $('#medBox').style.display='none'; $('#feelBox').style.display='block';
+    eDate.value=today(); eWay.value=state.plan?state.plan.way:'';
+    eFrom.value=from||(state.plan?state.plan.from:''); eTo.value=to||(state.plan?state.plan.to:'');
+    eKey.focus();
+  }
+  function reset(){ $('#pick').style.display='block'; $('#medBox').style.display='none'; $('#feelBox').style.display='none'; $('#medSetup').style.display='block'; $('#medRun').style.display='none'; eKey.value=''; $('#medMsg').textContent=''; }
+  $('#hereBtn').addEventListener('click',function(){
+    var m=state.plan?mins(state.plan.from,state.plan.to):MIN, o=$$('#medOpts .opt').filter(function(x){return +x.getAttribute('data-min')===m;})[0];
+    $$('#medOpts .opt').forEach(function(x){x.classList.remove('sel');});
+    if(o){ o.classList.add('sel'); $('#medCustom').value=''; } else { $('#medCustom').value=String(m); }
+    medMin=m; $('#pick').style.display='none'; $('#medBox').style.display='block';
+  });
+  $('#doneBtn').addEventListener('click',function(){ openFeel('',''); });
   $('#clearBtn').addEventListener('click',function(){ reset(); addMsg.textContent=''; });
-  var medMin=5, timer=null, t0=0;
-  $('#medOpts').addEventListener('click',function(e){ var o=e.target.closest('.opt'); if(!o)return; $$('#medOpts .opt').forEach(function(x){x.classList.remove('sel');}); o.classList.add('sel'); medMin=parseInt(o.getAttribute('data-min'),10); $('#medCustom').value=''; });
-  $('#medCustom').addEventListener('input',function(){ var v=this.value.trim(); if(v==='-99'){ medMin=0; } else { this.value=v.replace(/\D/g,''); var n=parseInt(this.value,10); if(!isNaN(n)&&n>0) medMin=n; } $$('#medOpts .opt').forEach(function(x){x.classList.remove('sel');}); });
-  var pre=(parseInt(state.len,10)||5); var po=$$('#medOpts .opt').filter(function(o){return +o.getAttribute('data-min')===pre;})[0]||$$('#medOpts .opt')[0]; po.classList.add('sel'); medMin=+po.getAttribute('data-min');
+  var medMin=MIN, timer=null, t0=null;
+  $('#medOpts').addEventListener('click',function(e){ var o=e.target.closest('.opt'); if(!o)return; $$('#medOpts .opt').forEach(function(x){x.classList.remove('sel');}); o.classList.add('sel'); medMin=parseInt(o.getAttribute('data-min'),10); $('#medCustom').value=''; $('#medMsg').textContent=''; });
+  $('#medCustom').addEventListener('input',function(){ var v=this.value.trim(); if(v==='-99'){ medMin=0; } else { this.value=v.replace(/\D/g,''); var n=parseInt(this.value,10); medMin=isNaN(n)?MIN:n; } $$('#medOpts .opt').forEach(function(x){x.classList.remove('sel');}); });
+  $$('#medOpts .opt')[0].classList.add('sel');
   function finish(early){
-    clearTimeout(timer); var mins=Math.max(0,Math.round((Date.now()-t0)/60000));
+    clearTimeout(timer); var end=new Date();
     if(!early) bowl();
-    $('#medSit').textContent='慢慢張開眼。';
-    setTimeout(function(){ openFeel((early?mins:medMin)+' 分鐘'); }, early?300:2500);
+    $('#medSit').textContent='時間到了。';
+    setTimeout(function(){ openFeel(hm(t0),hm(end)); }, early?300:2500);
   }
   $('#medStart').addEventListener('click',function(){
-    if(medMin<=0){ openFeel('0 分鐘'); return; }
-    $('#medSetup').style.display='none'; $('#medRun').style.display='block'; $('#medSit').textContent='閉上眼……';
-    t0=Date.now(); timer=setTimeout(function(){ finish(false); }, medMin*60000);
+    if(medMin!==0 && medMin<MIN){ $('#medMsg').className='msg err'; $('#medMsg').textContent='至少要 20 分鐘喔！'; $('#medCustom').value=''; return; }
+    t0=new Date();
+    if(medMin===0){ openFeel(hm(t0),hm(t0)); return; }
+    $('#medSetup').style.display='none'; $('#medRun').style.display='block'; $('#medSit').textContent='靜心中……';
+    timer=setTimeout(function(){ finish(false); }, medMin*60000);
   });
   $('#medStop').addEventListener('click',function(){ finish(true); });
 
-  // ---- 清單 ----
+  // ---- 三、這一週 ----
+  function weekStart(){ var d=new Date(); d.setHours(0,0,0,0); var back=(d.getDay()-3+7)%7; d.setDate(d.getDate()-back); return d; } // 從上課的星期三算起
+  var WD=['日','一','二','三','四','五','六'];
   function render(){
-    var items=state.items.slice().sort(function(a,b){return (b.ts||0)-(a.ts||0);});
-    var days={}; items.forEach(function(it){ if(it.date) days[it.date]=1; });
-    countEl.innerHTML=items.length?('<span class="tally">靜心<b>× '+Object.keys(days).length+' 天</b></span>'):'';
+    var items=state.items.slice().sort(function(a,b){ return (b.date||'').localeCompare(a.date||'') || (b.ts||0)-(a.ts||0); });
+    var days={}; items.forEach(function(it){ if(it.date) days[it.date]=(days[it.date]||0)+1; });
+    var ws=weekStart(), cells='', n=0;
+    for(var i=0;i<7;i++){ var d=new Date(ws); d.setDate(ws.getDate()+i); var k=ymd(d), on=!!days[k]; if(on) n++;
+      cells+='<div class="wd'+(on?' on':'')+(k===today()?' td':'')+'"><span class="dot"></span><span class="dl">'+(d.getMonth()+1)+'/'+d.getDate()+'</span><span class="dw">週'+WD[d.getDay()]+'</span></div>'; }
+    $('#week').innerHTML='<div class="wtitle">這一週，我靜心了 <b>'+n+'</b> 天</div><div class="wrow">'+cells+'</div>';
+    countEl.innerHTML=items.length?('全部紀錄 '+items.length+' 筆'):'';
     if(!items.length){ listEl.innerHTML='<div class="empty">還沒有紀錄。<br>靜心完，回到這裡記下這一次。</div>'; return; }
     listEl.innerHTML=items.map(function(it){
       var meta=[]; if(it.date) meta.push(esc(it.date)); if(it.story) meta.push(esc(it.story));
@@ -392,8 +456,9 @@ function bowl(soft){
   addBtn.addEventListener('click',function(){
     persistMe(); var k=eKey.value.trim();
     if(!state.nick){ addMsg.className='msg err'; addMsg.textContent='先在上面填一個暱稱。'; nick.focus(); return; }
-    if(!k){ addMsg.className='msg err'; addMsg.textContent='寫一下這一次的感受。'; eKey.focus(); return; }
-    var item={id:uid(),ts:Date.now(),key:k,story:eLen.value.trim(),date:(eDate.value||today()),synced:false};
+    if(!k){ addMsg.className='msg err'; addMsg.textContent='寫一下這一次的感想。'; eKey.focus(); return; }
+    var m=mins(eFrom.value,eTo.value), story=[eWay.value.trim()||'靜心', (eFrom.value&&eTo.value)?eFrom.value+'–'+eTo.value+'（'+m+' 分鐘）':''].filter(Boolean).join(' · ');
+    var item={id:uid(),ts:Date.now(),key:k,story:story,date:(eDate.value||today()),synced:false};
     state.items.push(item); save(state); render();
     addMsg.className='msg'; addMsg.textContent='送出中……'; addBtn.disabled=true;
     sendToCloud(item,function(ok){
@@ -406,9 +471,12 @@ function bowl(soft){
 
   // ---- 下載 ----
   $('#dlBtn').addEventListener('click',function(){
-    var items=state.items.slice().sort(function(a,b){return (a.ts||0)-(b.ts||0);});
-    var L=['# 練習愛自己 · 每日靜心 — 我這一週的紀錄','','> 暱稱：'+(state.nick||'（未填）'),'> 下載日期：'+today(),'> 每天靜心時間：'+(state.time||'（未設定）'),'> 這一週，靜心 '+items.length+' 次',''];
-    items.forEach(function(it,i){ L.push('## '+(i+1)+'. '+(it.date||''),'','- 靜心多久：'+(it.story||''),'- 感受：'+it.key,''); });
+    var items=state.items.slice().sort(function(a,b){return (a.date||'').localeCompare(b.date||'') || (a.ts||0)-(b.ts||0);});
+    var days={}; items.forEach(function(it){ if(it.date) days[it.date]=1; });
+    var L=['# 練習愛自己 · 每日靜心 — 我這一週的紀錄','','> 暱稱：'+(state.nick||'（未填）'),'> 下載日期：'+today(),
+      '> 我的靜心時間：'+(state.plan?'每天 '+state.plan.from+'–'+state.plan.to+' · '+state.plan.way:'（未設定）'),
+      '> 靜心 '+Object.keys(days).length+' 天，共 '+items.length+' 筆紀錄',''];
+    items.forEach(function(it,i){ L.push('## '+(i+1)+'. '+(it.date||''),'','- 方式與時間：'+(it.story||''),'- 感想：'+it.key,''); });
     var blob=new Blob([L.join('\n')],{type:'text/markdown;charset=utf-8'}), u=URL.createObjectURL(blob), a=document.createElement('a');
     a.href=u; a.download='練習愛自己_每日靜心_'+(state.nick||'我')+'_'+today().replace(/-/g,'')+'.md';
     document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function(){URL.revokeObjectURL(u);},1500);
