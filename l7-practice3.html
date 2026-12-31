@@ -406,8 +406,8 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 
   <!-- 1 議題 -->
   <section class="stage" id="seed">
-    <p class="lead">知道有一位尊貴的客人要來，<br>你心裡冒出了什麼？</p>
-    <p class="lead">那些念頭、擔心、盤算，都是瓦薩那提出的議題。<br>想到什麼就寫什麼，至少寫三個。</p>
+    <p class="lead">先不管這位客人是誰，<br>知道有一位尊貴的客人要來，心裡冒出了什麼？</p>
+    <p class="lead">那些念頭、擔心、盤算，<br>想到什麼就寫什麼，至少寫三個。</p>
     <div class="seeds" id="seedBox"></div>
     <div class="center mt"><button class="b go" id="seedOk" disabled>寫好了</button></div>
   </section>
@@ -479,7 +479,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <section class="stage" id="light">
     <div class="radiance">
       <div class="sun" id="sun"></div>
-      <div class="rl" id="rl1">你就是那片淨土，<br>莊嚴佛土，<br>就是先莊嚴你自己。</div>
+      <div class="rl" id="rl1">你的心，就是那片淨土，<br>莊嚴佛土，<br>就是先莊嚴你自己。</div>
       <div class="rl" id="rl2">莊嚴你自己，<br>佛性、神性，<br>始終在等待你。</div>
     </div>
     <div class="center"><button class="b go" id="lightOk" style="visibility:hidden">繼續</button></div>
@@ -494,7 +494,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 
   <!-- 9 感想 + 送出 -->
   <section class="stage" id="s6">
-    <div class="fld"><div class="ask">走到門口的這一刻，<br>你感覺到什麼？</div><textarea id="feel" placeholder="寫下來……" style="min-height:120px"></textarea></div>
+    <div class="fld"><div class="ask">回到家的此刻，<br>你的感覺如何？</div><textarea id="feel" placeholder="寫下來……" style="min-height:120px"></textarea></div>
     <div style="max-width:420px;margin:22px auto 0;text-align:left">
       <div class="hint" style="margin-bottom:6px">你的暱稱（送出給引導人需要）</div>
       <input class="line" id="nick" type="text" placeholder="你的名字或暱稱" autocomplete="off">
@@ -625,8 +625,8 @@ $('#drawOk').addEventListener('click',function(){ ii=0; si=0; ANS.rf=[{},{}]; re
 var GEMS=[['金','#d4a72c'],['銀','#c9cfd4'],['琉璃','#3d6fb6'],['玻璃','#bfe3e8'],['硨磲','#f1ece0'],['赤珠','#c0392b'],['瑪瑙','#a8543a']];
 var FEEL=['焦慮','害怕','怕丟臉','想被肯定','想表現','愧疚','壓力','興奮'];
 var STEPS=[
- {t:'第 一 重 · 它 說 了 什 麼', f:function(s){ return '<div class="fld"><div class="ask">瓦薩那說的，就是這一句。<br>它還說了什麼？把它的話說完整。</div><textarea id="q1" placeholder="它說……" style="min-height:90px"></textarea></div>'; }, k:['q1']},
- {t:'第 二 重 · 它 的 辦 法', f:function(){ return '<div class="ask">瓦薩那不只抱怨，它也會出主意。<br>它提出了哪些辦法？至少寫兩個。</div><div class="fld"><div class="hint">辦法 A</div><input class="line" id="qa" type="text" autocomplete="off"></div><div class="fld"><div class="hint">辦法 B</div><input class="line" id="qb" type="text" autocomplete="off"></div>'; }, k:['qa','qb']},
+ {t:'第 一 重 · 它 說 了 什 麼', f:function(s){ return '<div class="fld"><div class="ask">瓦薩那說了一句。<br>它還說了什麼？把它的話說完整。</div><textarea id="q1" placeholder="它說……" style="min-height:90px"></textarea></div>'; }, k:['q1']},
+ {t:'第 二 重 · 它 的 辦 法', f:function(){ return '<div class="ask">不只抱怨，瓦薩那也會出主意。<br>它提出了哪些辦法？至少寫兩個。</div><div class="fld"><div class="hint">辦法 A</div><input class="line" id="qa" type="text" autocomplete="off"></div><div class="fld"><div class="hint">辦法 B</div><input class="line" id="qb" type="text" autocomplete="off"></div>'; }, k:['qa','qb']},
  {t:'第 三 重 · 代 價', f:function(r){ return '<div class="ask">每一個辦法都可以走。<br>可是，每一條路都有代價。</div><div class="fld"><div class="hint">走 A（'+esc(r.qa)+'），代價是什麼？</div><textarea id="q3a" style="min-height:70px"></textarea></div><div class="fld"><div class="hint">走 B（'+esc(r.qb)+'），代價是什麼？</div><textarea id="q3b" style="min-height:70px"></textarea></div>'; }, k:['q3a','q3b']},
  {t:'第 四 重 · 感 覺', f:function(){ return '<div class="ask">我是基於什麼感覺，想這樣做？</div><div class="chips" id="chips">'+FEEL.map(function(x){ return '<button class="b ghost" type="button">'+x+'</button>'; }).join('')+'</div><textarea id="q4" placeholder="那個感覺是……" style="min-height:70px"></textarea>'; }, k:['q4']},
  {t:'第 五 重 · 期 望', f:function(){ return '<div class="fld"><div class="ask">我預期會得到什麼？</div><textarea id="q5a" style="min-height:60px"></textarea></div><div class="fld"><div class="ask">如果沒有得到呢？</div><textarea id="q5b" style="min-height:60px"></textarea></div>'; }, k:['q5a','q5b']},
@@ -669,8 +669,8 @@ $('#lampOk').addEventListener('click',function(){ if(this.textContent==='開燈'
 
 // ---- 4 完成 ----
 function showDone(){
-  show('done'); $('#gemsAll').innerHTML=GEMS.concat(GEMS).map(function(g){ return '<i class="on" style="background:'+g[1]+'"></i>'; }).join('');
-  caption($('#doneR'),['兩個議題，十四寶。','你沒有趕走瓦薩那，','你聽完它的每一句話，<br>開了燈，看清楚，然後自己選。','這間屋子，就這樣一點一點莊嚴起來了。'],function(){ vis('#doneOk'); },2300);
+  show('done'); $('#gemsAll').innerHTML=GEMS.map(function(g){ return '<i class="on" style="background:'+g[1]+'"></i>'; }).join('');
+  caption($('#doneR'),['你聽完瓦薩那的每一句話，<br>開了燈，看清楚，然後自己選。','這間屋子，就這樣一點一點莊嚴起來了。'],function(){ vis('#doneOk'); },2300);
 }
 
 // ---- 5 敲門 ----
@@ -695,7 +695,7 @@ $('#doneOk').addEventListener('click',function(){
 // ---- 6 引導詞與靜心 ----
 var GUIDE=[
   '先別急著開門。<br><br>閉上眼。<br>把這間房子，放在你的心輪——<br>胸口中央的位置。',
-  '這位尊貴的客人，其實是你自己。<br><br>你現在敲著門，<br>等待門裡的那位主人來開門。<br><br>你窮盡一生的體驗，<br>都是為了見到祂。<br><br>現在，你準備要面對<br>門裡的那位主人了嗎？'
+  '這位尊貴的客人，其實是你自己。<br>一直以來，你在外面世界遊蕩，<br>沒有回到自己內心的淨土。<br><br>現在你敲著門，<br>等待門裡的那位主人來開門。<br><br>你窮盡一生的體驗，<br>都是為了回家，見到祂。<br><br>現在，你準備要面對<br>門裡的那位主人了嗎？'
 ];
 var gi=0;
 $('#knockOk').addEventListener('click',function(){ gi=0; openGuide(); });
@@ -738,8 +738,8 @@ window.__fillAll=function(){
   $('#rfBody').innerHTML=STEPS.map(function(s){ return '<div class="layer" style="margin-top:22px">'+s.t+'</div>'+s.f(ANS.rf[0]); }).join('').replace(/id="/g,'data-x="');
   $('#rfIssue').innerHTML='<small>議 題 一</small>房子太小太舊了'; $('#gems').innerHTML=GEMS.map(function(g){ return '<i class="on" style="background:'+g[1]+'"></i>'; }).join('');
   $('#lampR').innerHTML='<p class="on">瓦薩那的話說完了，辦法也有了。接下來的四重，不是反應，是回應。要深入，就要開燈，讓渾沌照見。</p>';
-  $('#gemsAll').innerHTML=GEMS.concat(GEMS).map(function(g){ return '<i class="on" style="background:'+g[1]+'"></i>'; }).join('');
-  $('#doneR').innerHTML='<p class="on">兩個議題，十四寶。你沒有趕走瓦薩那，你聽完它的每一句話，開了燈，看清楚，然後自己選。這間屋子，就這樣一點一點莊嚴起來了。</p>';
+  $('#gemsAll').innerHTML=GEMS.map(function(g){ return '<i class="on" style="background:'+g[1]+'"></i>'; }).join('');
+  $('#doneR').innerHTML='<p class="on">你聽完瓦薩那的每一句話，開了燈，看清楚，然後自己選。這間屋子，就這樣一點一點莊嚴起來了。</p>';
   $('#kk').classList.add('on'); $('#knockTx').style.opacity='1';
   $('#guideTx').innerHTML=GUIDE.join('<hr style="margin:24px 0;border:none;border-top:1px solid var(--line)">');
   $('#sun').classList.add('on'); $('#rl1').classList.add('on'); $('#rl2').classList.add('on');
@@ -762,7 +762,7 @@ function rows(){
     R.push(['議題'+n+'｜第七重 抉擇',pk+'；為什麼：'+(r.q7||'')]);
   });
   R.push(['這一週，我要用這個行動莊嚴自己',ANS.act||'']);
-  R.push(['走到門口的這一刻，我感覺到',$('#feel').value.trim()]);
+  R.push(['回到家的此刻，我的感覺',$('#feel').value.trim()]);
   return R;
 }
 $('#send').addEventListener('click',function(){
