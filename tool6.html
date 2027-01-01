@@ -362,6 +362,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
 </style>
 </head>
 <body>
+<div id="dark" class="show"><div class="dt" id="dt1">想像一片黑暗。</div><div class="dt" id="dt2">什麼都看不見。<br>什麼都不用找。</div><div class="sw" id="sw"><i></i><div class="lbl">開 燈</div></div></div>
 <div class="glow" id="glow"></div>
 <div class="wrap">
 
@@ -509,6 +510,24 @@ function caption(box,lines,done,gap){ box.innerHTML=lines.map(function(t){ retur
 ['aixue_cross_v1','aixue_expect_v1','aixue_collect_v1','aixue_sit_v1'].forEach(function(k){ try{ var cc=JSON.parse(localStorage.getItem(k)||'{}'); if(cc.nick&&!$('#nick').value) $('#nick').value=cc.nick; }catch(e){} });
 
 $('#toStart').addEventListener('click',function(){ show('s1'); });
+
+// ---- 一進來：黑暗 → 開燈 ----
+function click(){ try{ var c=audioCtx(),o=c.createOscillator(),g=c.createGain(); o.type='square'; o.frequency.value=1800; g.gain.setValueAtTime(.18,c.currentTime); g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.05); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+.06); }catch(e){} }
+if(!/[?&]all/.test(location.search)){
+  document.body.style.overflow='hidden';
+  setTimeout(function(){ $('#dt1').classList.add('on'); },600);
+  setTimeout(function(){ $('#dt2').classList.add('on'); },3200);
+  setTimeout(function(){ $('#sw').classList.add('on'); },6500);
+} else { $('#dark').classList.remove('show'); }
+$('#sw').addEventListener('click',function(){
+  if($('#dark').classList.contains('lit')) return;
+  click(); $('#dark').classList.add('lit'); $('#dt1').innerHTML='燈，亮了。'; $('#dt2').innerHTML='';
+  setTimeout(function(){
+    $('#dark').style.transition='opacity 1.4s, background 2.4s'; $('#dark').style.opacity='0';
+    $('#glow').classList.add('on');
+    setTimeout(function(){ $('#dark').classList.remove('show'); document.body.style.overflow=''; setTimeout(function(){ $('#glow').classList.remove('on'); },2500); },1400);
+  },1800);
+});
 
 // ---- 靜心 ----
 var medSec=60;
