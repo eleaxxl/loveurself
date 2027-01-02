@@ -477,7 +477,7 @@ H2+=sec('out','<div class="reply" id="outR" style="min-height:14em;text-align:ce
   '<div class="center mt"><button class="b go" id="outOk" style="visibility:hidden">我睜開眼了</button></div>');
 H2+=sec('write','<div class="fld"><div class="ask">剛剛從外面看著自己，<br>你看到了什麼？寫下來。</div>'+ta('writeA','我看到……',110)+'</div>'+
   '<div class="center mt"><button class="b go" id="writeOk" disabled>寫好了</button></div>');
-H2+=sec('q1','<p class="bigq">那，你觀察得到<br>你那出竅的靈魂嗎？</p>'+
+H2+=sec('q1','<p class="bigq">那，你觀察得到<br>那個出竅的自己嗎？</p>'+
   '<div class="chs" id="q1Ch"><button class="b ghost" data-v="看得到">看得到</button><button class="b ghost" data-v="看不到">看不到</button></div>'+
   '<div class="reply" id="q1R"></div>'+
   '<div class="center mt"><button class="b go" id="q1Ok" style="visibility:hidden">繼續</button></div>');
@@ -534,8 +534,8 @@ $('#medStart').addEventListener('click',function(){
 });
 
 // ---- 出竅 ----
-var OUT=['閉上眼睛。','想像你的靈魂，輕輕離開身體，<br>退到你的前方，看著你。','先看你的五官：<br>眼睛、耳朵、鼻子、嘴巴。','然後，閉著眼睛，開口說幾句話。<br>說什麼都可以。','一邊說，一邊從外面，<br>看著自己說話的樣子。','看夠了，就睜開眼。'];
-var REV=['你記得你說了什麼。','可是，出竅的靈魂沒有耳朵。<br>是誰聽見的？','它沒有眼睛，卻能看。','沒有耳朵，卻能聽。','沒有鼻子，卻能呼吸。','沒有嘴巴，卻能思維。','那個什麼都沒有的——<br>不就是你的……'];
+var OUT=['閉上眼睛。','想像你從身體裡出來，<br>站到你的前方，看著自己。','先看你的五官：<br>眼睛、耳朵、鼻子、嘴巴。','然後，閉著眼睛，開口說幾句話。<br>說什麼都可以。','一邊說，一邊從外面，<br>看著自己說話的樣子。','看夠了，就睜開眼。'];
+var REV=['你記得你說了什麼。','可是，出竅的那一個沒有耳朵。<br>是誰聽見的？','它沒有眼睛，卻能看。','沒有耳朵，卻能聽。','沒有鼻子，卻能呼吸。','沒有嘴巴，卻能思維。','那個什麼都沒有的——<br>不就是你的……'];
 function goOut(){
   show('out'); $('#outOk').style.visibility='hidden';
   caption($('#outR'),OUT,function(){ $('#outOk').style.visibility='visible'; },3200);
@@ -576,7 +576,7 @@ function rows(){
   EX.forEach(function(x,k){ R.push(['實驗'+x.n+'：是誰知道的？',ANS.ex[k]||'']); });
   R.push(['我是先學會「本體感覺」這個詞，才知道手在哪裡的嗎？',ANS.turn||'']);
   R.push(['出竅時，我看到的自己',ANS.write||'']);
-  R.push(['我觀察得到出竅的靈魂嗎？',ANS.q1||'']);
+  R.push(['我觀察得到那個出竅的自己嗎？',ANS.q1||'']);
   R.push(['我剛剛說了什麼',ANS.q2||'']);
   R.push(['出竅的那一個，什麼都沒有，卻一直都在。此刻，我感覺到',$('#feel').value.trim()]); return R;
 }

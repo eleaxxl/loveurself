@@ -405,7 +405,7 @@ footer{text-align:center;padding-top:46px;color:var(--ink-soft);opacity:.6;font-
   <section class="stage" id="tri">
     <p class="lead center">所謂的「我」，裡面至少有三個。</p>
     <div class="tri">
-      <div class="nd a" id="tA"><div class="h">渾沌</div><div class="d">沒有相狀形貌<br>一直都在<br>卻被遺忘</div></div>
+      <div class="nd a" id="tA"><div class="h">渾沌</div><div class="d">內在的觀察者<br>一直隱身在後<br>彷彿被遺忘</div></div>
       <div class="nd b2" id="tB"><div class="h">我</div><div class="d">在之間</div></div>
       <div class="nd c" id="tC"><div class="h">瓦薩那</div><div class="d">聲音很大<br>整天吵<br>我們最熟悉</div></div>
     </div>
@@ -600,7 +600,7 @@ $('#litOk').addEventListener('click',function(){
   setTimeout(function(){ $('#tC').classList.add('on'); },400);
   setTimeout(function(){ $('#tA').classList.add('on'); },1900);
   setTimeout(function(){
-    caption($('#triR'),['瓦薩那，聲音很大，整天吵，我們最熟悉。','渾沌，沒有相狀形貌，一直都在，<br>卻被我們遺忘。','那此刻正在做練習、讀這一行字的你，<br>又在哪裡呢？'],function(){ $('#tB').classList.add('on'); setTimeout(function(){ vis('#triOk'); },1500); },2400);
+    caption($('#triR'),['瓦薩那，聲音很大，整天吵，我們最熟悉。','渾沌，是我們內在的觀察者。<br>它一直都隱身在後，<br>卻彷彿被我們遺忘。','那此刻正在做練習、讀這一行字的你，<br>又在哪裡呢？'],function(){ $('#tB').classList.add('on'); setTimeout(function(){ vis('#triOk'); },1500); },2400);
   },3400);
 });
 
@@ -627,7 +627,7 @@ window.__fillAll=function(){
   $('#cardR2').innerHTML='<p class="on">填不進去。「我」，只是一個代名詞。真正的「我」，說不出來。正因為說不出來，只好用「我」這個字代替。</p>';
   $('#litR').innerHTML='<p class="on">燈，亮了。</p><p class="on">它一直都在。</p><p class="on">開燈，不是去找它，是想起它。</p>';
   ['#tA','#tB','#tC'].forEach(function(id){ $(id).classList.add('on'); });
-  $('#triR').innerHTML='<p class="on">瓦薩那，聲音很大，整天吵，我們最熟悉。渾沌，沒有相狀形貌，一直都在，卻被我們遺忘。那此刻正在做練習、讀這一行字的你，又在哪裡呢？</p>';
+  $('#triR').innerHTML='<p class="on">瓦薩那，聲音很大，整天吵，我們最熟悉。渾沌，是我們內在的觀察者。它一直都隱身在後，卻彷彿被我們遺忘。那此刻正在做練習、讀這一行字的你，又在哪裡呢？</p>';
   $('#chMore').style.display='block'; $('#chBWrap').style.display='block';
   $('#chR').innerHTML='<p class="on">先別動。那個反應，來得很快。可是，燈亮著。你抓到了它。</p>';
   $('#chR2').innerHTML='<p class="on">在之間，永遠可以選擇。這就是神聖意義上，真正的自由。</p>';

@@ -1,8 +1,8 @@
 {
  "id": "l6",
  "title": "練習愛自己 6 照見",
- "rev": 1,
- "updated": "2026-12-31T14:07:53+08:00",
+ "rev": 2,
+ "updated": "2027-01-02T08:28:27+08:00",
  "faces": [
   {
    "family": "LXGW WenKai TC",
@@ -90,7 +90,7 @@
   },
   {
    "id": "tri",
-   "html": "<section id=\"tri\" class=\"paper\" data-transition=\"fade\">\n<h2 class=\"h2t rise\">所謂的「我」，裡面至少有三個</h2>\n<div class=\"tri\"><div><p class=\"k\">渾沌</p><p class=\"v\">沒有相狀形貌<br>一直都在，卻被遺忘</p></div><div class=\"mid2\"><p class=\"k\">我</p><p class=\"v\">在之間</p></div><div><p class=\"k\">瓦薩那</p><p class=\"v\">聲音很大，整天吵<br>我們最熟悉</p></div></div>\n</section>"
+   "html": "<section id=\"tri\" class=\"paper\" data-transition=\"fade\">\n<h2 class=\"h2t rise\">所謂的「我」，裡面至少有三個</h2>\n<div class=\"tri\"><div><p class=\"k\">渾沌</p><p class=\"v\">內在的觀察者<br>一直隱身在後，彷彿被遺忘</p></div><div class=\"mid2\"><p class=\"k\">我</p><p class=\"v\">在之間</p></div><div><p class=\"k\">瓦薩那</p><p class=\"v\">聲音很大，整天吵<br>我們最熟悉</p></div></div>\n</section>"
   },
   {
    "id": "light",
@@ -103,6 +103,14 @@
   {
    "id": "end",
    "html": "<section id=\"end\" class=\"dark\" data-transition=\"fade\">\n<p class=\"quote rise\">我找不到他，<br>但他<span class=\"gold\">一直存在</span>。</p>\n</section>"
+  },
+  {
+   "id": "tool",
+   "html": "<section id=\"tool\" class=\"dark\" data-transition=\"fade\">\n<div class=\"tool-row\">\n<div class=\"tool-left rise\" style=\"min-width:420px\">\n<p class=\"eyebrow\">本週的工具</p>\n<h2 class=\"tool-head\">開燈</h2>\n<p class=\"sub\" style=\"color:#BFD8D5\">看見你自己。</p>\n</div>\n<div class=\"tsteps\">\n<div class=\"ts s1\"><p class=\"num lt\">1</p><p class=\"say\"><span class=\"en\">放鬆</span>深呼吸，進入心輪</p></div>\n<div class=\"ts s2\"><p class=\"num lt\">2</p><p class=\"say\"><span class=\"en\">黑暗</span>想像一片黑暗</p></div>\n<div class=\"ts s3\"><p class=\"num lt\">3</p><p class=\"say\"><span class=\"en\">開燈</span>燈，亮了</p></div>\n<div class=\"ts s4\"><p class=\"num lt\">4</p><p class=\"say\"><span class=\"en\">看見</span>從五官，到內心對話</p></div>\n<div class=\"ts s5\"><p class=\"num lt\">5</p><p class=\"say\"><span class=\"en\">自問</span>我是誰？我在哪裡？</p></div>\n</div>\n</div>\n</section>"
+  },
+  {
+   "id": "homework",
+   "html": "<section id=\"homework\" class=\"mid\" data-transition=\"fade\">\n<h1 class=\"word l rise\">本週的功課</h1>\n<p class=\"word rise2\" style=\"font-size:68px;letter-spacing:6px;margin-top:48px\">煞車</p>\n<p class=\"word rise2\" style=\"font-size:42px;letter-spacing:4px;margin-top:20px;line-height:1.6\">生氣、焦慮、停不下來的時候，突然停住<br>記下：當時在做什麼？什麼讓你停住？<br>停住之後，你選了什麼？</p>\n</section>"
   }
  ]
 }
