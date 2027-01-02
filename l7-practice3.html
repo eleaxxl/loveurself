@@ -658,8 +658,8 @@ $('#rfOk').addEventListener('click',function(){
   if(si===3) r.chips=$$('#chips button.picked').map(function(b){ return b.textContent; });
   if(si===6 && r.pick==='C') r.q7c=$('#q7c').value.trim();
   si++;
-  if(si===2 && ii===0){ show('lamp'); $('#lampOk').style.visibility='hidden';
-    caption($('#lampR'),['瓦薩那的話說完了，辦法也有了。','接下來的四重，不是反應，是回應。','要深入，就要開燈，<br>讓渾沌照見。'],function(){ vis('#lampOk'); },2200); return; }
+  if(si===2){ show('lamp'); $('#lampOk').style.visibility='hidden'; $('#lampOk').textContent='開燈';
+    caption($('#lampR'),['瓦薩那的話說完了，辦法也有了。','接下來的五重，不是反應，是回應。','要深入，就要開燈，<br>讓渾沌照見。'],function(){ vis('#lampOk'); },2200); return; }
   if(si<7){ renderStep(); window.scrollTo({top:0,behavior:'smooth'}); return; }
   if(ii===0){ ii=1; si=0; renderStep(); show('lamp'); $('#lampOk').style.visibility='hidden'; $('#lampOk').textContent='下一個議題';
     caption($('#lampR'),['第一個議題，走完了七重。','七寶，都亮了。','現在，換下一個。'],function(){ vis('#lampOk'); },2000); return; }
@@ -737,7 +737,7 @@ window.__fillAll=function(){
   $('#drawR').innerHTML='<p class="on">抽到的這兩個，我們一起走過七重省察。其他沒抽到的議題，回家都可以照這七重步驟，自己再走一遍。</p>';
   $('#rfBody').innerHTML=STEPS.map(function(s){ return '<div class="layer" style="margin-top:22px">'+s.t+'</div>'+s.f(ANS.rf[0]); }).join('').replace(/id="/g,'data-x="');
   $('#rfIssue').innerHTML='<small>議 題 一</small>房子太小太舊了'; $('#gems').innerHTML=GEMS.map(function(g){ return '<i class="on" style="background:'+g[1]+'"></i>'; }).join('');
-  $('#lampR').innerHTML='<p class="on">瓦薩那的話說完了，辦法也有了。接下來的四重，不是反應，是回應。要深入，就要開燈，讓渾沌照見。</p>';
+  $('#lampR').innerHTML='<p class="on">瓦薩那的話說完了，辦法也有了。接下來的五重，不是反應，是回應。要深入，就要開燈，讓渾沌照見。</p>';
   $('#gemsAll').innerHTML=GEMS.map(function(g){ return '<i class="on" style="background:'+g[1]+'"></i>'; }).join('');
   $('#doneR').innerHTML='<p class="on">你聽完瓦薩那的每一句話，開了燈，看清楚，然後自己選。這間屋子，就這樣一點一點莊嚴起來了。</p>';
   $('#kk').classList.add('on'); $('#knockTx').style.opacity='1';
